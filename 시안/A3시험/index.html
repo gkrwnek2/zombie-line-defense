@@ -1986,7 +1986,7 @@ const CB_EVO={max:5,hp:0.10,spd:0.04,arm:0.06}; // 한 바퀴마다 진화: 최�
 const CB_MINE_MAX=40,CB_ZONE_MAX=24;
 // 15차 독·불 성격: 독 = 한 마리·보스에 강함(2겹부터 겹마다 +10%, 보스에게 +50%) · 불 = 무리에 강함(옆 좀비로 번짐, 보스에겐 70%)
 const CB_PS={stack:0.1,boss:1.5},CB_FIRE={boss:0.7,spread:0.6,r:42,gen:2,per:2};
-const CB_DIFF_HP={'보통':2.85,'어려움':2.35,'지옥':3.0,'신':4.0}; // 23차 100판 측정(보통88·지옥79·신39%) 뒤 조정. 이전 3.0/2.35/2.3/3.3 // 16차 난이도별 좀비 체력 배수(15차 3.0/2.9/3.2/5.6, 가상 플레이 8판씩으로 정함)
+const CB_DIFF_HP={'보통':2.95,'어려움':2.35,'지옥':3.15,'신':4.0}; // 24차 확인100판(보통97·지옥58·신27%) 뒤 미세조정. 23차 2.85/3.0/4.0 // 23차 100판 측정(보통88·지옥79·신39%) 뒤 조정. 이전 3.0/2.35/2.3/3.3 // 16차 난이도별 좀비 체력 배수(15차 3.0/2.9/3.2/5.6, 가상 플레이 8판씩으로 정함)
 const CB_HELL={cnt:0.9,spd:0.9,cap:23}; // 16차: 지옥만 좀비 수 −10% · 이동 속도 −10%
 // 16차: 병장 약화 — 스킬 배율 절반 · 발동 빈도 절반 · 효과(기절·감속·깎기·표식·처형선) 절반 · 기본 공격력 −10% → 부사관보다 확실히 약하게
 const CB_RARE={k:0.5,freq:0.5,eff:0.5,dmg:0.9};
@@ -2014,7 +2014,7 @@ Object.assign(U['스텔스 저격조'],{t:'lab',dmg:900,range:300,maxHpPct:0.03}
 Object.assign(U['자폭드론팀'],{t:'lab',dmg:620,range:220,splash:90,dotAmp:0.25});
 // 16차: 새 원수(최상위) 3종 — 장군 2기(또는 장군 + 큰 특명)를 합쳐서 · 특성 1 + 스킬 4 · 초당 피해 약 4700~6000 (장군보다 위) · 육군만
 U['지상작전사령부']={t:'secret',dt:'phys',dmg:2400,range:280,cd:480,splash:90,buff:{dmg:1.5,as:1.4},rpKind:'buff',short:'지작사',role:'강화',roles:['광역','기절']};
-U['특수전사령부']={t:'secret',dt:'pierce',dmg:3600,range:200,cd:600,execute:0.22,rpKind:'exec',short:'특전사',role:'처형',roles:['보스','기절']};
+U['특수전사령부']={t:'secret',dt:'pierce',dmg:3600,range:200,cd:600,execute:0.049,rpKind:'exec',short:'특전사',role:'처형',roles:['보스','기절']};
 U['육군미사일전략사령부']={t:'secret',dt:'magic',dmg:4200,range:340,cd:900,splash:130,maxHpPct:0.08,rpKind:'maxpct',short:'미사일사',role:'최대%',roles:['광역','기절']};
 try{A3_NEW.add('지상작전사령부');A3_NEW.add('특수전사령부');A3_NEW.add('육군미사일전략사령부');}catch(_){}
 try{A3_NEW.add('육군참모총장');}catch(_){}
@@ -2203,7 +2203,7 @@ const RECIPE={
 Object.assign(RECIPE,{"섬광 돌격조":["척탄병","척탄병","척탄병"],"연막 차장반":["화생방병","화생방병","화염방사병"],"대전차 매복조":["미사일반","미사일반","90mm 무반동총"],"전술 지휘소":["통신중대","통신중대","통신중대"],"81mm 박격포 소대":["박격포반","박격포반","박격포반"]});
 RECIPE['육군참모총장']=['군단 포병여단','대포병 탐지레이더-II','K1E1 전차']; // ROLE_PLAN_V3_CB
 RECIPE['국군통수권']=['천검 무인편대','K10 탄약운반','K10 탄약운반'];RECIPE['비밀정보부']=['아파치 공격헬기대대','707특임대','707특임대'];RECIPE['현무-Ω']=['현무-5','현무-3','현무-3'];
-RECIPE['지상작전사령부']=['수도기계화사단','한미연합사령부'];RECIPE['특수전사령부']=['신속대응사단','비밀정보부'];RECIPE['육군미사일전략사령부']=['전략사령부','현무-Ω'];
+RECIPE['지상작전사령부']=['수도기계화사단','국군통수권'];RECIPE['특수전사령부']=['신속대응사단','비밀정보부'];RECIPE['육군미사일전략사령부']=['전략사령부','현무-Ω'];
 const RECIPE2={"드론봇중대":["TICN 전술통신","KM9ACE 전투공병차","스파이크 NLOS"],"군단 포병여단":["K9A1 자주포","KTSSM-II","120mm 자주박격포"],"아파치 공격헬기대대":["K1E1 전차","AH-64E 아파치","현궁 대전차"],"천검 무인편대":["대포병 탐지레이더-II","K10 탄약운반","707특임대"],"전략사령부":["현무-5","천광 레이저포대","ATACMS"],"한미연합사령부":["LAH 편대","육군 방공여단","천검 무인편대"]};
 (function(){const T=TIER_ORDER,ti=n=>T.indexOf((U[n]&&(U[n].rank||U[n].t))||'');
   const ok=(r,m)=>U[r]&&m.length===3&&m.every(x=>U[x]&&ti(x)===ti(r)-1);
@@ -3832,7 +3832,7 @@ function dealDamage(e,s){
     if(e.shield<=0&&!e._shieldBroke){e._shieldBroke=true;G.floats.push({x:e.x,y:e.y-18,txt:'깨짐',life:480});}}
   // 처형: 보스 제외, 기준 최대 EXEC_CAP(20%) (시너지③ 방어 깎인 적 +5%p)
   const hard=e.stunT>0||(s.splash&&e.slowT>0); // S37 강타 표시: 시너지(기절·느려진 적 광역)가 붙은 한 방
-  const ex=s.execute?Math.min(EXEC_CAP,s.execute+(brk>0||mbrk>0?SYN.brkExec:0)):0;
+  const ex=s.execute?Math.min(EXEC_CAP,s.execute+((brk>0||mbrk>0)&&!(s.owner&&s.owner.name===MAR.dec)?SYN.brkExec:0)):0;
   if(ex&&!e.boss&&e.hp<=e.maxhp*ex)e.hp=0;else e.hp-=dmg;
   if(s.slow)applySlow(e,s.slow,s.slowDur||1000,fxKey(s));
   // 스턴(S25): 보스는 지속 절반 + 풀린 뒤 1.5초 면역 → 영구 스턴 불가 (S32: 일반 좀비도 STUN_IMM_N(0.6초) 면역)
@@ -6026,7 +6026,7 @@ function rpPassiveText(n){const u=U[n];if(!u)return '';const k=rpKindOf(u);
   if(k==='amp')return `사거리 안 좀비가 받는 피해 +${rpP(u.debuff-1)}%`;
   if(k==='dot')return u.dot.ps?`독: 맞을수록 쌓여요(최대 5겹) · 겹당 초당 ${u.dot.dps} 피해 ${rpS(u.dot.dur)}초`:`맞은 좀비에 불 · 초당 ${u.dot.dps} 피해 ${rpS(u.dot.dur)}초 (가장 센 불 1개만)`;
   if(k==='dotAmp')return `불·독이 붙은 좀비가 받는 불·독 피해 +${rpP(u.dotAmp)}% (우리 편 모두)`;
-  if(k==='exec')return `체력 ${rpP(u.execute)}% 이하 좀비 바로 처치 (보스 제외)`;
+  if(k==='exec')return `체력 ${u.execute<0.05?'5% 미만':rpP(u.execute)+'% 이하'} 좀비 바로 처치 (보스 제외)`;
   if(k==='boss')return `보스에게 피해 ×${u.bossBonus}`;
   if(k==='maxpct')return `공격마다 좀비 최대체력 ${+(u.maxHpPct*100).toFixed(1)}% 추가 피해`;
   return '';}
@@ -6592,7 +6592,7 @@ function genText(n){
 </script><script>/*ROLE_PLAN_V3_MAR 22차 원수 특색*/
 const MAR={cntr:'지상작전사령부',dec:'특수전사령부',mis:'육군미사일전략사령부',
   cntrNeed:100,cntrDur:10000,cntrAs:1.4,
-  decDm:2,decExec:0.15,
+  decDm:2,
   wasteName:'핵폐기물',wastePer:0.12,wasteMax:6,misDelay:4000,misMul:2,misPct:0.05};
 function marHas(n){for(const s of SLOTS)if(s.tower&&s.tower.name===n)return s.tower;return null;}
 function marVip(e){return !!(e&&(e.boss||e.scream||e.healAura||e.type==='final'));}
@@ -6610,9 +6610,7 @@ function marTick(){if(!G)return;
 // ② 참수 작전: 보스·괴성꾼·치유체·변종 군주를 먼저 노림
 function marPick(t,u,def){let b=null,bh=-1;for(const e of G.enemies){if(!(e.hp>0)||!marVip(e))continue;if(Math.hypot(e.x-t.x,e.y-t.y)>u.range)continue;if(e.hp>bh){bh=e.hp;b=e;}}return b||def;}
 function marHit(e,s,dmg){const n=s&&s.owner&&s.owner.name;if(!n)return dmg;
-  if(n===MAR.dec&&marVip(e)){dmg*=MAR.decDm;
-    if(e.boss&&e.hp-dmg<=e.maxhp*MAR.decExec&&e.hp>0){G.decN=(G.decN||0)+1;
-      if(G.floats&&G.floats.length<60)G.floats.push({x:e.x,y:e.y-34,txt:'참수',col:'#ff5a5a',big:20,life:1200,boss:true});return e.hp+1;}}
+  if(n===MAR.dec&&marVip(e)){dmg*=MAR.decDm;G.decN=(G.decN||0)+1;} // 24차: 보스 처형 뺌(사장님 '과함')
   if(n===MAR.mis)dmg*=1+MAR.wastePer*marWaste();
   return dmg;}
 // ③ 대량 응징: 보스 웨이브가 시작되면 길 위 모든 좀비에게 미사일 1번
@@ -6630,7 +6628,7 @@ function marDraw(){if(!G)return;const c=ctx;
     for(const p of f.pts){c.beginPath();c.moveTo(p.x+40*k,p.y-120*k);c.lineTo(p.x,p.y);c.stroke();c.fillStyle='rgba(255,90,40,'+0.5*k+')';c.beginPath();c.arc(p.x,p.y,16*(1.4-k),0,Math.PI*2);c.fill();}c.restore();}}
 function marText(n){
   if(n===MAR.cntr){let a='총반격 명령: 킬체인 타격!·합동 타격이 날 때마다 반격 점수 +1 · 100점마다 전 부대 10초간 공격 속도 +40%';try{if(G&&marHas(n))a+=' (지금 '+(G.cntrPts||0)+'/100)';}catch(_){}return a;}
-  if(n===MAR.dec)return '참수 작전: 보스·괴성꾼·치유체·변종 군주를 먼저 노림 · 이들에게 피해 2배 · 보스 체력 15% 이하면 바로 처치';
+  if(n===MAR.dec)return '참수 작전: 보스·괴성꾼·치유체·변종 군주를 먼저 노림 · 이들에게 피해 2배';
   if(n===MAR.mis){let a='대량 응징: 가진 핵폐기물 1개당 피해 +12%(최대 6개 +72%) · 보스 웨이브가 시작되면 길 위 모든 좀비에게 미사일 1번';try{if(G&&marHas(n))a+=' (지금 핵폐기물 '+marWaste()+'개)';}catch(_){}return a;}
   return '';}
 {const _pt=rpPassiveText;rpPassiveText=function(n){const a=_pt(n),b=marText(n);return a&&b?a+' / '+b:(a||b);};}
