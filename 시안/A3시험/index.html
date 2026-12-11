@@ -6634,4 +6634,172 @@ function marText(n){
 {const _pt=rpPassiveText;rpPassiveText=function(n){const a=_pt(n),b=marText(n);return a&&b?a+' / '+b:(a||b);};}
 {const TAG={[MAR.cntr]:'총반격 명령',[MAR.dec]:'참수 작전',[MAR.mis]:'대량 응징'};
  const _ut=unitTags;unitTags=function(u){const fx=_ut(u);try{for(const k in TAG)if(U[k]===u){fx.unshift(TAG[k]);break;}}catch(_){}return fx;};}
+</script>
+<style>
+/* ===== 25차: 작전 결산(결과 화면) — 둥근 상자 없이 구분선과 글자 크기로만 ===== */
+.s25Rep{ padding:7px 0 2px; font-size:12.5px; line-height:1.5; color:var(--dim); }
+.s25Rep.s25Line{ border-top:1px solid var(--line); padding-top:9px; }
+.s25Rep .s25H{ font-family:var(--f-head); font-weight:800; font-size:12px; letter-spacing:1.5px; color:var(--mute); }
+.s25Rep .s25New{ margin-left:8px; font-size:11.5px; letter-spacing:0; color:var(--amber); border-bottom:2px solid var(--amber); }
+.s25Rep .s25G{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:14px; margin-top:4px; }
+.s25Rep .s25T{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; column-gap:7px; align-items:baseline; align-content:start; }
+.s25Rep .s25T i{ font-style:normal; font-family:var(--f-num); font-weight:800; color:var(--mute); }
+.s25Rep .s25T span{ color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.s25Rep .s25T b,.s25Rep .s25F b{ font-family:var(--f-num); font-weight:800; color:var(--amber); font-variant-numeric:tabular-nums; }
+.s25Rep .s25F{ border-left:1px solid var(--line); padding-left:12px; }
+.s25Rep .s25F div{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.s25Rep .s25G.s25One{ grid-template-columns:minmax(0,1fr); }
+.s25Rep .s25G.s25One .s25T{ grid-template-columns:auto auto auto; justify-content:start; column-gap:9px; }
+.s25Rep .s25G.s25One .s25F{ border-left:0; padding-left:0; }
+@media (max-height:500px){ .s25Rep{ font-size:12px; line-height:1.42; padding-top:5px; } .s25Rep.s25Line{ padding-top:7px; } }
+</style>
+<script>
+/* ===== 25차 재미 업데이트 (2026-12-11): 작전 결산 · 연계 타격 선 · 진급/보스 자막 · 포격 전과 · 미션 실패 문구 =====
+   원칙: 게임 진행(돈·점수·좀비·부대·난수)은 읽기만 한다. 본체는 그대로 두고 함수를 다시 대입해 감싼다.
+   통계는 이 덩어리 안의 변수에만 둔다(판 상태 객체에 새 칸을 만들지 않는다). */
+(function(){
+  var S25=null,curOwner=null,inStrike=false,strikeKills=0,strikeRecs=null,OK=[],inCraft=0;
+  function st(){if(!S25||S25.g!==G)S25={g:G,kills:{},etc:0,dotK:0,strK:0,first:{},strikeBest:null,bossBest:null,prevBest:null,
+      cues:[],cue:null,links:[],linkAt:new WeakMap(),spot:new WeakMap(),jt:new WeakMap(),celObj:null,celTxt:''};return S25;}
+  function noteOne(S,name){var u=U[name];if(!u||S.first[u.t])return;var w=Math.max(1,G.wave|0);S.first[u.t]={w:w,t:G.t,n:name};
+    if(u.t==='rare'&&G.t>0)cuePush(S,{kind:'rank',txt:(inCraft?'첫 병장 진급 · ':'첫 병장 합류 · ')+w+'웨이브',col:'#fff3b8'});}
+  function cuePush(S,c){c.q=G.t;
+    if(S.cues.length>=2){if(c.kind!=='boss')return;var i=-1;for(var k=0;k<S.cues.length;k++)if(S.cues[k].kind!=='boss'){i=k;break;}if(i<0)return;S.cues.splice(i,1);}
+    S.cues.push(c);}
+
+  /* 처치 귀속: 지금 때리는 부대 이름을 기억('' = 부대 없는 공격, null = 공격 밖) */
+  try{var _dd=dealDamage;
+    dealDamage=function(e,s){var prev=curOwner;curOwner=(s&&s.owner&&s.owner.name)||'';
+      try{return _dd.apply(this,arguments);}finally{curOwner=prev;}};OK.push('dd');}catch(_){}
+  try{var _ke=killEnemy;
+    killEnemy=function(e,idx,transport){var k0=-1,b0=0,el=NaN,own=curOwner,ins=inStrike;
+      try{k0=G.kills;b0=G.bossK||0;el=G.t-e.spawnAt;}catch(_){}
+      var r=_ke.apply(this,arguments);
+      try{if(k0>=0&&G.kills>k0){var S=st();
+          if(own)S.kills[own]=(S.kills[own]||0)+1;else if(own==='')S.etc++;else if(ins)S.strK++;else S.dotK++;
+          if(ins)strikeKills++;
+          if((G.bossK||0)>b0&&el>=0){if(S.bossBest==null||el<S.bossBest)S.bossBest=el;
+            cuePush(S,{kind:'boss',txt:'보스 격파 '+(el/1000).toFixed(1)+'초'+(el<20000?' · 20초 내 처치 +200':''),col:'#ffd54a'});}}
+      }catch(_){}
+      return r;};OK.push('ke');}catch(_){}
+
+  /* 포격 전과: 탄착 소리 호출이 포격 하나당 한 번 → 그 경계마다 처치 수를 끊고, 직전 포격의 글자 객체를 확정 */
+  function sealLast(){var r=strikeRecs&&strikeRecs[strikeRecs.length-1];
+    if(r&&!r.done){r.done=true;var f=G.floats[r.i];if(f&&typeof f.txt==='string'&&/^×\d+$/.test(f.txt))r.f=f;}}
+  try{var _bm=SFX.boom;
+    SFX.boom=function(){
+      if(inStrike&&strikeRecs){try{sealLast();strikeRecs.push({k:strikeKills,i:G.floats.length,f:null,done:false});}catch(_){}strikeKills=0;}
+      return _bm.apply(this,arguments);};OK.push('bm');}catch(_){}
+  try{var _us=updateStrikes;
+    updateStrikes=function(dt,transport){
+      if(!G||!G.strikes||!G.strikes.length)return _us.apply(this,arguments);
+      var recs=[];inStrike=true;strikeKills=0;strikeRecs=recs;
+      try{return _us.apply(this,arguments);}
+      finally{try{sealLast();}catch(_){}inStrike=false;strikeRecs=null;
+        try{var S=st();
+          for(var i=0;i<recs.length;i++){var r=recs[i],f=r.f;if(!f)continue;var hitN=+String(f.txt).slice(1);
+            f.txt=r.k>0?('명중 '+hitN+' · 격파 '+r.k):('명중 '+hitN);f.life=1000;f.col='#ffb35c';f.big=15;f.x=Math.max(60,Math.min(W-60,f.x));
+            var b=S.strikeBest;if(!b||r.k>b.k||(r.k===b.k&&hitN>b.h))S.strikeBest={h:hitN,k:r.k};}
+        }catch(_){}}};OK.push('us');}catch(_){}
+
+  /* 연계 타격 선: 실제 발동 때만, 같은 표적 0.7초에 한 번, 동시 최대 3묶음 */
+  function linkAdd(S,e,segs){var now=G.t,L=S.links,last=S.linkAt.get(e);if(last!=null&&now>=last&&now-last<700)return;
+    for(var i=L.length-1;i>=0;i--)if(now-L[i].t0>600||now<L[i].t0)L.splice(i,1);
+    if(L.length>=3||!segs.length)return;S.linkAt.set(e,now);L.push({t0:now,ex:e.x,ey:e.y,segs:segs});}
+  try{var _kh=kcHit;
+    kcHit=function(e,s,dmg){var n0=0,ow=null;try{n0=G.kcN||0;ow=s&&s.owner;}catch(_){}
+      var r=_kh.apply(this,arguments);
+      try{if(ow&&e){var S=st();
+          if(ow.name===KC_SPOT){if(e.kcT>G.t)S.spot.set(e,ow);}
+          else if((G.kcN||0)>n0){var sg=[{x:ow.x,y:ow.y,c:'#ff3d3d',d:0}],sp=S.spot.get(e);if(sp)sg.push({x:sp.x,y:sp.y,c:'#f2cc60',d:1});linkAdd(S,e,sg);}}
+      }catch(_){}
+      return r;};OK.push('kh');}catch(_){}
+  try{var _gh=genHit;
+    genHit=function(e,s,dmg){var a0=0,S=null;
+      try{a0=G.allyN||0;var ow=s&&s.owner;if(ow&&e&&s.dt){S=st();var j=S.jt.get(e);if(!j){j={};S.jt.set(e,j);}j[s.dt]=ow;}}catch(_){}
+      var r=_gh.apply(this,arguments);
+      try{if((G.allyN||0)>a0&&e){S=S||st();var j2=S.jt.get(e)||{},sg=[],seen=[];
+          ['phys','magic','pierce'].forEach(function(k){var t=j2[k];if(t&&seen.indexOf(t)<0){seen.push(t);sg.push({x:t.x,y:t.y,c:'#3ff0e6',d:0});}});
+          linkAdd(S,e,sg);}}catch(_){}
+      return r;};OK.push('gh');}catch(_){}
+  try{var _kd=kcDraw;
+    kcDraw=function(){var r=_kd.apply(this,arguments);
+      try{var S=S25;if(G&&S&&S.g===G&&S.links.length){var c=ctx,now=G.t,L=S.links;c.save();
+          try{c.lineCap='round';c.lineWidth=1.6;
+            for(var i=0;i<L.length;i++){var l=L[i],el=now-l.t0;if(el<0||el>600)continue;c.globalAlpha=Math.max(0,el<80?el/80:1-(el-80)/520)*0.9;
+              for(var k=0;k<l.segs.length;k++){var g=l.segs[k];c.strokeStyle=g.c;c.setLineDash(g.d?[5,4]:[]);c.beginPath();c.moveTo(g.x,g.y);c.lineTo(l.ex,l.ey);c.stroke();}}
+          }finally{c.setLineDash([]);c.restore();}}}catch(_){}
+      return r;};OK.push('kd');}catch(_){}
+
+  /* 계급별 첫 획득 기록 + 첫 병장 자막(조합이면 진급, 보상 등 그 밖이면 합류. 시작 선물은 자막 없음) */
+  try{var _mk=mkTower;
+    mkTower=function(name,slot){var r=_mk.apply(this,arguments);try{if(G&&G.started)noteOne(st(),name);}catch(_){}return r;};OK.push('mk');}catch(_){}
+  try{var _ra=resAdd;
+    resAdd=function(name,paid){var r=_ra.apply(this,arguments);try{if(r&&G&&G.started)noteOne(st(),name);}catch(_){}return r;};OK.push('ra');}catch(_){}
+  try{var _cs=craftSilent;
+    craftSilent=function(result){inCraft++;try{return _cs.apply(this,arguments);}finally{inCraft--;}};OK.push('cs');}catch(_){}
+
+  /* 결과 화면: 저장 직전 최고 점수 기억 · 미션 실패 문구 · 작전 결산 */
+  try{var _ss=saveScore;
+    saveScore=function(){try{if(G){var S=st();if(S.prevBest==null)S.prevBest=getBest(G.diff);}}catch(_){}return _ss.apply(this,arguments);};OK.push('ss');}catch(_){}
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function repHtml(){if(!G)return '';var S=st();
+    var arr=[],n;for(n in S.kills)arr.push({n:n,k:S.kills[n],u:1});
+    if(S.strK)arr.push({n:'지정 포격',k:S.strK});if(S.dotK)arr.push({n:'지속 피해',k:S.dotK});if(S.etc)arr.push({n:'기타',k:S.etc});
+    arr.sort(function(a,b){return b.k-a.k||(a.n<b.n?-1:1);});
+    var top='';for(var i=0;i<arr.length&&i<3;i++){var a=arr[i],ic='';try{if(a.u&&U[a.n])ic=rkI(U[a.n].t)||'';}catch(_){}
+      top+='<i>'+(i+1)+'</i><span>'+ic+esc(a.n)+'</span><b>'+a.k+'</b>';}
+    var F=[];
+    if(S.first.rare&&S.first.rare.t>0)F.push('첫 병장 <b>'+S.first.rare.w+'</b>웨이브');
+    if((G.kcN|0)>0)F.push('킬체인 타격 <b>'+(G.kcN|0)+'</b>회');
+    if((G.allyN|0)>0)F.push('합동 타격 <b>'+(G.allyN|0)+'</b>회');
+    if(S.strikeBest)F.push('포격 최고 명중 <b>'+S.strikeBest.h+'</b>'+(S.strikeBest.k?' · 격파 <b>'+S.strikeBest.k+'</b>':''));
+    if(S.bossBest!=null)F.push('보스 최단 격파 <b>'+(S.bossBest/1000).toFixed(1)+'</b>초');
+    if(!top&&!F.length)return '';
+    var nb=(S.prevBest>0&&G.score>S.prevBest)?'<span class="s25New">최고 점수 갱신</span>':'';
+    return '<div class="s25H">작전 결산'+nb+'</div><div class="s25G'+(top&&F.length?'':' s25One')+'">'+(top?'<div class="s25T">'+top+'</div>':'')+
+      (F.length?'<div class="s25F">'+F.map(function(x){return '<div>'+x+'</div>';}).join('')+'</div>':'')+'</div>';}
+  function repInsert(){var ov=document.getElementById('overlay');if(!ov||!ov.querySelector)return;
+    var sb=ov.querySelector('.endWrap .scoreBox');if(!sb||ov.querySelector('.s25Rep'))return;
+    var h=repHtml();if(!h)return;var d=document.createElement('div'),last=sb.lastElementChild;
+    d.className='s25Rep'+(last&&/recMe|metaLine/.test(last.className||'')?'':' s25Line');d.innerHTML=h;sb.parentNode.insertBefore(d,sb.nextSibling);}
+  try{var _sr=showResult;
+    showResult=function(title,body,showBoss){
+      try{var lb=G&&G.lostBy;
+        if(typeof lb==='string'&&lb.indexOf('미션 실패')===0&&typeof body==='string'&&body.indexOf('좀비가 수용 한계를 넘어섰습니다.')>=0){
+          var nm=lb.replace(/^미션 실패\s*[—\-]\s*/,'');
+          body=body.replace('좀비가 수용 한계를 넘어섰습니다.','미션 실패 — 목표 <b>'+esc(nm)+'</b> 처치 시한을 넘겼습니다.').replace('붕괴 원인:','참고:');}}catch(_){}
+      var r=_sr.call(this,title,body,showBoss);
+      try{repInsert();}catch(_){}
+      return r;};OK.push('sr');}catch(_){}
+  try{var _gw=gameWin;
+    gameWin=function(){var w0=!!(G&&G.won);var r=_gw.apply(this,arguments);try{if(!w0&&G&&G.won)repInsert();}catch(_){}return r;};OK.push('gw');}catch(_){}
+
+  /* 그리기: 축하 띠 부제 + 가운데 자막(한 번에 하나, 웨이브 띠와 방어 성공 자막 사이 줄) */
+  function celDraw(S){var cel=G.celebrate;if(!cel)return;
+    if(S.celObj!==cel){S.celObj=cel;S.celTxt='';var k=null;for(var key in RARITY)if(RARITY[key].name===cel.tier){k=key;break;}
+      var f=k&&S.first[k];if(f&&f.n===cel.name&&f.t===cel.t0)S.celTxt='이번 판 첫 '+cel.tier+' · '+f.w+'웨이브';}
+    if(!S.celTxt||VFX.cap)return;var el2=G.t-cel.t0;if(el2<0||el2>1500)return;
+    var kk=el2/1500,a=Math.max(0,Math.min(1,kk<0.12?kk/0.12:1-(kk-0.12)/0.88)),cy=H/2-30;
+    ctx.save();
+    try{ctx.setTransform(VK,0,0,VK,(A3XS-1)*W*VK/2,0);ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+      ctx.font='800 14px '+FNT_HEAD;ctx.lineWidth=4;ctx.strokeStyle='#0b0d07';ctx.strokeText(S.celTxt,W/2,cy+42);ctx.fillStyle='#fbf6e4';ctx.fillText(S.celTxt,W/2,cy+42);
+    }finally{ctx.restore();}}
+  function cueDraw(S){var now=G.t,c=S.cue,dur=1500;
+    if(c&&(now-c.t0>dur||now<c.t0))S.cue=c=null;
+    if(!c){while(S.cues.length&&(now-S.cues[0].q>6000||now<S.cues[0].q))S.cues.shift();
+      var n=S.cues[0];
+      if(n&&now-n.q>=250&&!G.paused&&!G.navOffer&&!G.rewardPop&&!G.celebrate){S.cues.shift();n.t0=now;S.cue=c=n;}}
+    if(!c||G.celebrate)return;var el=now-c.t0,a=Math.min(1,el/120,(dur-el)/350),s=el<180?1.3-.3*(el/180):1;
+    ctx.save();
+    try{ctx.setTransform(VK*A3XS,0,0,VK,0,0);a3X(W/2,0);ctx.globalAlpha=Math.max(0,a);ctx.translate(W/2,H*.455);ctx.scale(s,s);
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.font='900 23px '+FNT_HEAD;ctx.lineWidth=6;ctx.strokeStyle='#0a0c07';
+      ctx.strokeText(c.txt,0,2);ctx.strokeText(c.txt,0,0);ctx.fillStyle=c.col||'#fff3b8';ctx.fillText(c.txt,0,0);
+    }finally{ctx.restore();}}
+  try{var _dr=draw;
+    draw=function(){var r=_dr.apply(this,arguments);
+      try{var S=S25;if(G&&G.started&&!G.over&&S&&S.g===G){celDraw(S);cueDraw(S);}}catch(_){}
+      return r;};OK.push('dr');}catch(_){}
+  try{if(typeof window!=='undefined')window.__s25=function(){return {s:S25,ok:OK};};}catch(_){}
+})();
 </script></html>
