@@ -1,105 +1,10 @@
-// AH-64E 입체 모형: 도형 조립 + 그을음(주변 가림) 굽기. 단위 m, 앞 = +Z, 위 = +Y, 바닥 = 0
+// AH-64E 아파치. game = 게임 화면용 과장판(몸통·무장 굵게, 길이 짧게, 테두리)
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
-import { mergeGeometries, mergeVertices } from './lib/BufferGeometryUtils.js';
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const C = { od: 0x3f4630, od2: 0x363d2a, dark: 0x24272a, steel: 0x6d7073, rubber: 0x17181a, sand: 0x8a8258, yellow: 0xc9a227, lens: 0x0d1a22 };
+import { createKit, V, C } from './kit.js';
 
-function rand(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
-
-function paintTextures() {
-  const N = 1024, r = rand(77);
-  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
-  const col = mk(), h = mk(), a = col.getContext('2d'), b = h.getContext('2d');
-  a.fillStyle = '#e4e4e4'; a.fillRect(0, 0, N, N); b.fillStyle = '#808080'; b.fillRect(0, 0, N, N);
-  for (let i = 0; i < 260; i++) {                      // 얼룩
-    const x = r() * N, y = r() * N, s = 40 + r() * 150, k = r() < .5 ? '0,0,0' : '255,255,255';
-    for (const dx of [0, N, -N]) for (const dy of [0, N, -N]) {
-      const g = a.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, s);
-      g.addColorStop(0, `rgba(${k},.055)`); g.addColorStop(1, `rgba(${k},0)`); a.fillStyle = g; a.fillRect(x + dx - s, y + dy - s, 2 * s, 2 * s);
-    }
-  }
-  const line = (x0, y0, x1, y1) => {
-    for (const [g, s, w] of [[a, 'rgba(0,0,0,.6)', 3.5], [b, '#3a3a3a', 4]]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
-    const L = Math.hypot(x1 - x0, y1 - y0), n = Math.floor(L / 26), nx = -(y1 - y0) / L * 11, ny = (x1 - x0) / L * 11;
-    for (let i = 1; i < n; i++) {                       // 못머리
-      const x = x0 + (x1 - x0) * i / n + nx, y = y0 + (y1 - y0) * i / n + ny;
-      a.fillStyle = 'rgba(0,0,0,.24)'; a.beginPath(); a.arc(x, y, 2.6, 0, 7); a.fill(); b.fillStyle = '#b4b4b4'; b.beginPath(); b.arc(x, y, 3, 0, 7); b.fill();
-    }
-  };
-  const xs = [0, 210, 470, 700, N], ys = [0, 300, 560, 800, N];
-  for (const y of ys) line(0, y, N, y);
-  for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) if (r() < .72) line(xs[i], ys[j], xs[i], ys[j + 1]);
-  for (let i = 0; i < 9; i++) {                         // 점검구
-    const x = 60 + r() * 800, y = 60 + r() * 800, w = 70 + r() * 90, q = 50 + r() * 60;
-    a.strokeStyle = 'rgba(0,0,0,.34)'; a.lineWidth = 2.5; a.strokeRect(x, y, w, q); b.strokeStyle = '#474747'; b.lineWidth = 3; b.strokeRect(x, y, w, q);
-  }
-  for (let i = 0; i < 1500; i++) {                      // 긁힘
-    const x = r() * N, y = r() * N; a.strokeStyle = r() < .55 ? 'rgba(255,255,255,.13)' : 'rgba(0,0,0,.12)'; a.lineWidth = .6 + r(); a.beginPath(); a.moveTo(x, y); a.lineTo(x + (r() - .5) * 26, y + (r() - .5) * 26); a.stroke();
-  }
-  const src = b.getImageData(0, 0, N, N).data, nm = mk(), rm = mk(), nc = nm.getContext('2d'), rc = rm.getContext('2d'), ni = nc.createImageData(N, N), ri = rc.createImageData(N, N), ci = a.getImageData(0, 0, N, N).data;
-  const H = (x, y) => src[(((y + N) % N) * N + (x + N) % N) * 4];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const i = (y * N + x) * 4, dx = (H(x - 1, y) - H(x + 1, y)) / 255 * 1.6, dy = (H(x, y + 1) - H(x, y - 1)) / 255 * 1.6, l = Math.hypot(dx, dy, 1);
-    ni.data[i] = (dx / l * .5 + .5) * 255; ni.data[i + 1] = (dy / l * .5 + .5) * 255; ni.data[i + 2] = (1 / l * .5 + .5) * 255; ni.data[i + 3] = 255;
-    ri.data[i] = 255; ri.data[i + 1] = Math.min(255, 255 - (ci[i] - 205) * .9); ri.data[i + 2] = 255; ri.data[i + 3] = 255;
-  }
-  nc.putImageData(ni, 0, 0); rc.putImageData(ri, 0, 0);
-  const T = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
-  return { map: T(col, true), normalMap: T(nm), rm: T(rm) };
-}
-
-export function buildApache() {
-  const parts = [];
-  const add = (g, color, { mat = 'paint', group = 'body', wear = 1, m } = {}) => { if (m) g.applyMatrix4(m); parts.push({ g, color, mat, group, wear }); return g; };
-  const M = (p, rot = [0, 0, 0], s = [1, 1, 1]) => new THREE.Matrix4().compose(V(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), V(...s));
-  const box = (w, h, d, p, rot, color = C.od, o = {}) => add(new RoundedBoxGeometry(w, h, d, 2, Math.min(o.r ?? .05, w * .3, h * .3, d * .3)), color, { ...o, m: M(p, rot) });
-  const cyl = (r0, r1, len, p, rot, color = C.od, o = {}) => {            // 모서리 깎인 원통
-    const c = Math.min(.035, r0 * .28 + .001, len * .2), pts = [[0, -len / 2], [r0 - c, -len / 2], [r0, -len / 2 + c], [r1, len / 2 - c], [r1 - Math.min(c, r1 * .5), len / 2], [0, len / 2]].map(q => new THREE.Vector2(...q));
-    return add(crease(new THREE.LatheGeometry(pts, o.seg ?? 20)), color, { ...o, m: M(p, rot) });
-  };
-  const beam = (a, b, w, h, color = C.od, o = {}) => {
-    const d = b.clone().sub(a), q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), d.clone().normalize());
-    return add(new RoundedBoxGeometry(w, h, d.length() + w * .5, 1, Math.min(w, h) * .25), color, { ...o, m: new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), q, V(1, 1, 1)) });
-  };
-  const rod = (a, b, r, color = C.steel, o = {}) => {
-    const d = b.clone().sub(a), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.clone().normalize());
-    return add(new THREE.CylinderGeometry(r, r, d.length(), o.seg ?? 10), color, { ...o, m: new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), q, V(1, 1, 1)) });
-  };
-  function crease(g) { const n = g.toNonIndexed(); n.computeVertexNormals(); return smooth(n, 38); }
-  function smooth(g, deg) {                                                // 각진 곳만 남기고 매끈하게
-    const p = g.attributes.position, n = g.attributes.normal, map = new Map(), cos = Math.cos(deg * Math.PI / 180);
-    const k = i => `${Math.round(p.getX(i) * 2e3)},${Math.round(p.getY(i) * 2e3)},${Math.round(p.getZ(i) * 2e3)}`, F = [], keys = [];
-    for (let i = 0; i < p.count; i++) { F.push(V(n.getX(i), n.getY(i), n.getZ(i))); const s = k(i); keys.push(s); (map.get(s) || map.set(s, []).get(s)).push(i); }
-    for (let i = 0; i < p.count; i++) { const s = V(0, 0, 0); for (const j of map.get(keys[i])) if (F[j].dot(F[i]) > cos) s.add(F[j]); s.normalize(); if (s.lengthSq() > .5) n.setXYZ(i, s.x, s.y, s.z); }
-    return g;
-  }
-  // 단면을 이어 몸체 만들기: {z, x, w, b, t, n}
-  function loft(secs, seg = 28, steps = 4) {
-    const K = ['z', 'x', 'w', 'b', 't', 'n'], full = [];
-    for (let i = 0; i < secs.length - 1; i++) for (let s = 0; s < steps; s++) {
-      const u = s / steps, o = {}; for (const k of K) {
-        const d = k === 'n' ? 4 : 0, g = j => secs[Math.max(0, Math.min(secs.length - 1, j))][k] ?? d, [p0, p1, p2, p3] = [g(i - 1), g(i), g(i + 1), g(i + 2)];
-        o[k] = k === 'z' ? p1 + (p2 - p1) * u : p1 + .5 * u * (p2 - p0 + u * (2 * p0 - 5 * p1 + 4 * p2 - p3 + u * (3 * (p1 - p2) + p3 - p0)));
-      } full.push(o);
-    }
-    full.push({ n: 4, x: 0, ...secs.at(-1) });
-    const pos = [], idx = [];
-    full.forEach(s => { for (let j = 0; j < seg; j++) { const a = j / seg * 2 * Math.PI, c = Math.cos(a), d = Math.sin(a), e = 2 / s.n; pos.push(s.x + s.w * Math.sign(c) * Math.abs(c) ** e, (s.t + s.b) / 2 + (s.t - s.b) / 2 * Math.sign(d) * Math.abs(d) ** e, s.z); } });
-    for (let i = 0; i < full.length - 1; i++) for (let j = 0; j < seg; j++) { const a = i * seg + j, b = i * seg + (j + 1) % seg; idx.push(a, a + seg, b, b, a + seg, b + seg); }
-    for (const [i, f] of [[0, 1], [full.length - 1, 0]]) { const c = pos.length / 3, s = full[i]; pos.push(s.x, (s.t + s.b) / 2, s.z); for (let j = 0; j < seg; j++) { const a = i * seg + j, b = i * seg + (j + 1) % seg; f ? idx.push(c, a, b) : idx.push(c, b, a); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
-    const v = g.toNonIndexed(); v.computeVertexNormals();
-    const q = v.attributes.position, nn = v.attributes.normal;             // 뒤집힌 방향 바로잡기
-    const mid = V(0, 0, 0); g.computeBoundingBox(); g.boundingBox.getCenter(mid); let sgn = 0;
-    for (let i = 0; i < q.count; i += 3) sgn += (q.getX(i) - mid.x) * nn.getX(i) + (q.getY(i) - mid.y) * nn.getY(i);
-    if (sgn < 0) { for (let i = 0; i < q.count; i += 3) { const t = [q.getX(i), q.getY(i), q.getZ(i)]; q.setXYZ(i, q.getX(i + 1), q.getY(i + 1), q.getZ(i + 1)); q.setXYZ(i + 1, ...t); } v.computeVertexNormals(); }
-    return smooth(v, 50);
-  }
-  // 판 도형(옆모습 외곽선 + 두께)
-  const plate = (pts, th, bevel = .03) => { const s = new THREE.Shape(pts.map(p => new THREE.Vector2(...p))); const g = new THREE.ExtrudeGeometry(s, { depth: th - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 6 }); g.translate(0, 0, -th / 2 + bevel); return smooth(g, 40); };
-  const both = f => { f(1); f(-1); };
-
+export function buildApache(game) {
+  const { parts, add, M, box, cyl, beam, rod, crease, smooth, loft, plate, both, finish } = createKit();
   /* ── 동체 ── */
   add(loft([
     { z: 5.0, w: .3, b: 1.6, t: 2.08 }, { z: 4.7, w: .43, b: 1.42, t: 2.24 }, { z: 4.1, w: .54, b: 1.26, t: 2.4 }, { z: 3.1, w: .6, b: 1.15, t: 2.5 },
@@ -197,7 +102,7 @@ export function buildApache() {
   cyl(.2, .17, .75, [0, 4.05, 0], [0, 0, 0], C.dark); cyl(.36, .36, .08, [0, 3.95, 0], [0, 0, 0], C.steel, { seg: 28 }); cyl(.13, .13, .75, [0, 4.55, 0], [0, 0, 0], C.steel);
   cyl(.34, .3, .16, [0, 0, 0], [0, 0, 0], C.dark, { ...hub, seg: 28 }); cyl(.22, .2, .28, [0, 0, 0], [0, 0, 0], C.steel, { ...hub });
   for (let k = 0; k < 4; k++) {
-    const rot = new THREE.Matrix4().makeRotationY(k * Math.PI / 2 + Math.PI / 4), n = parts.length;
+    const rot = new THREE.Matrix4().makeRotationY(k * Math.PI / 2 + Math.PI / 4).multiply(new THREE.Matrix4().makeScale(game ? .82 : 1, 1, game ? 2.1 : 1)), n = parts.length;
     box(.7, .1, .26, [.55, 0, 0], [0, 0, 0], C.dark, hub); box(.55, .17, .2, [1.0, 0, 0], [0, 0, 0], C.od2, hub); cyl(.05, .05, .26, [.82, 0, .02], [0, 0, 0], C.steel, hub); cyl(.05, .05, .24, [1.18, 0, 0], [0, 0, 0], C.steel, hub);
     rod(V(.42, -.4, .22), V(.8, -.04, .22), .03, C.steel, hub); rod(V(.45, .09, -.2), V(1.0, .1, -.16), .035, C.steel, hub);
     const S = new THREE.Shape([[1.2, -.14], [1.55, -.27], [5.6, -.27], [6.15, -.02], [6.15, .2], [5.6, .25], [1.55, .25], [1.2, .14]].map(q => new THREE.Vector2(...q)));
@@ -213,32 +118,10 @@ export function buildApache() {
   const tr = { group: 'tail' }; cyl(.1, .1, .2, [0, 0, 0], [0, 0, Math.PI / 2], C.steel, tr);
   for (const [a, x] of [[0, .05], [180, .05], [55, -.05], [235, -.05]]) { const n = parts.length; box(.05, .3, .1, [x, .2, 0], [0, 0, 0], C.dark, tr); box(.035, .88, .21, [x, .74, 0], [0, .12, 0], 0x2d302e, { ...tr, r: .015 }); box(.038, .1, .212, [x, 1.1, 0], [0, .12, 0], C.yellow, { ...tr, r: .01, wear: 0 }); const m = new THREE.Matrix4().makeRotationX(a * Math.PI / 180); for (let i = n; i < parts.length; i++) parts[i].g.applyMatrix4(m); }
 
-  /* ── 합치기 · 칠 · 그을음 굽기 ── */
-  const OFF = { body: V(0, 0, 0), rotor: V(0, HY, 0), tail: V(.44, 4.12, -7.05) }, vox = .09, O = V(-7, -.1, -8), D = [156, 64, 156], occ = new Uint8Array(D[0] * D[1] * D[2]);
-  const at = (x, y, z) => { const i = (x - O.x) / vox | 0, j = (y - O.y) / vox | 0, k = (z - O.z) / vox | 0; return i < 0 || j < 0 || k < 0 || i >= D[0] || j >= D[1] || k >= D[2] ? -1 : (k * D[1] + j) * D[0] + i; };
-  for (const p of parts) { if (p.g.index) p.g = p.g.toNonIndexed(); if (p.group !== 'body' || p.mat === 'glass') continue; const q = p.g.attributes.position;
-    for (let i = 0; i < q.count; i += 3) { const A = V().fromBufferAttribute(q, i), B = V().fromBufferAttribute(q, i + 1).sub(A), E = V().fromBufferAttribute(q, i + 2).sub(A), n = Math.min(60, Math.ceil(Math.max(B.length(), E.length(), B.distanceTo(E)) / (vox * .7))); for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) { const t = at(A.x + B.x * u / n + E.x * v / n, A.y + B.y * u / n + E.y * v / n, A.z + B.z * u / n + E.z * v / n); if (t >= 0) occ[t] = 1; } } }
-  const dirs = []; for (let i = 0; i < 40; i++) { const y = 1 - (i + .5) / 20, r = Math.sqrt(1 - y * y), a = i * 2.39996; dirs.push([r * Math.cos(a), y, r * Math.sin(a)]); }
-  const cache = new Map(), ao = (x, y, z, nx, ny, nz) => { const key = [x, y, z].map(v => Math.round(v * 40)).join() + [nx, ny, nz].map(v => Math.round(v * 3)).join(); let c = cache.get(key); if (c !== undefined) return c; let s = 0, w = 0;
-    for (const [a, b, d] of dirs) { const dt = a * nx + b * ny + d * nz; if (dt < .15) continue; w += dt; let hit = 0; for (let t = 2.1; t < 13; t += 1) { const px = x + nx * vox * 1.1 + a * vox * t, py = y + ny * vox * 1.1 + b * vox * t, pz = z + nz * vox * 1.1 + d * vox * t; if (py < 0) { hit = .35; break; } const o = at(px, py, pz); if (o >= 0 && occ[o]) { hit = 1 - t / 18; break; } } s += dt * hit; }
-    c = 1 - .82 * s / w; cache.set(key, c); return c; };
-  const tex = paintTextures(), mats = {
-    paint: new THREE.MeshStandardMaterial({ name: 'paint', vertexColors: true, map: tex.map, normalMap: tex.normalMap, normalScale: new THREE.Vector2(.9, .9), roughnessMap: tex.rm, roughness: .92, metalness: .12 }),
-    gloss: new THREE.MeshStandardMaterial({ name: 'gloss', vertexColors: true, roughness: .12, metalness: .25 }),
-    glass: new THREE.MeshStandardMaterial({ name: 'glass', color: 0x14242a, roughness: .05, metalness: .7, transparent: true, opacity: .7, side: THREE.DoubleSide, depthWrite: false }) };
-  const root = new THREE.Group(), groups = {}, tmp = new THREE.Color(), hot = new THREE.Color(0xa9ab9a); root.name = 'AH-64E';
-  for (const k of ['body', 'rotor', 'tail']) { groups[k] = new THREE.Group(); groups[k].name = k; groups[k].position.copy(OFF[k]); root.add(groups[k]); }
-  const bins = {}; let tris = 0;
-  for (const { g, color, mat, group, wear } of parts) {
-    const p = g.attributes.position, n = g.attributes.normal, col = new Float32Array(p.count * 3), uv = new Float32Array(p.count * 2), base = new THREE.Color(color); tris += p.count / 3;
-    for (let i = 0; i < p.count; i++) {
-      const f = i - i % 3, ax = Math.abs(n.getX(f) + n.getX(f + 1) + n.getX(f + 2)), ay = Math.abs(n.getY(f) + n.getY(f + 1) + n.getY(f + 2)), az = Math.abs(n.getZ(f) + n.getZ(f + 1) + n.getZ(f + 2)), x = p.getX(i), y = p.getY(i), z = p.getZ(i), S = 2.6;
-      const [u, v] = ax >= ay && ax >= az ? [z, y] : ay >= az ? [z, x] : [x, y]; uv[2 * i] = u / S; uv[2 * i + 1] = v / S;
-      const mx = Math.max(Math.abs(n.getX(i)), Math.abs(n.getY(i)), Math.abs(n.getZ(i))), edge = wear && g.type === 'RoundedBoxGeometry' && mx < .93 ? .15 : 0; tmp.copy(base).lerp(hot, edge);
-      const a = group === 'body' && mat !== 'glass' ? ao(x, y, z, n.getX(i), n.getY(i), n.getZ(i)) : .95, grime = group === 'body' ? .9 + .1 * Math.min(1, y / 1.6) : 1; tmp.multiplyScalar(a * grime); col.set([tmp.r, tmp.g, tmp.b], 3 * i);
-    }
-    const o = new THREE.BufferGeometry(); o.setAttribute('position', p.clone()); o.setAttribute('normal', n.clone()); o.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); o.setAttribute('color', new THREE.BufferAttribute(col, 3)); (bins[group + ':' + mat] ??= []).push(o);
+  if (game) for (const p of parts) {
+    if (p.g.index) p.g = p.g.toNonIndexed(); const q = p.g.attributes.position;
+    if (p.group === 'body') { p.g.computeBoundingBox(); const b = p.g.boundingBox, gun = b.max.y < 1.2 && b.min.z > 2.6; for (let i = 0; i < q.count; i++) { let x = q.getX(i), y = q.getY(i), z = q.getZ(i); if (b.min.y > 4.5) { q.setXYZ(i, x * 1.3, y, z * 1.3); continue; } if (gun) { x *= 1.9; z = 3 + (z - 3) * 1.75; } const tl = Math.max(0, -z - 3) / 4; q.setXYZ(i, x * (1.62 + tl * .35), y, z > 0 ? z * .9 : z * .8); } }
+    p.g.computeVertexNormals(); smooth(p.g, 40);
   }
-  let calls = 0; for (const k in bins) { const [g, m] = k.split(':'), mesh = new THREE.Mesh(mergeVertices(mergeGeometries(bins[k]), 1e-4), mats[m]); mesh.name = k.replace(':', '_'); mesh.castShadow = m !== 'glass'; mesh.receiveShadow = true; groups[g].add(mesh); calls++; }
-  return { root, rotor: groups.rotor, tail: groups.tail, mats, tris: Math.round(tris), calls, parts: parts.length };
+  return finish({ name: 'AH-64E', rotor: [0, HY, 0], tail: [.44 * (game ? 1.8 : 1), 4.12, -7.05 * (game ? .8 : 1)], skip: game && .22, line: game && .1 });
 }

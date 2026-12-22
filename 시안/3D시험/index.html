@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>AH-64E 아파치 입체 시험 — 좀비 라인 디펜스</title>
+<title>육군 장비 입체 시험 — 좀비 라인 디펜스</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css">
 <style>
@@ -23,7 +23,12 @@ h1,h2{font-family:"SUIT Variable",SUIT,sans-serif;font-weight:800;letter-spacing
 #bar button[aria-pressed=true]{border-color:var(--on);color:#fff}
 #bar button:focus-visible{outline:2px solid var(--on);outline-offset:-3px}
 #bar i{width:1px;background:var(--line);margin:12px 6px}
-#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+[hidden]{display:none!important}
+#pick{position:absolute;right:max(16px,env(safe-area-inset-right));top:14px;display:flex;flex-direction:column;align-items:flex-end}
+#pick button{min-height:46px;padding:0 4px 0 18px;border:0;border-right:4px solid transparent;background:none;color:var(--dim);font:800 18px "SUIT Variable",SUIT,sans-serif;cursor:pointer;padding-right:12px}
+#pick button[aria-pressed=true]{color:#fff;border-color:var(--on)}
+#pick button:focus-visible{outline:2px solid var(--on)}
+#msg{pointer-events:none;position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
 main{max-width:1180px;margin:0 auto;padding:44px 20px 72px}
 main h2{font-size:clamp(21px,3vw,30px);margin-bottom:16px}
 .cmp{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0 18px;margin-bottom:52px}
@@ -31,14 +36,13 @@ main h2{font-size:clamp(21px,3vw,30px);margin-bottom:16px}
 .cmp img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#2e302b}
 .cmp figcaption{padding:10px 0 0;border-top:3px solid var(--line);margin-top:10px;font-size:14px;color:var(--dim)}
 .cmp figcaption b{display:block;color:var(--ink);font-size:16px}
-.size{display:flex;align-items:flex-end;flex-wrap:wrap;gap:26px;background:#5d6b48;padding:22px;margin-bottom:12px}
-.size div{text-align:center;font-size:13px}
-.size img{display:block;margin:0 auto 6px;object-fit:contain}
+.cmp.top img{background:#5d6b48;padding:9%;box-sizing:border-box}
+.battle{display:block;width:100%;max-width:1000px;margin-bottom:12px}
 .note{color:var(--dim);font-size:14px;margin:0 0 52px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0}
 dt,dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
 dt{color:var(--dim);padding-right:28px}
-@media(max-width:720px){.cmp{grid-template-columns:1fr;gap:26px}#head p{display:none}#bar button{padding:0 10px;font-size:14px}}
+@media(max-width:720px){.cmp{grid-template-columns:1fr 1fr;gap:26px}#head p{display:none}#bar button{padding:0 10px;font-size:14px}}
 @media(max-height:460px){#head p{display:none}#bar button{min-height:44px;font-size:14px;padding:0 9px}#bar i{margin:12px 2px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
@@ -46,27 +50,77 @@ dt{color:var(--dim);padding-right:28px}
 <body>
 <div id="stage">
   <div id="msg">모형을 조립하는 중입니다</div>
-  <div id="head"><h1>AH-64E 아파치</h1><p>끌면 돌아가고, 두 손가락이나 휠로 확대됩니다</p></div>
+  <div id="head"><h1>K2 흑표 전차</h1><p>끌면 돌아가고, 두 손가락이나 휠로 확대됩니다</p></div>
+  <div id="pick" role="group" aria-label="모형 고르기"><button data-m="k2">K2 흑표</button><button data-m="chunmoo">천무</button><button data-m="biho">비호복합</button><button data-m="apache">아파치</button></div>
   <div id="bar">
     <button data-v="hero" aria-pressed="true">비스듬히</button><button data-v="front">앞</button><button data-v="side">옆</button><button data-v="back">뒤</button><button data-v="top">위</button><button data-v="game">게임 시점</button><i></i>
-    <button id="rot" aria-pressed="true">날개 회전</button><button id="spin" aria-pressed="false">자동 돌기</button><button id="wire" aria-pressed="false">뼈대 보기</button><button id="glb">입체 파일 저장</button>
+    <button id="over" aria-pressed="false">게임용 과장판</button><button id="rot" aria-pressed="true">날개 회전</button><button id="spin" aria-pressed="false">자동 돌기</button><button id="wire" aria-pressed="false">뼈대 보기</button><button id="glb">입체 파일 저장</button>
   </div>
 </div>
 <main>
-  <h2>같은 헬기, 만든 방법별 비교</h2>
-  <div class="cmp" id="cmp">
-    <figure><img src="img/now.png" alt="지금 게임에 쓰는 아파치 그림"><figcaption><b>지금 게임 그림</b>위에서 본 평면 그림</figcaption></figure>
-    <figure><img src="img/codex.jpg" alt="코덱스가 그린 아파치"><figcaption><b>코덱스 그림</b>입체처럼 보이지만 돌려 볼 수 없는 그림 한 장</figcaption></figure>
-    <figure><img src="img/gemini.jpg" alt="제미나이가 그린 아파치"><figcaption><b>제미나이 그림</b>역시 그림 한 장. 부품 묘사가 촘촘함</figcaption></figure>
-    <figure><img src="img/model.jpg" alt="직접 조립한 입체 모형"><figcaption><b>입체 모형</b>위 화면에서 돌려 보는 진짜 입체</figcaption></figure>
+  <h2>실제 전투 화면에 넣어 본 모습</h2>
+  <img class="battle" src="img/battle.png" alt="전투 화면에서 지금 그림, 입체 모형, 코덱스, 제미나이 그림을 네 줄로 비교한 화면">
+  <p class="note">줄마다 왼쪽부터 아파치, K2 흑표, 천무, 비호복합입니다. 휴대폰 화면 크기로 띄운 뒤 확대했습니다. 게임 본체의 그림은 아직 바꾸지 않았습니다.</p>
+  <section data-for="k2">
+  <h2>K2 흑표: 위에서 본 게임용 그림</h2>
+  <div class="cmp top">
+    <figure><img src="img/n_k2.png" alt="K2 흑표 지금 게임 그림"><figcaption><b>지금 게임 그림</b>현재 쓰는 그림</figcaption></figure>
+    <figure><img src="img/m_k2.png" alt="K2 흑표 입체 모형"><figcaption><b>입체 모형</b>굵게 과장하고 외곽선을 두름</figcaption></figure>
+    <figure><img src="img/c_k2.png" alt="K2 흑표 코덱스 그림"><figcaption><b>코덱스 그림</b>같은 문구로 맡김</figcaption></figure>
+    <figure><img src="img/g_k2.png" alt="K2 흑표 제미나이 그림"><figcaption><b>제미나이 그림</b>같은 문구로 맡김</figcaption></figure>
   </div>
-  <h2>게임 크기로 줄였을 때</h2>
-  <div class="size" id="size">
-    <div><img src="img/now.png" width="64" height="64" alt="">지금</div><div><img src="img/top.png" width="64" height="64" alt="">모형</div>
-    <div><img src="img/now.png" width="128" height="128" alt="">지금</div><div><img src="img/top.png" width="128" height="128" alt="">모형</div>
-    <div><img src="img/now.png" width="220" height="220" alt="">지금</div><div><img src="img/top.png" width="220" height="220" alt="">모형</div>
+  <h2>K2 흑표: 비스듬히 본 모습</h2>
+  <div class="cmp" style="--n:2">
+    <figure><img src="img/model_k2.jpg" alt="K2 흑표 입체 모형"><figcaption><b>입체 모형</b>위 화면에서 돌려 볼 수 있음</figcaption></figure>
+    <figure><img src="img/codex_k2.jpg" alt="K2 흑표 코덱스 그림"><figcaption><b>코덱스 그림</b>한 장짜리 그림</figcaption></figure>
   </div>
-  <p class="note">모형을 바로 위에서 찍어 그림으로 뽑은 것입니다. 실제 비율 그대로라 작은 크기에서는 몸통이 가늘어 지금 그림보다 덜 알아보입니다. 게임에 넣으려면 몸통과 무장을 굵게 과장하고 외곽선을 둘러야 합니다.</p>
+  <p class="note">제미나이는 서버가 붐벼 이 각도의 그림을 받지 못했습니다.</p>
+  </section>
+  <section data-for="chunmoo" hidden>
+  <h2>천무: 위에서 본 게임용 그림</h2>
+  <div class="cmp top">
+    <figure><img src="img/n_chunmoo.png" alt="천무 지금 게임 그림"><figcaption><b>지금 게임 그림</b>현재 쓰는 그림</figcaption></figure>
+    <figure><img src="img/m_chunmoo.png" alt="천무 입체 모형"><figcaption><b>입체 모형</b>굵게 과장하고 외곽선을 두름</figcaption></figure>
+    <figure><img src="img/c_chunmoo.png" alt="천무 코덱스 그림"><figcaption><b>코덱스 그림</b>같은 문구로 맡김</figcaption></figure>
+    <figure><img src="img/g_chunmoo.png" alt="천무 제미나이 그림"><figcaption><b>제미나이 그림</b>같은 문구로 맡김</figcaption></figure>
+  </div>
+  <h2>천무: 비스듬히 본 모습</h2>
+  <div class="cmp" style="--n:3">
+    <figure><img src="img/model_chunmoo.jpg" alt="천무 입체 모형"><figcaption><b>입체 모형</b>위 화면에서 돌려 볼 수 있음</figcaption></figure>
+    <figure><img src="img/codex_chunmoo.jpg" alt="천무 코덱스 그림"><figcaption><b>코덱스 그림</b>한 장짜리 그림</figcaption></figure>
+    <figure><img src="img/gemini_chunmoo.jpg" alt="천무 제미나이 그림"><figcaption><b>제미나이 그림</b>한 장짜리 그림</figcaption></figure>
+  </div>
+  </section>
+  <section data-for="biho" hidden>
+  <h2>비호복합: 위에서 본 게임용 그림</h2>
+  <div class="cmp top">
+    <figure><img src="img/n_biho.png" alt="비호복합 지금 게임 그림"><figcaption><b>지금 게임 그림</b>현재 쓰는 그림</figcaption></figure>
+    <figure><img src="img/m_biho.png" alt="비호복합 입체 모형"><figcaption><b>입체 모형</b>굵게 과장하고 외곽선을 두름</figcaption></figure>
+    <figure><img src="img/c_biho.png" alt="비호복합 코덱스 그림"><figcaption><b>코덱스 그림</b>같은 문구로 맡김</figcaption></figure>
+    <figure><img src="img/g_biho.png" alt="비호복합 제미나이 그림"><figcaption><b>제미나이 그림</b>같은 문구로 맡김</figcaption></figure>
+  </div>
+  <h2>비호복합: 비스듬히 본 모습</h2>
+  <div class="cmp" style="--n:2">
+    <figure><img src="img/model_biho.jpg" alt="비호복합 입체 모형"><figcaption><b>입체 모형</b>위 화면에서 돌려 볼 수 있음</figcaption></figure>
+    <figure><img src="img/codex_biho.jpg" alt="비호복합 코덱스 그림"><figcaption><b>코덱스 그림</b>한 장짜리 그림</figcaption></figure>
+  </div>
+  <p class="note">제미나이는 서버가 붐벼 이 각도의 그림을 받지 못했습니다.</p>
+  </section>
+  <section data-for="apache" hidden>
+  <h2>아파치: 위에서 본 게임용 그림</h2>
+  <div class="cmp top">
+    <figure><img src="img/n_apache.png" alt="아파치 지금 게임 그림"><figcaption><b>지금 게임 그림</b>현재 쓰는 그림</figcaption></figure>
+    <figure><img src="img/m_apache.png" alt="아파치 입체 모형"><figcaption><b>입체 모형</b>굵게 과장하고 외곽선을 두름</figcaption></figure>
+    <figure><img src="img/c_apache.png" alt="아파치 코덱스 그림"><figcaption><b>코덱스 그림</b>같은 문구로 맡김</figcaption></figure>
+    <figure><img src="img/g_apache.png" alt="아파치 제미나이 그림"><figcaption><b>제미나이 그림</b>같은 문구로 맡김</figcaption></figure>
+  </div>
+  <h2>아파치: 비스듬히 본 모습</h2>
+  <div class="cmp" style="--n:3">
+    <figure><img src="img/model.jpg" alt="아파치 입체 모형"><figcaption><b>입체 모형</b>위 화면에서 돌려 볼 수 있음</figcaption></figure>
+    <figure><img src="img/codex.jpg" alt="아파치 코덱스 그림"><figcaption><b>코덱스 그림</b>한 장짜리 그림</figcaption></figure>
+    <figure><img src="img/gemini.jpg" alt="아파치 제미나이 그림"><figcaption><b>제미나이 그림</b>한 장짜리 그림</figcaption></figure>
+  </div>
+  </section>
   <h2>모형 정보</h2>
   <dl id="info"></dl>
 </main>
@@ -75,42 +129,58 @@ import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { RoomEnvironment } from './lib/RoomEnvironment.js';
 import { buildApache } from './apache.js';
+import { buildK2 } from './k2.js';
+import { buildChunmoo } from './chunmoo.js';
+import { buildBiho } from './biho.js';
+const MODELS = {
+  apache: { t: 'AH-64E 아파치', fn: buildApache, out: 'AH-64E', rot: '날개 회전', w: '회전날개 포함' },
+  k2: { t: 'K2 흑표 전차', fn: buildK2, out: 'K2' },
+  chunmoo: { t: '천무 다연장 로켓', fn: buildChunmoo, out: 'K239' },
+  biho: { t: '비호복합 대공포', fn: buildBiho, out: 'Biho', rot: '레이더 회전' } };
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), stage = $('#stage'), shot = Q.get('shot');
 const cut = shot === 'cut';                                   // 배경 없는 그림 뽑기
 try {
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!shot });
   R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
-  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = cut ? 2.1 : 1.22; stage.prepend(R.domElement);
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.22; stage.prepend(R.domElement);
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .42;
   if (!cut) R.setClearColor(0, 0);
   const sun = new THREE.DirectionalLight(0xffe9cc, 4.4); sun.position.set(11, 15, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 2, far: 45 }); scene.add(sun);
   const rim = new THREE.DirectionalLight(0x8fbdf0, 2.6); rim.position.set(-10, 6, -9); scene.add(rim);
   if (!cut) { const f = new THREE.Mesh(new THREE.CircleGeometry(80, 64), new THREE.ShadowMaterial({ opacity: .5 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; scene.add(f); }
-  const A = buildApache(); scene.add(A.root); A.rotor.rotation.y = .62;
+  let id = MODELS[Q.get('m')] ? Q.get('m') : 'k2', game = Q.get('g') === '1', A, B; const made = {};
   const cam = new THREE.PerspectiveCamera(30, 1, .1, 200), ctl = new OrbitControls(cam, R.domElement);
   ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 7; ctl.maxDistance = 46; ctl.maxPolarAngle = 1.56;
-  // 각도(도): 좌우, 위아래 / 보이는 폭(m), 높이(m) / 바라보는 점
-  const VW = { hero: [38, 27, 16, 9, [0, 2.3, 0]], front: [0, 7, 15.5, 6.4, [0, 2.7, 0]], side: [90, 5, 17, 6.4, [0, 2.7, -1]], back: [205, 20, 16, 9, [0, 2.4, -1]], top: [0, 89.6, 15.5, 16.5, [0, 3, -1.2]], game: [0, 62, 15.5, 15.5, [0, 2.6, -1]] };
+  const VW = { hero: [38, 27], front: [0, 7], side: [90, 5], back: [205, 20], top: [0, 89.6], game: [0, 62] };           // 각도(도): 좌우, 위아래
   let view = VW[Q.get('v')] ? Q.get('v') : 'hero';
-  const place = () => { const [az, el, w, h, t] = VW[view], a = az * Math.PI / 180, e = el * Math.PI / 180, k = Math.tan(cam.fov * Math.PI / 360), d = Math.max(h / 2 / k, w / 2 / k / cam.aspect) + 2.5; ctl.target.set(...t); cam.position.set(t[0] + d * Math.cos(e) * Math.sin(a), t[1] + d * Math.sin(e), t[2] + d * Math.cos(e) * Math.cos(a)); ctl.maxDistance = Math.max(46, d + 5); ctl.update(); };
+  const place = () => {                                        // 모형 크기에 맞춰 화면을 꽉 채운다
+    const [az, el] = VW[view], a = az * Math.PI / 180, e = el * Math.PI / 180, dir = new THREE.Vector3(Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a)), rt = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)), up = new THREE.Vector3().crossVectors(dir, rt), t = B.getCenter(new THREE.Vector3()), k = Math.tan(cam.fov * Math.PI / 360); let d = 0;
+    for (let i = 0; i < 8; i++) { const c = new THREE.Vector3(i & 1 ? B.max.x : B.min.x, i & 2 ? B.max.y : B.min.y, i & 4 ? B.max.z : B.min.z).sub(t), z = c.dot(dir); d = Math.max(d, z + Math.abs(c.dot(up)) / k, z + Math.abs(c.dot(rt)) / k / cam.aspect); }
+    d *= cut ? 1.02 : .92; if (!cut) t.y -= d * k * .06; ctl.target.copy(t); ctl.maxDistance = Math.max(46, d + 5); ctl.minDistance = Math.min(7, d); cam.position.copy(t).addScaledVector(dir, d); ctl.update(); };
   const size = () => { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); place(); };
-  if (shot) { document.querySelectorAll('#head,#bar,main').forEach(e => e.style.display = 'none'); if (cut) document.documentElement.style.background = document.body.style.background = document.querySelector('#stage').style.background = 'transparent'; }
-  size(); addEventListener('resize', size);
-  let rot = !shot && !matchMedia('(prefers-reduced-motion:reduce)').matches, seen = true, last = performance.now();
+  if (shot) { document.querySelectorAll('#head,#bar,#pick,main').forEach(e => e.style.display = 'none'); if (cut) document.documentElement.style.background = document.body.style.background = document.querySelector('#stage').style.background = 'transparent'; }
+  let rot = !shot && !matchMedia('(prefers-reduced-motion:reduce)').matches, seen = true, last = performance.now(), wire = false;
   const set = (id, v) => $(id).setAttribute('aria-pressed', v); set('#rot', rot);
+  const load = async (n, g) => {
+    const m = MODELS[n], key = n + (g ? '+' : ''); if (!made[key]) { $('#msg').hidden = false; $('#msg').textContent = '모형을 조립하는 중입니다'; if (!shot) await new Promise(r => setTimeout(r, 30)); made[key] = m.fn(g); if (n === 'apache') made[key].rotor.rotation.y = g ? 0 : .62; if (cut) made[key].root.rotation.y = Math.PI; }
+    if (cut) R.toneMappingExposure = n === 'apache' ? 2.6 : 1.15;
+    if (A) scene.remove(A.root); id = n; game = g; A = made[key]; scene.add(A.root); A.root.updateMatrixWorld(true); B = new THREE.Box3().setFromObject(A.root); $('#msg').hidden = true;
+    for (const k in A.mats) A.mats[k].wireframe = wire; $('#head h1').textContent = m.t; $('#rot').hidden = !m.rot; if (m.rot) $('#rot').textContent = m.rot; set('#over', g);
+    document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === n)); document.querySelectorAll('[data-for]').forEach(b => b.hidden = b.dataset.for !== n);
+    const s = B.getSize(new THREE.Vector3()); $('#info').innerHTML = [['부품', A.parts.toLocaleString() + '개'], ['삼각형', A.tris.toLocaleString() + '개'], ['그리기 횟수', A.calls + '회'], ['폭 × 높이 × 길이', [s.x, s.y, s.z].map(v => v.toFixed(1)).join(' × ') + ' m' + (m.w ? ` (${m.w})` : '')], ['만든 방법', '그림 파일 없이 코드로 도형을 조립하고 무늬까지 그림']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    window.__info = { id, game, parts: A.parts, tris: A.tris, calls: A.calls, size: s.toArray() }; if (!shot) history.replaceState(null, '', '?m=' + n + (g ? '&g=1' : '')); size(); };
+  await load(id, game); addEventListener('resize', size);
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => load(b.dataset.m, game)); $('#over').onclick = () => load(id, !game);
   document.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { view = b.dataset.v; place(); document.querySelectorAll('[data-v]').forEach(o => o.setAttribute('aria-pressed', o === b)); }; b.setAttribute('aria-pressed', b.dataset.v === view); });
   $('#rot').onclick = () => set('#rot', rot = !rot);
   $('#spin').onclick = () => set('#spin', ctl.autoRotate = !ctl.autoRotate);
-  let wire = false; $('#wire').onclick = () => { wire = !wire; set('#wire', wire); for (const k in A.mats) A.mats[k].wireframe = wire; };
-  $('#glb').onclick = async () => { const { GLTFExporter } = await import('./lib/GLTFExporter.js'); const buf = await new GLTFExporter().parseAsync(A.root, { binary: true }), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'model/gltf-binary' })); a.download = 'AH-64E.glb'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); window.__glb = buf.byteLength; };
+  $('#wire').onclick = () => { wire = !wire; set('#wire', wire); for (const k in A.mats) A.mats[k].wireframe = wire; };
+  $('#glb').onclick = async () => { const { GLTFExporter } = await import('./lib/GLTFExporter.js'); const buf = await new GLTFExporter().parseAsync(A.root, { binary: true }), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'model/gltf-binary' })); a.download = MODELS[id].out + (game ? '-game' : '') + '.glb'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); window.__glb = buf.byteLength; };
   new IntersectionObserver(e => seen = e[0].isIntersecting).observe(stage);
-  const frame = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (!seen) return; if (rot) { A.rotor.rotation.y += dt * 9; A.tail.rotation.x += dt * 16; } ctl.update(dt); R.render(scene, cam); };
-  frame(last); $('#msg').remove(); R.setAnimationLoop(frame);
-  const size3 = new THREE.Box3().setFromObject(A.root).getSize(new THREE.Vector3());
-  $('#info').innerHTML = [['부품', A.parts.toLocaleString() + '개'], ['삼각형', A.tris.toLocaleString() + '개'], ['그리기 횟수', A.calls + '회'], ['폭 × 높이 × 길이', [size3.x, size3.y, size3.z].map(v => v.toFixed(1)).join(' × ') + ' m (회전날개 포함)'], ['만든 방법', '그림 파일 없이 코드로 도형을 조립하고 무늬까지 그림']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
-  window.__info = { parts: A.parts, tris: A.tris, calls: R.info.render.calls, size: size3.toArray() };
-} catch (e) { console.error(e); $('#msg').textContent = '이 기기에서는 입체 화면을 열 수 없습니다. 아래 비교 그림을 봐 주세요.'; }
+  const frame = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (!seen) return; if (rot && MODELS[id].rot) { A.rotor.rotation.y += dt * (id === 'apache' ? 9 : 2.4); A.tail.rotation.x += dt * 16; } ctl.update(dt); R.render(scene, cam); };
+  frame(last); R.setAnimationLoop(frame);
+} catch (e) { console.error(e); $('#msg').hidden = false; $('#msg').textContent = '이 기기에서는 입체 화면을 열 수 없습니다. 아래 비교 그림을 봐 주세요.'; }
 </script>
 </body>
 </html>
