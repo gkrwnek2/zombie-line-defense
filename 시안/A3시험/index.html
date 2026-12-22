@@ -493,6 +493,9 @@
   .endArt{ height:150px; background:linear-gradient(180deg,rgba(17,19,13,0) 40%,var(--bg)),var(--art) center 30%/cover no-repeat; }
   .endWrap{ flex:1; display:flex; flex-direction:column; padding:30px 20px calc(18px + env(safe-area-inset-bottom)); }
   .endArt + .endWrap{ padding-top:4px; }
+  /* 27차: 가로 휴대폰에서 그림이 눌려 안 보이던 것 → 오른쪽 빈자리에 세로로 */
+  @media (max-height:500px) and (min-width:700px){ .lobby:has(.endArt){ position:static; }
+    .endArt{ position:absolute; right:0; top:0; width:calc(50% - 210px); height:100%; background:linear-gradient(90deg,var(--bg),rgba(17,19,13,0) 35%),var(--art) center 20%/cover no-repeat; } }
   .endWrap .result{ font-family:var(--f-head); font-size:23px; color:var(--amber); margin:6px 0 2px; line-height:1.2; }
   .endWrap .result.lose{ color:#ec7a62; }
   .endWrap .waveLine{ padding:6px 0 11px; border-bottom:1px solid var(--line); font-size:12.5px; color:var(--dim); line-height:1.6; }
@@ -908,7 +911,7 @@
   /* 판 양옆 빈자리: 같은 땅 그림을 이어 깔아 판 하나로 보이게 */
   #stage::before{ content:""; position:absolute; left:0; right:0; z-index:0; pointer-events:none;
     top:calc((100vh - var(--u) * 508) / 2 - var(--u) * 36); height:calc(var(--u) * 580);
-    background:url("../../assets/디펜스게임 배경.png") center top / auto 100% repeat-x, #4a4c3c; background-blend-mode:screen;
+    background:url("../../assets/전장2.webp") center top / auto 100% repeat-x, #4a4c3c;
     filter:brightness(1.1) contrast(1.08) saturate(1.1); }
   @supports (height:100dvh){ #stage::before{ top:calc((100dvh - var(--u) * 508) / 2 - var(--u) * 36); } }
   #cv{ position:absolute !important; z-index:1; width:calc(var(--u) * 760) !important; height:calc(var(--u) * 580) !important; aspect-ratio:auto !important;
@@ -4119,7 +4122,7 @@ function recClearAsk(){const msg=document.getElementById('recMsg');if(!msg)retur
 function recClearYes(){recStore([]);renderRecords();const msg=document.getElementById('recMsg');if(msg)msg.innerHTML='<p class="recNote">기록을 모두 지웠어요.</p>';}
 function showResult(title,body,showBoss){const ov=document.getElementById('overlay');ov.classList.remove('hidden');ov.classList.add('lobbyOn');
   const best=getBest(G.diff);
-  const art=(showBoss&&bossReady)?`<div class="endArt" style="--art:url('../../assets/${encodeURIComponent('보스.png')}')"></div>`:'';
+  const art=(showBoss&&bossReady)?`<div class="endArt" style="--art:url('../../assets/${encodeURIComponent('보스2.webp')}')"></div>`:'';
   ov.innerHTML=`<div class="lobby">${art}<div class="endWrap">
     <div class="stencil">${G.endless?'무한 모드 끝':'방어선 붕괴'}</div>
     <div class="result lose">${title}</div>
@@ -4174,8 +4177,9 @@ const DECO=[];
 // 배경 이미지 (assets/map_bg.png 가 있으면 사용, 없으면 코드 지형 폴백)
 const mapBg=new Image();let mapBgReady=false;
 mapBg.onload=()=>{mapBgReady=true;};
-mapBg.onerror=()=>{mapBgReady=false;};
-mapBg.src='../../assets/'+encodeURIComponent('디펜스게임 배경.png');
+let mapBgOld=false; // 27차: 새 전장 그림을 먼저, 없으면 옛 그림
+mapBg.onerror=()=>{mapBgReady=false;if(!mapBgOld){mapBgOld=true;mapBg.src='../../assets/'+encodeURIComponent('디펜스게임 배경.png');}};
+mapBg.src='../../assets/'+encodeURIComponent('전장2.webp');
 
 // ===== 이미지 스킨 시스템 =====
 // assets/units·zombies·fx 폴더에 규격 PNG를 넣으면 즉시 그 이미지로 교체(없으면 코드 스프라이트 유지)
@@ -4201,10 +4205,13 @@ function skinPrep(im,name){try{
   if(tint){g.globalCompositeOperation='source-atop';g.globalAlpha=.3;g.fillStyle=tint;g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';}
   return c;}catch(_){return im;}}
 (function(){
-  const load=(map,dir,key,file)=>{const im=new Image();
-    im.onload=()=>{map[key]=dir==='units'?skinPrep(im,key):im;};
-    im.src='../../assets/'+dir+'/'+encodeURIComponent(file||key)+'.png';};
-  for(const n of Object.keys(U))if(TIER_ORDER.includes(U[n].t)&&n!=='코드네임 유령')load(SKIN.u,'units',n,A3_ART[n]||n);                  // 유닛 73종
+  // 27차: 새 그림(units2·zombies2) 먼저 · 못 불러오면 옛 그림으로 대신
+  const load=(map,dir,key,file,old)=>{const im=new Image();
+    im.onload=()=>{map[key]=im;};
+    let tr=0;const src='../../assets/'+dir+'2/'+encodeURIComponent(file||key)+'.webp';
+    im.onerror=()=>{if(tr++<2){setTimeout(()=>{im.src=src+'?r='+tr;},700*tr);return;}const o=new Image();o.onload=()=>{map[key]=dir==='units'?skinPrep(o,key):o;};o.src='../../assets/'+dir+'/'+encodeURIComponent(old||file||key)+'.png';};
+    im.src=src;};
+  for(const n of Object.keys(U))if(U[n].t!=='waste')load(SKIN.u,'units',n,n,A3_ART[n]||n); // 부대 111종 (전부 전용 그림)
   for(const t of Object.keys(ZTYPE))load(SKIN.z,'zombies',t,ZTYPE[t].name); // 좀비 (한글 이름 파일)
   // S37 미션 보스 7종: MISSIONS 순서대로 assets/zombies/<이름>.png (없으면 코드 그림으로 대체)
   const MBOSS_FILE=['거대 골렘','부패 거인','강철 골렘','역병 군주','타이탄','심연','종말의 화신'];
@@ -4220,7 +4227,7 @@ titleImg.src='../../assets/'+encodeURIComponent('타이틀.png');
 const bossImg=new Image();let bossReady=false;
 bossImg.onload=()=>{bossReady=true;};
 bossImg.onerror=()=>{bossReady=false;};
-bossImg.src='../../assets/'+encodeURIComponent('보스.png');
+bossImg.src='../../assets/'+encodeURIComponent('보스2.webp');
 
 // ===== S27 그래픽 엔진: 글꼴·스프라이트 캐시·정적 지도 레이어·입자 =====
 // (그림 전용. 게임 규칙·수치에는 손대지 않음. 연출용 난수는 Math.random/vRand만 사용 — 게임 rnd() 사용 금지)
@@ -4339,7 +4346,7 @@ function vBuildMap(){const c=mkCv(Math.round(W*VK*A3XS),H*VK),g=c.getContext('2d
   const img=mapBgReady&&mapBg.naturalWidth>0;
   if(img){const iw=mapBg.naturalWidth,ih=mapBg.naturalHeight,s=Math.max(W/iw,H/ih),sw=W/s,sh=H/s;
     g.drawImage(mapBg,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,W,H);
-    g.globalCompositeOperation='screen';g.fillStyle='#4a4c3c';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+    if(mapBgOld){g.globalCompositeOperation='screen';g.fillStyle='#4a4c3c';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';}
   }else{const gr=g.createLinearGradient(0,0,W*.4,H);gr.addColorStop(0,'#3b3f27');gr.addColorStop(.55,'#2f3320');gr.addColorStop(1,'#23261a');g.fillStyle=gr;g.fillRect(0,0,W,H);
     for(let i=0;i<90;i++){const x=R()*W,y=R()*H,r=30+R()*80,dk=R()<.5,rg=g.createRadialGradient(x,y,0,x,y,r);
       rg.addColorStop(0,dk?'rgba(18,20,10,.22)':'rgba(92,96,58,.16)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(x-r,y-r,r*2,r*2);}}
