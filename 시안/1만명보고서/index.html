@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>좀비 라인 디펜스 - 가상 사용자 1만 명 보고서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+:root{--bg:#12150e;--ink:#e2dec9;--dim:#a3a58c;--sand:#d9c58f;--olive:#8a9a4a;--line:#3a4128;--amber:#e0a43e;--red:#d9694a;
+  --b:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--h:"SUIT Variable","SUIT",Pretendard,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--b);word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.w{max-width:940px;margin:0 auto;padding:0 18px 90px}a{color:var(--sand)}
+header{padding:44px 0 30px;border-bottom:3px solid var(--sand)}
+h1{font:900 clamp(28px,6.6vw,46px)/1.18 var(--h);color:var(--sand);margin:0 0 22px;letter-spacing:-.01em}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 34px}
+.big{font:900 clamp(84px,24vw,168px)/.8 var(--h);color:var(--ink);letter-spacing:-.05em}.big i{font-style:normal;font-size:.24em;letter-spacing:0;color:var(--dim);margin-left:.25em}
+.top dl{margin:0;display:grid;grid-template-columns:auto auto;gap:2px 16px;font-size:16px}.top dt{color:var(--dim)}.top dd{margin:0;font-weight:700}
+.lead{margin:24px 0 0;max-width:40em}
+section{margin-top:58px}h2{font:900 clamp(22px,5vw,31px)/1.25 var(--h);color:var(--sand);margin:0 0 6px}
+.s{color:var(--dim);margin:0 0 18px;font-size:15px;max-width:44em}
+.bar{display:grid;grid-template-columns:minmax(96px,15em) 1fr auto;gap:4px 14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.bar .t{height:12px;position:relative}.bar .t b{position:absolute;left:0;top:0;bottom:0;background:var(--olive);min-width:2px}.bar .n{font-weight:700;min-width:5.6em;text-align:right}
+.am .t b{background:var(--amber)}.rd .t b{background:var(--red)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:48px 48px}.two h3{font:800 18px var(--h);margin:0 0 4px}
+@media(max-width:720px){.two{grid-template-columns:1fr}.bar{grid-template-columns:1fr auto}.bar .t{grid-column:1/-1;grid-row:2}}
+.two .bar{grid-template-columns:1fr auto}.two .bar .t{grid-column:1/-1;grid-row:2}
+.col{display:grid;grid-template-columns:repeat(5,1fr);gap:0 clamp(8px,3vw,26px);align-items:end;height:250px;border-bottom:2px solid var(--olive)}.col div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-weight:700}.col b{display:block;background:var(--sand);margin-top:6px;min-height:2px}
+.colx{display:grid;grid-template-columns:repeat(5,1fr);gap:0 clamp(8px,3vw,26px);text-align:center;color:var(--dim);padding-top:6px}
+.nw{white-space:nowrap}.sc{overflow-x:auto}.sc table{min-width:620px}.hint{display:none}
+@media(max-width:720px){.hint{display:block;color:var(--dim);font-size:14px;margin:0 0 6px}
+.st table{min-width:0}.st thead{display:none}.st tr{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;border-bottom:1px solid var(--line);padding:11px 0}.st td{border:0;padding:0;min-width:0!important}.st .k{order:-3;flex:1 0 60%}.st .p{order:-2;font-size:19px}.st .br{flex-basis:100%}.st .dm{color:var(--dim);font-size:14px}
+.st .gd::before,.st .bd::before,.st .ws::before,.st .lw::before{color:var(--dim);font-size:13px;margin-right:8px}.st .gd::before{content:'좋은 점'}.st .bd::before{content:'불편한 점'}.st .ws::before{content:'바라는 것'}.st .lw::before{content:'낮은 항목'}}#ppl td:nth-child(n+6){min-width:15em}table{border-collapse:collapse;width:100%;font-size:15px}th{font:800 14px var(--h);color:var(--dim);text-align:left;border-bottom:2px solid var(--olive);padding:8px 14px 8px 0;white-space:nowrap}td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td.k{font-weight:700;color:var(--ink);white-space:nowrap}td.p{font-weight:800;color:var(--sand);white-space:nowrap}
+.f{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}select,button{font:700 15px var(--b);min-height:46px;padding:0 14px;background:transparent;color:var(--ink);border:0;border-bottom:2px solid var(--olive);border-radius:0}select option{background:#1d2216}button{cursor:pointer}button.go{background:var(--sand);color:#12150e;border:0;padding:0 20px}button:disabled{opacity:.4}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.pg{display:flex;align-items:center;gap:16px;margin-top:14px}
+.how li{margin:0 0 8px}.how b{color:var(--sand)}
+</style>
+</head>
+<body><div class="w">
+<header>
+  <h1>가상 사용자 1만 명이 매긴<br>좀비 라인 디펜스 점수</h1>
+  <div class="top"><div class="big"><span id="avg"></span><i>5점 만점</i></div><dl id="sum"></dl></div>
+  <p class="lead" id="lead"></p>
+</header>
+
+<section><h2>점수 분포</h2><p class="s">한 사람마다 1점에서 5점까지 매겼습니다. 아래는 반올림한 점수별 사람 수입니다.</p><div class="col" id="dist"></div><div class="colx" id="distx"></div></section>
+<section><h2>항목별 점수</h2><p class="s">100점 만점입니다. 낮은 항목부터 고치면 전체 점수가 빨리 오릅니다.</p><div id="cat"></div></section>
+<section class="two"><div><h2>불편한 점</h2><p class="s">한 사람이 여러 개를 말할 수 있습니다.</p><div id="bad" class="rd"></div></div><div><h2>좋은 점</h2><p class="s">같은 방식으로 셌습니다.</p><div id="good"></div></div></section>
+<section><h2>추가하면 좋을 점</h2><p class="s">한 사람이 가장 아쉬운 것 하나만 골랐습니다.</p><div id="ask" class="am"></div></section>
+<section><h2>고치면 오르는 점수</h2><p class="s">같은 1만 명에게 그 불편만 없앤 게임을 다시 시켜 본 계산입니다. 실제 사람의 반응과 다를 수 있으니 무엇부터 할지 고르는 데만 써 주세요.</p><div id="fix" class="am"></div></section>
+<section><h2>유형별 점수</h2><p class="s">점수가 낮은 유형부터 보입니다.</p><div class="sc st"><table><thead><tr><th>유형</th><th>사람</th><th>평균</th><th>가장 낮은 항목</th><th>가장 바라는 것</th></tr></thead><tbody id="type"></tbody></table></div></section>
+<section><h2>실제로 돌린 판의 승률</h2><p class="s" id="ps"></p><p class="hint">표를 옆으로 밀면 나머지가 보입니다.</p><div class="sc"><table><thead><tr><th>실력</th><th>쉬움</th><th>보통</th><th>어려움</th><th>지옥</th><th>신</th></tr></thead><tbody id="pool"></tbody></table></div></section>
+<section><h2>원수 부대를 약하게 한 결과</h2><p class="s" id="ms"></p><p class="hint">표를 옆으로 밀면 나머지가 보입니다.</p><div class="sc"><table><thead><tr><th>난이도</th><th>원수 없이</th><th>약하게 하기 전</th><th>약하게 한 뒤</th><th>원수 혼자 준 피해</th></tr></thead><tbody id="mar"></tbody></table></div><p class="s" id="mc" style="margin-top:14px"></p></section>
+<section><h2>한 사람씩 보기</h2><p class="s">1만 명의 점수와 한마디입니다. 유형과 점수로 골라 볼 수 있습니다.</p>
+  <div class="f"><select id="ft" aria-label="유형 고르기"></select><select id="fs" aria-label="점수 고르기"><option value="">점수 전체</option><option value="0">2.9점 이하</option><option value="1">3.0점 이상 3.9점 이하</option><option value="2">4.0점 이상</option></select><button class="go" id="csv">엑셀용 표로 저장</button></div>
+  <div class="sc st"><table><thead><tr><th>번호</th><th>유형</th><th>실력 · 방식</th><th>플레이</th><th>점수</th><th>좋은 점</th><th>불편한 점</th></tr></thead><tbody id="ppl"><tr><td colspan="7">불러오는 중입니다.</td></tr></tbody></table></div>
+  <div class="pg"><button id="pv">이전</button><span id="pn"></span><button id="nx">다음</button></div></section>
+<section class="how"><h2>어디까지가 진짜이고 어디부터 가정인가</h2><ul id="how"></ul></section>
+<section><p><a href="https://gkrwnek2.github.io/zombie-line-defense/시안/A3시험/">게임 하러 가기</a> &nbsp; <a href="https://gkrwnek2.github.io/zombie-line-defense/시안/패치노트/">바뀐 점 모음</a></p></section>
+</div>
+<script>
+const D={"s":{"n":10000,"games":120,"avg":3.91,"total":39056,"lo":3.83,"hi":3.98,"dist":{"3":926,"4":8529,"5":545},"cat":{"전투·조합":79,"난이도":73,"판 길이":81,"편의":68,"소리":61,"오래 할 이유":60},"good":[["win",8246],["length",7421],["kinds",6143],["again",5083],["hidden",4667],["touch",4260],["comeback",1549]],"bad":[["goal",4634],["rich",4222],["bgm",4151],["land",3632],["resume",2724],["easy",2220],["font",1406],["long",1349],["hard",1277],["quit",183]],"ask":[["도전 과제와 모으기 보상",3504],["하던 판 이어하기",1703],["글자 크기 키우기",1217],["이긴 뒤 바로 다음 난이도로 이어 주기",785],["배경음악",746],["남는 돈을 쓸 곳",575],["10분 안에 끝나는 짧은 판",407],["후반이 갑자기 어려워지지 않게 다듬기",325],["한 손으로 하는 세로 화면",321],["연달아 지면 도와주는 보급",114]],"fix":{"rich":0.043,"easy":0.029,"short":0.023,"font":0.034,"resume":0.046,"bgm":0.034,"goal":0.099,"all":0.307},"quit":183,"type":{"출퇴근 직장인":{"n":1213,"avg":3.95,"top":"도전 과제와 모으기 보상","quit":27,"cat":{"전투·조합":78,"난이도":75,"판 길이":81,"편의":64,"소리":66,"오래 할 이유":64}},"다이어트하는 사람":{"n":728,"avg":3.94,"top":"도전 과제와 모으기 보상","quit":13,"cat":{"전투·조합":78,"난이도":76,"판 길이":79,"편의":71,"소리":59,"오래 할 이유":62}},"헬스·운동하는 사람":{"n":641,"avg":3.78,"top":"하던 판 이어하기","quit":20,"cat":{"전투·조합":77,"난이도":75,"판 길이":64,"편의":63,"소리":63,"오래 할 이유":63}},"중고등학생":{"n":964,"avg":3.9,"top":"도전 과제와 모으기 보상","quit":18,"cat":{"전투·조합":79,"난이도":71,"판 길이":85,"편의":75,"소리":56,"오래 할 이유":57}},"대학생·취업 준비생":{"n":923,"avg":3.96,"top":"도전 과제와 모으기 보상","quit":13,"cat":{"전투·조합":79,"난이도":72,"판 길이":84,"편의":76,"소리":59,"오래 할 이유":60}},"육아하는 부모":{"n":781,"avg":3.77,"top":"하던 판 이어하기","quit":11,"cat":{"전투·조합":77,"난이도":77,"판 길이":70,"편의":54,"소리":68,"오래 할 이유":66}},"군필 밀리터리 팬":{"n":771,"avg":3.96,"top":"도전 과제와 모으기 보상","quit":11,"cat":{"전투·조합":79,"난이도":72,"판 길이":86,"편의":74,"소리":57,"오래 할 이유":56}},"군 복무 중·입대 예정":{"n":498,"avg":3.96,"top":"도전 과제와 모으기 보상","quit":5,"cat":{"전투·조합":79,"난이도":73,"판 길이":85,"편의":73,"소리":62,"오래 할 이유":60}},"어르신(60대 이상)":{"n":633,"avg":3.81,"top":"글자 크기 키우기","quit":14,"cat":{"전투·조합":76,"난이도":81,"판 길이":84,"편의":49,"소리":58,"오래 할 이유":69}},"디펜스 게임 고수":{"n":590,"avg":3.94,"top":"도전 과제와 모으기 보상","quit":14,"cat":{"전투·조합":82,"난이도":67,"판 길이":86,"편의":79,"소리":57,"오래 할 이유":56}},"랜덤 조합 게임 팬":{"n":737,"avg":4.09,"top":"도전 과제와 모으기 보상","quit":13,"cat":{"전투·조합":87,"난이도":70,"판 길이":86,"편의":77,"소리":60,"오래 할 이유":55}},"방치형 게임 팬":{"n":612,"avg":3.87,"top":"도전 과제와 모으기 보상","quit":12,"cat":{"전투·조합":78,"난이도":75,"판 길이":81,"편의":68,"소리":66,"오래 할 이유":55}},"도감 수집가":{"n":385,"avg":3.81,"top":"도전 과제와 모으기 보상","quit":5,"cat":{"전투·조합":85,"난이도":72,"판 길이":85,"편의":76,"소리":60,"오래 할 이유":45}},"교대근무·자영업자":{"n":524,"avg":3.84,"top":"하던 판 이어하기","quit":7,"cat":{"전투·조합":78,"난이도":75,"판 길이":78,"편의":58,"소리":66,"오래 할 이유":64}}},"plays":26662,"pool":{"입문|쉬움":[38,38],"입문|보통":[11,12],"보통|보통":[22,22],"보통|어려움":[12,13],"숙련|어려움":[15,15],"숙련|지옥":[6,10],"고수|신":[4,4],"고수|지옥":[5,6]}},"pre":{"avg":3.91,"total":39056,"dist":{"3":926,"4":8529,"5":545},"cat":{"전투·조합":79,"난이도":73,"판 길이":81,"편의":68,"소리":61,"오래 할 이유":60},"quit":183},"m":{"note":"게임을 잘하는 가상 사람(숙련·고수)이 원수를 하나 만든 판만 모은 결과입니다. 처음 하는 사람까지 섞은 승률이 아닙니다.","rows":[["지옥","85% (40판)","100% (24판)","92% (40판)","51% → 23%"],["신","58% (40판)","100% (24판)","82% (40판)","47% → 22%"]],"after":"가상 사용자가 평소처럼 한 120판에서는 원수가 한 번도 나오지 않았습니다. 그래서 원수를 약하게 한 것은 이번 점수에 영향을 주지 않았습니다."}},s=D.s,$=i=>document.getElementById(i),n=x=>x.toLocaleString('ko-KR'),pc=x=>Math.round(x*100)+'%';
+const LB={rich:'돈이 남아도는데 쓸 곳이 없다',easy:'계속 이겨서 긴장감이 없다',hard:'갑자기 무너진다',quit:'연달아 져서 그만뒀다',long:'한 판이 길다',font:'글자가 작다',resume:'창을 닫으면 처음부터 다시 해야 한다',land:'가로로만 할 수 있다',bgm:'배경음악이 없다',goal:'도전 과제나 모으기 보상이 없다',
+kinds:'한 판에 써 보는 부대가 많다',apex:'최고 등급 부대를 띄웠다',hidden:'숨은 조합을 찾았다',comeback:'지고 나서 다시 이겼다',win:'끝까지 막아 냈다',length:'한 판 길이가 알맞다',touch:'단추가 커서 누르기 쉽다',again:'앉은자리에서 세 판 넘게 했다'};
+const FX={rich:'남는 돈을 쓸 곳 만들기',goal:'도전 과제와 모으기 보상',short:'짧은 판 만들기',resume:'하던 판 이어하기',font:'글자 키우기',bgm:'배경음악 넣기',easy:'이긴 뒤 다음 난이도로 이어 주기',all:'일곱 가지 모두'};
+const bars=(id,a,mx,f)=>$(id).innerHTML=a.map(([k,v])=>`<div class="bar"><span>${k}</span><span class="t"><b style="width:${Math.max(0,v/mx*100)}%"></b></span><span class="n">${f(v)}</span></div>`).join('');
+const ppl=v=>n(v)+'명';
+$('avg').textContent=s.avg.toFixed(2);
+$('sum').innerHTML=[['사람',n(s.n)+'명'],['총점',n(s.total)+'점 (만점 '+n(s.n*5)+'점)'],['기준을 바꿔 보면',s.lo.toFixed(2)+'~'+s.hi.toFixed(2)+'점'],['중간에 그만둔 사람',ppl(s.quit)]].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+$('lead').textContent=`게임을 실제로 ${n(s.games)}판 돌려 얻은 결과를 바탕으로, 유형 ${Object.keys(s.type).length}가지의 가상 사용자 1만 명이 모두 ${n(s.plays)}판을 한 것으로 계산했습니다. 진짜 사람의 평가는 아니며, 고칠 순서를 정하기 위한 참고 자료입니다.`;
+{const mx=Math.max(...Object.values(s.dist));$('dist').innerHTML=[1,2,3,4,5].map(k=>{const v=s.dist[k]||0;return`<div>${ppl(v)}<b style="height:${v/mx*82}%"></b></div>`}).join('');$('distx').innerHTML=[1,2,3,4,5].map(k=>`<span>${k}점</span>`).join('')}
+bars('cat',Object.entries(s.cat).sort((a,b)=>a[1]-b[1]),100,v=>v+'점');
+bars('bad',s.bad.map(x=>[LB[x[0]],x[1]]),s.n,ppl);bars('good',s.good.map(x=>[LB[x[0]],x[1]]),s.n,ppl);
+bars('ask',s.ask,s.ask[0][1],ppl);
+const fx=Object.entries(s.fix).sort((a,b)=>b[1]-a[1]);bars('fix',fx.map(x=>[FX[x[0]],x[1]]),fx[0][1],v=>'+'+v.toFixed(2)+'점');
+$('type').innerHTML=Object.entries(s.type).sort((a,b)=>a[1].avg-b[1].avg).map(([k,v])=>{const l=Object.entries(v.cat).sort((a,b)=>a[1]-b[1])[0];return`<tr><td class="k">${k}</td><td class="nw dm">${ppl(v.n)}</td><td class="p">${v.avg.toFixed(2)}</td><td class="nw br lw">${l[0]} ${l[1]}점</td><td class="br ws">${v.top}</td></tr>`}).join('');
+$('ps').textContent=`실제로 돌린 ${n(s.games)}판의 이긴 판 / 전체 판입니다. 판 수가 적은 칸은 참고만 해 주세요.`;
+$('pool').innerHTML=['입문','보통','숙련','고수'].map(k=>`<tr><td class="k">${k}</td>${['쉬움','보통','어려움','지옥','신'].map(d=>{const v=s.pool[k+'|'+d];return`<td class="nw">${v?`${v[0]} / ${v[1]}판 (${pc(v[0]/v[1])})`:'-'}</td>`}).join('')}</tr>`).join('');
+$('ms').textContent=D.m.note;$('mar').innerHTML=D.m.rows.map(r=>`<tr><td class="k">${r[0]}</td>${r.slice(1).map((x,i)=>`<td${i==2?' class="p"':''}>${x}</td>`).join('')}</tr>`).join('');
+$('mc').textContent=D.m.after||'';
+$('how').innerHTML=[`<b>진짜로 돌린 것:</b> 게임 파일을 그대로 열어 컴퓨터가 ${n(s.games)}판을 했습니다. 이기고 진 결과, 몇 단계까지 갔는지, 걸린 시간, 써 본 부대 수, 돈이 남아 있던 시간은 여기서 나온 숫자입니다.`,
+'<b>게임에서 확인한 것:</b> 효과음은 있지만 배경음악은 없습니다. 하던 판을 이어서 하는 기능과 도전 과제가 없습니다. 시작 화면에서 가장 작은 글자는 8.5픽셀입니다.',
+'<b>가정한 것:</b> 유형마다 몇 명인지, 실력이 어떤지, 한 번에 몇 분을 낼 수 있는지, 무엇을 중요하게 보는지는 제가 정했습니다. 조사한 자료가 아닙니다.',
+`<b>기준을 바꿔 보면:</b> 중요하게 보는 정도를 절반에서 1.5배까지 40번 바꿔 계산했더니 평균이 ${s.lo.toFixed(2)}점에서 ${s.hi.toFixed(2)}점 사이였습니다.`,
+'<b>후기 문장:</b> 진짜 사람이 쓴 글이 아니라, 그 사람이 겪은 판의 결과를 문장으로 옮긴 것입니다.'].map(x=>`<li>${x}</li>`).join('');
+let P=null,V=[],pg=0;const E=$('ppl');
+function flt(){const t=$('ft').value,q=$('fs').value;V=[];P.r.forEach((r,i)=>{if(t!==''&&r[0]!=t)return;if(q!==''&&(r[6]<30?0:r[6]<40?1:2)!=q)return;V.push(i)});pg=0;show()}
+function show(){const m=Math.max(1,Math.ceil(V.length/20));E.innerHTML=V.slice(pg*20,pg*20+20).map(i=>{const r=P.r[i];return`<tr><td class="dm">${i+1}</td><td class="k">${P.T[r[0]]}</td><td class="nw dm">${P.SK[r[1]]} · ${P.ST[r[2]]}</td><td class="nw dm">${r[3]}판 중 ${r[4]}승</td><td class="p">${(r[6]/10).toFixed(1)}</td><td class="br gd">${P.g[r[7]]}</td><td class="br bd">${P.b[r[8]]}</td></tr>`}).join('')||'<tr><td colspan="7">해당하는 사람이 없습니다.</td></tr>';$('pn').textContent=`${pg+1} / ${m}쪽 (${ppl(V.length)})`;$('pv').disabled=!pg;$('nx').disabled=pg>=m-1}
+fetch('사람별.json').then(r=>r.json()).then(j=>{P=j;$('ft').innerHTML='<option value="">유형 전체</option>'+j.T.map((t,i)=>`<option value="${i}">${t}</option>`).join('');flt()}).catch(()=>{E.innerHTML='<tr><td colspan="7">불러오지 못했습니다. 화면을 새로 고쳐 주세요.</td></tr>'});
+$('ft').onchange=$('fs').onchange=()=>P&&flt();$('pv').onclick=()=>{pg--;show()};$('nx').onclick=()=>{pg++;show()};
+$('csv').onclick=()=>{if(!P)return;const q=x=>'"'+String(x).replace(/"/g,'""')+'"',L=[['번호','유형','실력','놀이 방식','플레이한 판','이긴 판','마지막 난이도','점수','원수 약하게 하기 전 점수','좋은 점','불편한 점','추가하면 좋을 점'].map(q).join(',')];P.r.forEach((r,i)=>L.push([i+1,P.T[r[0]],P.SK[r[1]],P.ST[r[2]],r[3],r[4],P.DF[r[5]],(r[6]/10).toFixed(1),(r[10]/10).toFixed(1),P.g[r[7]],P.b[r[8]],P.a[r[9]]].map(q).join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'}));a.download='좀비게임_가상사용자_1만명.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+</script>
+</body></html>
