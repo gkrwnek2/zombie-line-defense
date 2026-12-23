@@ -272,6 +272,20 @@
   .roleRule summary::-webkit-details-marker{display:none;}
   .roleRule .more{font-size:11px; color:var(--mute); border-bottom:1px dotted var(--mute);}
   .roleRule[open] .more{display:none;}
+  /* 28차 도감 좀비 탭 */
+  .bkTabs{display:flex; gap:22px; border-bottom:1px solid #3a4233; margin:0 0 10px;}
+  .bkTabs button{background:none; clip-path:none; box-shadow:none; border:0; border-bottom:3px solid transparent; border-radius:0; min-height:44px; padding:0 4px; font:800 17px/1 "SUIT Variable",SUIT,"Pretendard Variable",sans-serif; color:#a9b09c; margin-bottom:-1px;}
+  .bkTabs button.on{color:#f1f3ea; border-bottom-color:#c6e04a;}
+  .zdH{font:800 16px/1.3 "SUIT Variable",SUIT,"Pretendard Variable",sans-serif; color:#f1f3ea; margin:18px 0 6px;}
+  .zdH small{display:block; font:500 13px/1.45 "Pretendard Variable",Pretendard,sans-serif; color:#a9b09c; margin-top:2px;}
+  .zdG{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:0 22px;}
+  .zdC{display:grid; grid-template-columns:76px 1fr; gap:12px; padding:12px 0; border-top:1px solid #333a2d; text-align:left;}
+  .zdC img{width:76px; height:76px; object-fit:contain;}
+  .zdC p{word-break:keep-all; margin:4px 0 0; font-size:13px; line-height:1.5; color:#d5dacb;}
+  .zdN{font:800 15px/1.2 "Pretendard Variable",Pretendard,sans-serif; color:#fff; margin-right:8px;}
+  .zdW{font-size:12px; font-weight:700; color:#e8c36a;}
+  .zdC .zdS{font-size:12px; color:#a9b09c;} .zdS b{color:#e9ecdf; white-space:nowrap;}
+  .zdC .zdV{color:#a9dd7a;} .zdC .zdR{font-size:12px; color:#e8c36a;}
   .roleChips{display:flex; flex-wrap:wrap; gap:0 12px; margin:2px 0 8px;}
   .roleChips button{background:none; clip-path:none; box-shadow:none; border:0; border-bottom:2px solid transparent; border-radius:0; padding:5px 1px; font-size:12px; font-weight:700; color:var(--dim);}
   .roleChips button.on{border-bottom-color:currentColor;}
@@ -918,6 +932,10 @@
     left:calc(50vw - var(--u) * 380); top:calc((100vh - var(--u) * 508) / 2 - var(--u) * 36); border-radius:0 !important; box-shadow:none !important;
     filter:brightness(1.1) contrast(1.08) saturate(1.1);
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%); }
+  /* 28차: 새 전장 그림은 판 바깥까지 한 장으로 이어짐(뒤판 #mapBack) */
+  #mapBack{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  body.map3 #stage::before{ display:none !important; }
+  body.map3 #cv{ filter:none; -webkit-mask-image:none; mask-image:none; }
   @supports (height:100dvh){ #cv{ top:calc((100dvh - var(--u) * 508) / 2 - var(--u) * 36); } }
 
   /* 판 옆 안내 글·도움말은 뺌 · 전투 기록은 판 위 작은 알림으로 */
@@ -1353,7 +1371,7 @@
     <div id="book" class="hidden">
       <div id="bookInner">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <h2 style="margin:0;font-size:20px;">조합식 도감</h2>
+          <h2 style="margin:0;font-size:20px;">도감</h2>
           <a class="linkBtn refLink" id="refLinkBook" href="../../자료/" target="_blank" rel="noopener">전체 도감 보기</a>
           <button onclick="closeBook()" style="background:#30363d;font-size:13px;padding:6px 12px;">닫기</button>
         </div>
@@ -4177,9 +4195,25 @@ const DECO=[];
 // 배경 이미지 (assets/map_bg.png 가 있으면 사용, 없으면 코드 지형 폴백)
 const mapBg=new Image();let mapBgReady=false;
 mapBg.onload=()=>{mapBgReady=true;};
-let mapBgOld=false; // 27차: 새 전장 그림을 먼저, 없으면 옛 그림
-mapBg.onerror=()=>{mapBgReady=false;if(!mapBgOld){mapBgOld=true;mapBg.src='../../assets/'+encodeURIComponent('디펜스게임 배경.png');}};
-mapBg.src='../../assets/'+encodeURIComponent('전장2.webp');
+let mapBgOld=false,mapBg3=true; // 28차: 길까지 그려진 전장 그림(전장3)을 먼저, 없으면 전장2, 그것도 없으면 옛 그림
+mapBg.onerror=()=>{mapBgReady=false;if(mapBg3){mapBg3=false;mapBg.src='../../assets/'+encodeURIComponent('전장2.webp');}else if(!mapBgOld){mapBgOld=true;mapBg.src='../../assets/'+encodeURIComponent('디펜스게임 배경.png');}};
+mapBg.src='../../assets/'+encodeURIComponent('전장3.webp');
+// 28차 전장 그림 깔기: 그림 속 길(가로 445.5~1474.4 · 세로 145.4~750.2, 1920×888)을 게임 길(x 130~630 · y 95~490)에 정확히 맞춤.
+// 길 안쪽만 화면 폭에 맞춰 늘리고 바깥 풍경은 비율 그대로 · 모자라는 가장자리는 거울처럼 이어 붙임
+const M3={x0:445.5,x1:1474.4,w:1920,h:888};
+function m3Paint(g,cx,y0,k,GW,GH){const im=mapBg,s=580/M3.h*k,h=M3.h*s,hf=250*A3XS*k,L=Math.round(cx-hf),R=Math.round(cx+hf),lw=M3.x0*s,rw=(M3.w-M3.x1)*s;
+  const row=()=>{g.drawImage(im,M3.x0,0,M3.x1-M3.x0,M3.h,L,0,R-L,h);g.drawImage(im,0,0,M3.x0,M3.h,L-lw,0,lw+.5,h);g.drawImage(im,M3.x1,0,M3.w-M3.x1,M3.h,R-.5,0,rw+.5,h);
+    if(L-lw>0){g.save();g.translate(2*(L-lw),0);g.scale(-1,1);g.drawImage(im,0,0,M3.x0,M3.h,L-lw-.5,0,lw+.5,h);g.restore();}
+    if(R+rw<GW){g.save();g.translate(2*(R+rw),0);g.scale(-1,1);g.drawImage(im,M3.x1,0,M3.w-M3.x1,M3.h,R,0,rw+.5,h);g.restore();}};
+  if(y0>0){g.save();g.translate(0,y0);g.scale(1,-1);row();g.restore();}
+  if(y0+h<GH){g.save();g.translate(0,y0+2*h);g.scale(1,-1);row();g.restore();}
+  g.save();g.translate(0,y0);row();g.restore();}
+// 판 바깥(화면 좌우·위아래)까지 같은 그림을 이어 그리는 뒤판. 크기가 바뀔 때만 다시 그림
+let M3K='',m3T=-1;
+function m3Back(){try{if(!(mapBg3&&mapBgReady))return;const st=document.getElementById('stage');if(!st||!st.clientWidth)return;const a=st.getBoundingClientRect(),b=cv.getBoundingClientRect();if(!b.height)return;
+  const d=Math.max(1,Math.min(2,window.devicePixelRatio||1)),key=[a.width,a.height,b.left-a.left,b.top-a.top,b.width,b.height,d,A3XS].map(v=>v.toFixed(2)).join();if(key===M3K)return;M3K=key;
+  let c=document.getElementById('mapBack');if(!c){c=document.createElement('canvas');c.id='mapBack';st.insertBefore(c,st.firstChild);document.body.classList.add('map3');}
+  c.width=Math.round(a.width*d);c.height=Math.round(a.height*d);m3Paint(c.getContext('2d'),(b.left-a.left+b.width/2)*d,(b.top-a.top)*d,b.height/H*d,c.width,c.height);}catch(_){}}
 
 // ===== 이미지 스킨 시스템 =====
 // assets/units·zombies·fx 폴더에 규격 PNG를 넣으면 즉시 그 이미지로 교체(없으면 코드 스프라이트 유지)
@@ -4342,7 +4376,26 @@ function vPadOut(g,x,y,R){g.fillStyle='rgba(12,10,6,.55)';g.beginPath();g.arc(x,
   const off=R()*TAU;for(let i=0;i<9;i++){const a=off+i*TAU/9;vBag(g,x+Math.cos(a)*11.5,y+Math.sin(a)*11.5,a+Math.PI/2,.72);}}
 // ----- 정적 지도 레이어: 지형·트랙·철조망·모래주머니·배치칸·조명을 한 장에 미리 그림 -----
 const MAPL={c:null,key:''};
-function vBuildMap(){const c=mkCv(Math.round(W*VK*A3XS),H*VK),g=c.getContext('2d');g.setTransform(VK*A3XS,0,0,VK,0,0);const R=vRand(20260924);
+// 28차 배치칸: 콘크리트 마당에 칠한 주차선처럼 옅은 칸 + 네 모서리 흰 꺾쇠
+function vPad3(g,x,y){const hw=PAD_H-1.2,hh=PAD_Y-1.2,k=7,kx=k/A3XS;g.fillStyle='rgba(40,38,26,.10)';g.fillRect(x-hw,y-hh,hw*2,hh*2);
+  g.strokeStyle='rgba(52,48,32,.30)';g.lineWidth=.8;g.strokeRect(x-hw,y-hh,hw*2,hh*2);
+  g.strokeStyle='rgba(255,252,236,.80)';g.lineWidth=1.5;g.beginPath();for(const a of [-1,1])for(const b of [-1,1]){g.moveTo(x+a*(hw-kx),y+b*hh);g.lineTo(x+a*hw,y+b*hh);g.lineTo(x+a*hw,y+b*(hh-k));}g.stroke();}
+function vBuildMap3(){const c=mkCv(Math.round(W*VK*A3XS),H*VK),g=c.getContext('2d');m3Paint(g,380*VK*A3XS,0,VK,c.width,c.height);g.setTransform(VK*A3XS,0,0,VK,0,0);const R=vRand(20260924);
+  let per=0;for(let i=0;i<PATH.length;i++){const a=PATH[i],b=PATH[(i+1)%PATH.length];per+=Math.hypot(b.x-a.x,b.y-a.y);}
+  // 길을 살짝 밝게(좀비가 어두운 바닥에 묻히지 않게) + 양 끝 흰 차선
+  g.save();g.lineJoin='miter';const rd=(off,w,col)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.rect(PATH[0].x-off,PATH[0].y-off,500+off*2,395+off*2);g.stroke();};
+  rd(0,31,'rgba(196,186,158,.20)');rd(-13.2,1.1,'rgba(245,238,214,.34)');rd(13.2,1.1,'rgba(245,238,214,.34)');g.restore();
+  // 길 위 진행 방향 화살표(칠해진 도로 표시)
+  g.strokeStyle='rgba(240,226,170,.42)';g.lineWidth=2.6;g.lineJoin='round';g.lineCap='round';for(let d=62;d<per-30;d+=88){const p=vAlong(d);g.save();a3Xg(g,p.x,p.y);g.translate(p.x,p.y);g.rotate(p.a);for(const o of [-4,3]){g.beginPath();g.moveTo(o-3,-6);g.lineTo(o+3,0);g.lineTo(o-3,6);g.stroke();}g.restore();}
+  // 출발 지점: 무너진 구덩이 + 경고 띠
+  {const p=PATH[0];g.save();a3Xg(g,p.x,p.y);const gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,22);gr.addColorStop(0,'rgba(6,8,4,.95)');gr.addColorStop(.7,'rgba(14,17,9,.8)');gr.addColorStop(1,'rgba(20,20,14,.15)');g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,22,0,TAU);g.fill();
+    g.strokeStyle='rgba(8,8,5,.75)';g.lineWidth=1.3;for(let i=0;i<9;i++){const a=R()*TAU;let x=p.x+Math.cos(a)*10,y=p.y+Math.sin(a)*10;g.beginPath();g.moveTo(x,y);for(let j=0;j<3;j++){const aa=a+(R()-.5)*.8;x+=Math.cos(aa)*6;y+=Math.sin(aa)*6;g.lineTo(x,y);}g.stroke();}
+    g.lineCap='butt';g.lineWidth=4.5;g.strokeStyle='#16140c';g.beginPath();g.arc(p.x,p.y,21,0,TAU);g.stroke();g.setLineDash([5.5,5.5]);g.strokeStyle='#f0b429';g.stroke();g.setLineDash([]);g.restore();}
+  for(const q of CELLS)vPad3(g,q.x,q.y);
+  return c;}
+function a3Xg(g,x,y){g.translate(x,y);g.scale(1/A3XS,1);g.translate(-x,-y);}
+function vBuildMap(){if(mapBg3&&mapBgReady&&mapBg.naturalWidth>0)return vBuildMap3();
+  const c=mkCv(Math.round(W*VK*A3XS),H*VK),g=c.getContext('2d');g.setTransform(VK*A3XS,0,0,VK,0,0);const R=vRand(20260924);
   const img=mapBgReady&&mapBg.naturalWidth>0;
   if(img){const iw=mapBg.naturalWidth,ih=mapBg.naturalHeight,s=Math.max(W/iw,H/ih),sw=W/s,sh=H/s;
     g.drawImage(mapBg,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,W,H);
@@ -4394,7 +4447,7 @@ function vBuildMap(){const c=mkCv(Math.round(W*VK*A3XS),H*VK),g=c.getContext('2d
   // 조명: 좌상단 따뜻한 빛 / 우하단 푸른 그늘 / 가장자리 비네트
   let lg=g.createRadialGradient(W*.2,H*.1,0,W*.2,H*.1,W*.7);lg.addColorStop(0,'rgba(255,230,160,.10)');lg.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=lg;g.fillRect(0,0,W,H);
   return c;}
-function drawMap(){vInitFx();const key=VK+'|'+A3XS+'|'+(mapBgReady?1:0);
+function drawMap(){vInitFx();if(vFitT!==m3T){m3T=vFitT;m3Back();}const key=VK+'|'+A3XS+'|'+(mapBgReady?1:0)+(mapBg3?'n':'');
   if(MAPL.key!==key||!MAPL.c){MAPL.key=key;try{MAPL.c=vBuildMap();}catch(_){MAPL.c=null;}}
   if(MAPL.c)ctx.drawImage(MAPL.c,0,0,W,H);else{ctx.fillStyle='#2f3320';ctx.fillRect(0,0,W,H);}
   // 스폰 지점 맥동 (실시간)
@@ -5206,6 +5259,9 @@ function vZSpr(e,frame){const sh=e.shield>0?1:0,k=e.type+'|'+e.r+'|'+e.color+'|'
   return z;}
 function vZDark(e){const z=vZSpr(e,0);if(!z.dark){const c=mkCv(z.b.width,z.b.height),g=c.getContext('2d');g.drawImage(z.b,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=.62;g.fillStyle='#1a1c10';g.fillRect(0,0,c.width,c.height);c._s=z.b._s;z.dark=c;}return z.dark;}
 let VZP=null;
+// 28차: 좀비 그림 둘레에 옅은 빛 테두리를 한 번만 구워 두고 씀(매 프레임 계산 없음)
+const ZRIM=new Map();function zRim(im,boss){let c=ZRIM.get(im);if(c)return c;const n=im.naturalWidth||im.width;if(!n)return im;const p=Math.round(n*.06),q=n+p*2;c=mkCv(q,q);const g=c.getContext('2d');
+  g.shadowColor=boss?'rgba(255,196,150,.9)':'rgba(226,240,190,.85)';g.shadowBlur=n*.022;for(let i=0;i<3;i++)g.drawImage(im,p,p,n,n);g.shadowBlur=0;g.shadowColor='transparent';g.drawImage(im,p,p,n,n);ZRIM.set(im,c);return c;}
 function drawZombie(e){const c=ctx,r=e.r||10,gt=G?G.t:0,boss=!!e.boss,stun=e.stunT>0;vInitFx();
   let ph=VFX.phase.get(e);if(ph==null){ph=Math.random()*4;VFX.phase.set(e,ph);}
   const spd=Math.max(.4,e.spd||1)*(e.slowT>0?.45:1),fr=stun?0:(Math.floor(gt*.006*spd+ph)&3);
@@ -5214,8 +5270,10 @@ function drawZombie(e){const c=ctx,r=e.r||10,gt=G?G.t:0,boss=!!e.boss,stun=e.stu
   const hpr=Math.max(0,Math.min(1,e.hp/(e.maxhp||1)));let m=VFX.hpMem.get(e);
   if(!m){m={hp:e.hp,tr:hpr};VFX.hpMem.set(e,m);}else{if(e.hp<m.hp-.01)VFX.hitT.set(e,gt);m.hp=e.hp;m.tr=m.tr<hpr?hpr:m.tr+(hpr-m.tr)*Math.min(1,VFX.rdt*.004);}
   c.save();c.globalAlpha=fade;
+  // 28차: 그림은 부대와 같은 화풍의 정면 그림 → 눕히지 않고 세워서, 판정 크기(r)보다 크게 그림
+  const zk=zSkin(e),bossArt=!!(zk&&(e.boss||e.mission)),zs=zk?(bossArt?r*4:r*3.3+18):0,zt=zk?zs*.56:r;
   // 바닥 그림자
-  c.globalAlpha=fade*.8;vBlit(c,VS.blob,e.x,e.y+r*.3,r*2.5/40);c.globalAlpha=fade;
+  c.globalAlpha=fade*(zk?.95:.8);vBlit(c,VS.blob,e.x,e.y+(zk?zs*.33:r*.3),(zk?zs*.40:r*2.5)/40);c.globalAlpha=fade;
   // 오라(몸 아래)
   if(boss||e.enraged){c.globalCompositeOperation='lighter';const pl=.5+.5*Math.sin(gt*.006+ph);
     if(e.type==='final'){if(!VZP)VZP=vRad(64,[[0,'rgba(190,120,255,.5)'],[.5,'rgba(140,70,220,.22)'],[1,'rgba(90,30,160,0)']]);c.globalAlpha=fade*(.55+.3*pl);vBlit(c,VZP,e.x,e.y,r*3.4/64*(1+.06*pl));}
@@ -5226,13 +5284,12 @@ function drawZombie(e){const c=ctx,r=e.r||10,gt=G?G.t:0,boss=!!e.boss,stun=e.stu
   if(e.frenzyT>0){c.globalCompositeOperation='lighter';c.globalAlpha=fade*.55;vBlit(c,VS.red,e.x,e.y,r*2.6/64);c.globalCompositeOperation='source-over';c.globalAlpha=fade;} // S36 광분: 붉은 기운
   // 몸통
   c.save();c.translate(e.x,e.y+bob);
-  const zk=zSkin(e),bossArt=!!(zk&&(e.boss||e.mission));
-  if(zk){ // S37 그림: 보스급(정면 그림)은 똑바로 세우고 왼쪽으로 갈 때만 좌우 반전 · 일반(오른쪽을 보는 위에서 본 그림)은 이동 방향으로 회전
-    if(bossArt){if(Math.cos(face)<-0.05)c.scale(-1,1);}else c.rotate(face);
-    const sz=r*(bossArt?3.4:3.2);c.drawImage(zk,-sz/2,-sz/2,sz,sz);
+  if(zk){ // 왼쪽으로 갈 때만 좌우 반전, 걸을 때 몸을 좌우로 흔듦
+    c.translate(0,zs*.40);if(!stun)c.rotate(Math.sin(gt*.007*spd+ph*2)*(bossArt?.035:.085));if(Math.cos(vFace(e))<-0.05)c.scale(-1,1);
+    const sz=zs,zo=sz*1.12;c.translate(0,-zs*.46);c.drawImage(zRim(zk,bossArt),-zo/2,-zo/2,zo,zo);
     const ha=gt-(VFX.hitT.has(e)?VFX.hitT.get(e):-9999);
     if(ha<80){c.globalCompositeOperation='lighter';c.globalAlpha=fade*(1-ha/80)*.45;c.drawImage(zk,-sz/2,-sz/2,sz,sz);c.globalCompositeOperation='source-over';c.globalAlpha=fade;}
-    if(e.shield>0){c.strokeStyle='#58a6ff';c.lineWidth=2.5;c.beginPath();c.arc(0,0,sz/2+2,0,TAU);c.stroke();}
+    if(e.shield>0){c.strokeStyle='#58a6ff';c.lineWidth=2.5;c.beginPath();c.arc(0,0,sz*.48,0,TAU);c.stroke();}
   }else{c.rotate(face);const z=vZSpr(e,fr);if(!stun){const sq=Math.sin(gt*.012*spd+ph*2);c.scale(1+.07*sq,1-.07*sq);}vBlit(c,z.b,0,0);
     const ha=gt-(VFX.hitT.has(e)?VFX.hitT.get(e):-9999);
     if(ha<115){if(!z.flash)z.flash=vSil(z.b,'#ffffff',1);c.globalAlpha=fade*(1-ha/115)*.95;vBlit(c,z.flash,0,0);c.globalAlpha=fade;}
@@ -5240,13 +5297,13 @@ function drawZombie(e){const c=ctx,r=e.r||10,gt=G?G.t:0,boss=!!e.boss,stun=e.stu
   c.restore();
   // 상태 표시: 둔화(얼음 테) · 기절(별) · 지속피해(불꽃) · 방어약화(금간 방패)
   if(e.slowT>0){c.globalAlpha=fade*.9;vBlit(c,VS.ice,e.x,e.y,r*2.7/40);c.globalAlpha=fade;}
-  if(stun){c.fillStyle='#ffe27a';for(let i=0;i<3;i++){const a=gt*.008+i*TAU/3;pStar(c,e.x+Math.cos(a)*r*.8,e.y-r-3+Math.sin(a)*2.5,2.6,'#ffe27a');}}
-  if(e.dotT>0){c.globalCompositeOperation='lighter';for(let i=0;i<2;i++){const fl=Math.sin(gt*.03+i*2+ph)*1.5;vBlit(c,VS.flame,e.x+(i?r*.45:-r*.4),e.y-r*.25-fl,.32+.06*fl);}c.globalCompositeOperation='source-over';}
+  if(stun){c.fillStyle='#ffe27a';for(let i=0;i<3;i++){const a=gt*.008+i*TAU/3;pStar(c,e.x+Math.cos(a)*r*.8,e.y-zt-(zk?0:3)+Math.sin(a)*2.5,zk?3.2:2.6,'#ffe27a');}}
+  if(e.dotT>0){c.globalCompositeOperation='lighter';for(let i=0;i<2;i++){const fl=Math.sin(gt*.03+i*2+ph)*1.5;vBlit(c,VS.flame,e.x+(i?r*.6:-r*.55),e.y-(zk?-r*.5:r*.25)-fl,(zk?.42:.32)+.06*fl);}c.globalCompositeOperation='source-over';}
   if(e.psT>0&&e.psN>0){const pn=e.psN,x0=e.x-(pn-1)*2.3,py=e.y+r+4;c.fillStyle='rgba(13,14,10,.85)';c.fillRect(x0-2.8,py-2.8,(pn-1)*4.6+5.6,5.6);c.fillStyle='#7ee83f';for(let q=0;q<pn;q++){c.beginPath();c.arc(x0+q*4.6,py,1.9,0,TAU);c.fill();}}
   if(brkOf(e)>0){const x=e.x+r+3,y=e.y-r*.4;c.fillStyle='#0d0e0a';c.beginPath();c.arc(x,y,4,0,TAU);c.fill();c.strokeStyle='#e0a526';c.lineWidth=1.2;c.beginPath();c.moveTo(x-2,y-2.5);c.lineTo(x,y);c.lineTo(x-1,y+.5);c.lineTo(x+1.5,y+2.5);c.stroke();}
   if(mbrkOf(e)>0){const x=e.x+r+3,y=e.y-r*.4+(brkOf(e)>0?9:0);c.fillStyle='#0d0e0a';c.beginPath();c.arc(x,y,4,0,TAU);c.fill();c.strokeStyle='#38c9d6';c.lineWidth=1.2;c.beginPath();c.moveTo(x,y-2.6);c.lineTo(x,y+2.6);c.moveTo(x-2.6,y);c.lineTo(x+2.6,y);c.stroke();}
   // 체력바: 피해를 입었거나 보스일 때만. 흰 잔상 = 방금 깎인 양
-  if(boss||hpr<.999||e.shield>0){const w=boss?(e.type==='final'||e.type==='mission'?72:56):Math.max(16,r*2.2),h=boss?5:3,x=Math.round(e.x-w/2),y=Math.round(e.y-r-(boss?12:8));
+  if(boss||hpr<.999||e.shield>0){const w=boss?(e.type==='final'||e.type==='mission'?72:56):Math.max(16,r*2.2),h=boss?5:3,x=Math.round(e.x-w/2),y=Math.max(boss?70:0,Math.round(e.y-(zk?zt+(boss?4:2):r+(boss?12:8))));
     c.fillStyle='rgba(8,9,5,.85)';c.fillRect(x-1,y-1,w+2,h+2);c.fillStyle='#2a2c22';c.fillRect(x,y,w,h);
     c.fillStyle='#f4efe0';c.fillRect(x,y,w*Math.max(hpr,m.tr),h);
     c.fillStyle=hpr>.5?'#8fc23a':hpr>.25?'#e0a526':'#e5483b';c.fillRect(x,y,w*hpr,h);
@@ -5661,9 +5718,25 @@ function bookTreeHtml(target,inv,depth){
 }
 let bookOpenUnit=null; // 도감에서 펼친 유닛
 function openBook(){if(G&&G.paused){log('기술 카드를 먼저 골라 주세요','#e0a526');return;}
-  bookOpenUnit=null;bookPath=[];renderBook();document.getElementById('book').classList.remove('hidden');}
+  bookOpenUnit=null;bookPath=[];bookTab='u';renderBook();document.getElementById('book').classList.remove('hidden');}
 function closeBook(){document.getElementById('book').classList.add('hidden');}
 function bookToggle(name){bookGo(name);}
+// ===== 28차: 도감 좀비 탭 (보여 주기만 함 — 능력치는 ZTYPE·MISSIONS 값을 그대로 읽음) =====
+const ZDEX=[["normal","좀비","좀비","n","1웨이브부터","가장 흔한 좀비예요. 특별한 능력은 없지만 숫자가 많아요.","아무 유형이나 잘 들어요. 폭발형으로 몰려 있을 때 한꺼번에 잡으면 편해요."],["runner","광란","광란","n","2웨이브부터","체력은 절반인데 두 배 가까이 빨라요.","느려지게 하는 부대를 길모퉁이에 두고 연사형으로 빨리 정리하세요."],["tank","강시","강시","n","5웨이브부터","느리지만 체력이 많고 방어력이 높아 총알이 잘 안 들어요.","폭발형이 잘 들어요. 맷집이 거의 없어서 한 방씩 크게 깎여요."],["screamer","괴성꾼","괴성꾼","n","6웨이브부터","4초마다 소리를 질러 주변 좀비를 3초 동안 더 빠르게 만들어요.","기절시키면 소리를 못 질러요. 보이면 먼저 잡으세요."],["splitter","분열체","분열체","n","8웨이브부터","쓰러지면 작은 좀비 2마리로 갈라져요.","폭발형이나 지속피해형으로 갈라진 좀비까지 함께 잡으세요."],["armored","철갑귀","철갑귀","n","9웨이브부터","방어력과 맷집이 둘 다 높아 연사형도 폭발형도 잘 안 들어요.","관통형이 잘 들어요. 방어력을 깎는 부대를 함께 쓰면 더 빨라요."],["shielded","방패병","방패병","n","11웨이브부터","체력의 절반만큼 보호막이 있어서 보호막부터 깎아야 해요.","폭발형이 잘 들어요. 연사형 총알은 방패에 많이 막혀요."],["healer","치유체","치유체","n","14웨이브부터","가까이 있는 좀비들의 체력을 계속 채워 줘요.","가장 먼저 잡으세요. 연사형이 잘 들고 폭발형은 덜 들어요."],["boss","보스","보스","b","5웨이브마다","다른 좀비 떼를 이끌고 나와요. 기절과 느려짐이 절반만 통해요.","관통형을 중심으로, 방어력을 깎는 부대와 함께 쓰세요."],["final","변종 군주","변종 군주","b","30웨이브 마지막","마지막 웨이브의 우두머리예요. 체력이 보스의 세 배가 넘고, 강시와 광란을 데리고 나와요.","관통형 큰 화력을 모으고 방어력을 깎으세요. 스킬은 이때를 위해 아껴 두면 좋아요."],["m0","거대 골렘 좀비","거대 골렘","m","미션 1","특별한 능력이 없는 첫 미션 보스예요.","아무 유형이나 괜찮아요. 미션을 연습해 보기 좋아요."],["m1","부패 거인","부패 거인","m","미션 2","느려지게 하기가 다른 보스보다도 절반만 통해요.","느리게 만들기보다 연사형과 관통형으로 세게 때리세요."],["m2","강철 골렘","강철 골렘","m","미션 3","방어력이 가장 높아 연사형 총알이 거의 튕겨요.","관통형과 폭발형이 잘 뚫어요."],["m3","역병 군주","역병 군주","m","미션 4","주변 좀비들의 체력을 계속 채워 줘요.","폭발형과 지속피해형으로 주변 좀비부터 정리하세요."],["m4","파멸의 타이탄","타이탄","m","미션 5","기절이 아예 안 통해요.","관통형과 폭발형의 큰 화력으로 밀어붙이세요."],["m5","심연의 군주","심연","m","미션 6","맷집이 가장 좋아서 폭발형 피해를 크게 줄여요.","연사형과 관통형이 잘 들어요."],["m6","종말의 화신","종말의 화신","m","미션 7","한 번 쓰러져도 체력 30%로 다시 일어나요.","다시 일어날 것을 생각해 지속피해형으로 끝까지 깎으세요."]];
+const ZDEXG=[["n","길에서 만나는 좀비","웨이브가 올라갈수록 새로운 좀비가 섞여 나와요."],["b","웨이브 보스","보스는 기절과 느려짐이 절반만 통해요."],["m","미션 보스","직접 불러내는 보스예요. 정해진 웨이브 안에 못 잡으면 그 판은 져요. 어려움과 지옥에서는 체력이 두 배 이상이에요."]];
+let bookTab='u';
+function setBookTab(k){bookTab=k==='z'?'z':'u';bookPath=[];bookOpenUnit=null;renderBook();const b=document.getElementById('bookInner');if(b)b.scrollTop=0;}
+function bookTabs(){return `<div class="bkTabs"><button class="${bookTab==='u'?'on':''}" onclick="setBookTab('u')">부대</button><button class="${bookTab==='z'?'on':''}" onclick="setBookTab('z')">좀비</button></div>`;}
+function zdLv(v){return v<=.3?'낮음':v<=.6?'보통':v<1?'높음':'매우 높음';}
+function zdexHTML(){let h='<p class="bkNote"><b>방어력</b>이 높으면 연사형이, <b>맷집</b>이 높으면 폭발형이 덜 들어요. 관통형은 둘 다 잘 뚫어요.</p>';
+  for(const [g,gn,gd] of ZDEXG){h+=`<h3 class="zdH">${gn}<small>${gd}</small></h3><div class="zdG">`;
+    for(const [k,n,f,gg,w,tr,vs] of ZDEX){if(gg!==g)continue;const m=k[0]==='m'?MISSIONS[+k.slice(1)]:null,z=m?null:ZTYPE[k],im=SKIN.z[k];
+      const ar=m?(m.armX||1):z.armP,mr=m?(m.mresX||1):z.mresP;
+      h+=`<div class="zdC">${im?`<img src="${im.src}" alt="">`:'<i></i>'}<div><b class="zdN">${n}</b><span class="zdW">${w}</span>`
+        +`<p class="zdS">${m?`체력 <b>보통 좀비의 ${m.hpMul}배</b> · 제한 <b>${m.limit}웨이브</b>`:`체력 <b>${z.hp}배</b> · 빠르기 <b>${z.spd}</b>`} · 방어력 <b>${zdLv(ar)}</b> · 맷집 <b>${zdLv(mr)}</b></p>`
+        +`<p>${tr}</p><p class="zdV">${vs}</p>${m?`<p class="zdR">잡으면 ${m.rw}</p>`:''}</div></div>`;}
+    h+='</div>';}
+  return h;}
 let bookRole=null; // S32: 도감 역할 거르기(null=전체)
 function setBookRole(r){bookRole=(r&&ROLES[r]&&bookRole!==r)?r:null;bookOpenUnit=null;renderBook();}
 function bookCraft(name){craftDeep(name);renderBook();} // 도감에서 바로 조합 후 갱신(경고가 뜨면 도감을 닫아 보여줌)
@@ -5743,12 +5816,12 @@ try{if(typeof document!=='undefined'&&document.addEventListener)document.addEven
   if(G&&G.started&&!G.over){e.preventDefault();a3Pause(true);}}catch(_){}});}catch(_){}
 
 // --- 유닛 그림 (메뉴·창에 쓰는 작은 그림) ---
-const A3ICO={};
-function a3Ico(n){if(A3ICO[n]!=null)return A3ICO[n];let r='';
-  try{const sk=SKIN.u[n];if(sk){if(sk.toDataURL){try{r=sk.toDataURL();}catch(_){r='';}}else if(sk.complete&&sk.naturalWidth&&sk.src)r=sk.src;}}catch(_){}
+const A3ICO={},A3TMP={};
+function a3Ico(n){if(A3ICO[n]!=null)return A3ICO[n];const tm=A3TMP[n];if(tm&&performance.now()-tm.t<1500)return tm.r;let r='',ok=0;
+  try{const sk=SKIN.u[n];if(sk){if(sk.toDataURL){try{r=sk.toDataURL();}catch(_){r='';}}else if(sk.complete&&sk.naturalWidth&&sk.src)r=sk.src;if(r)ok=1;}}catch(_){}
   if(!r)try{vInitFx();const v=vUnit(n),c=mkCv(96,96),g=c.getContext('2d');if(g){g.translate(48,48);g.scale(1.7,1.7);g.translate(-48,-48);
     vDrawUnitAt(g,v,48,48,-1.5708,-1.5708,9999,'both',(U[n]&&U[n].dt)||'phys');r=c.toDataURL();}}catch(_){r='';}
-  if(r)A3ICO[n]=r;return r;}
+  if(r){if(ok)A3ICO[n]=r;else A3TMP[n]={r,t:performance.now()};}return r;}
 function a3Img(n,cl){const s=a3Ico(n);return s?'<img class="'+(cl||'')+'" alt="" src="'+s+'">':'<i class="'+(cl||'')+' a3NoImg"></i>';}
 
 // --- 강화 창: 묶음 이름 + 그 묶음 유닛 그림 + 바로 강화 ---
@@ -5852,6 +5925,7 @@ function renderBook(){const body=document.getElementById('bookBody');if(!body)re
     html+=a3UsedHtml(cur,inv,TN);
     body.innerHTML=html;return;}
   bookPath=[];
+  html+=bookTabs();if(bookTab==='z'){html+=zdexHTML();body.innerHTML=html;return;}
   html+='<p class="bkNote">유닛을 누르면 바로 아래 재료가 보여요. <span class="h">초록 글씨</span>는 지금 조합할 수 있는 유닛이에요.</p>';
   html+=`<div class="roleChips"><button class="${bookRole?'':'on'}" onclick="setBookRole(null)">전체</button>`
     +ROLE_ORDER.map(r=>`<button class="${bookRole===r?'on':''}" title="${ROLES[r].d}" onclick="setBookRole('${r}')">${r}</button>`).join('')+`</div>`;
