@@ -4224,7 +4224,7 @@ function m3Back(){try{if(!(mapBg3&&mapBgReady))return;const st=document.getEleme
 // ===== 이미지 스킨 시스템 =====
 // assets/units·zombies·fx 폴더에 규격 PNG를 넣으면 즉시 그 이미지로 교체(없으면 코드 스프라이트 유지)
 // 파일명 = 유닛/좀비 한글 이름. 자세한 규격은 assets/이미지_제작_가이드.md 참고
-const SKIN={u:{},z:{},fx:{}};
+const SKIN={u:{},z:{},w:{},fx:{}};
 // S33: 같은 등급·같은 역할이라 겉모습이 거의 같은 유닛 → 위장색을 살짝 입혀 구분
 const SKIN_TINT={'천마':'#d9b56b','K30 비호Ⅱ':'#8fb0d8','미사일여단':'#c98a5a'};
 function vHSL(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
@@ -4247,15 +4247,16 @@ function skinPrep(im,name){try{
 (function(){
   // 27차: 새 그림(units2·zombies2) 먼저 · 못 불러오면 옛 그림으로 대신
   const load=(map,dir,key,file,old)=>{const im=new Image();
-    im.onload=()=>{map[key]=im;};
-    let tr=0;const src='../../assets/'+dir+'2/'+encodeURIComponent(file||key)+'.webp';
-    im.onerror=()=>{if(tr++<2){setTimeout(()=>{im.src=src+'?r='+tr;},700*tr);return;}const o=new Image();o.onload=()=>{map[key]=dir==='units'?skinPrep(o,key):o;};o.src='../../assets/'+dir+'/'+encodeURIComponent(old||file||key)+'.png';};
+    let tr=0,ok=0;const src='../../assets/'+dir+'2/'+encodeURIComponent(file||key)+'.webp';
+    im.onload=()=>{ok=1;map[key]=im;};
+    im.onerror=()=>{if(++tr<8)setTimeout(()=>{im.src=src+'?r='+tr;},Math.min(6000,700*tr));if(tr!==3)return;const o=new Image();o.onload=()=>{if(!ok)map[key]=dir==='units'?skinPrep(o,key):o;};o.src='../../assets/'+dir+'/'+encodeURIComponent(old||file||key)+'.png';};
     im.src=src;};
   for(const n of Object.keys(U))if(U[n].t!=='waste')load(SKIN.u,'units',n,n,A3_ART[n]||n); // 부대 111종 (전부 전용 그림)
-  for(const t of Object.keys(ZTYPE))load(SKIN.z,'zombies',t,ZTYPE[t].name); // 좀비 (한글 이름 파일)
+  const lw=(key,file)=>{const im=new Image();let tr=0;const src='../../assets/zombies3/'+encodeURIComponent(file)+'.webp';im.onload=()=>{SKIN.w[key]=im;};im.onerror=()=>{if(++tr<8)setTimeout(()=>{im.src=src+'?r='+tr;},Math.min(6000,700*tr));};im.src=src;}; // 30차: 걷는 네 칸 그림
+  for(const t of Object.keys(ZTYPE)){load(SKIN.z,'zombies',t,ZTYPE[t].name);lw(t,ZTYPE[t].name);} // 좀비 (한글 이름 파일)
   // S37 미션 보스 7종: MISSIONS 순서대로 assets/zombies/<이름>.png (없으면 코드 그림으로 대체)
   const MBOSS_FILE=['거대 골렘','부패 거인','강철 골렘','역병 군주','타이탄','심연','종말의 화신'];
-  if(typeof MISSIONS!=='undefined')MISSIONS.forEach((m,i)=>{if(MBOSS_FILE[i])load(SKIN.z,'zombies','m'+i,MBOSS_FILE[i]);});
+  if(typeof MISSIONS!=='undefined')MISSIONS.forEach((m,i)=>{if(MBOSS_FILE[i]){load(SKIN.z,'zombies','m'+i,MBOSS_FILE[i]);lw('m'+i,MBOSS_FILE[i]);}});
   // 타격·폭발 그림(assets/fx)은 아직 없어 불러오지 않음 — 파일을 넣으면 SKIN.fx의 hit_phys·hit_magic·hit_pierce·boom 불러오기를 되살릴 것
 })();
 
@@ -4469,7 +4470,7 @@ const VFX={g:undefined,parts:[],decals:[],corpses:[],coins:[],booms:[],shake:0,b
   lastWave:0,lastReal:0,lastGT:0,hpMem:new WeakMap(),hitT:new WeakMap(),aim:new WeakMap(),phase:new WeakMap(),shMax:new WeakMap(),fmax:new WeakMap(),airQ:[],rdt:16,gdt:0,wispT:0};
 const V_PMAX=170;
 function vAdd(p){if(VFX.parts.length>=V_PMAX)VFX.parts.shift();VFX.parts.push(p);}
-function vReset(){VFX.g=G;VFX.lastDone=0;VFX.cap=null;VFX.parts=[];VFX.decals=[];VFX.corpses=[];VFX.coins=[];VFX.booms=[];VFX.shake=0;VFX.banner=null;VFX.prevE=[];VFX.prevS=[];
+function vReset(){MOX.p=[];MOX.tr=[];VFX.g=G;VFX.lastDone=0;VFX.cap=null;VFX.parts=[];VFX.decals=[];VFX.corpses=[];VFX.coins=[];VFX.booms=[];VFX.shake=0;VFX.banner=null;VFX.prevE=[];VFX.prevS=[];
   VFX.seenFx=new WeakSet();VFX.seenBoss=new WeakSet();VFX.lastWave=G?G.wave:0;VFX.lastGT=G?G.t:0;}
 function vDecal(spr,x,y,s,life){VFX.decals.push({spr,x,y,s,rot:Math.random()*TAU,life,max:life});if(VFX.decals.length>24)VFX.decals.shift();}
 function vBurst(x,y,r){const n=Math.min(6,2+(r/20|0));
@@ -4497,7 +4498,7 @@ function vTick(){const now=vNow();VFX.rdt=Math.max(0,Math.min(100,now-(VFX.lastR
     for(const e of G.enemies)if(e.boss&&!VFX.seenBoss.has(e)){VFX.seenBoss.add(e);if(G.t-(e.spawnAt||0)<400){VFX.shake=Math.max(VFX.shake,9);VFX.banner={t0:now,dur:2200,boss:true,name:e.name||'보스',wave:G.wave};}}
     for(const f of G.fx)if(!VFX.seenFx.has(f)){VFX.seenFx.add(f);vOnFx(f);}
     const cs=new Set(G.shots);for(const s of VFX.prevS)if(!cs.has(s)){const st=vShotStyle(s);if(st==='rkt'||st==='msl'||st==='bal')for(let i=0;i<2;i++)vAdd({type:'smoke',x:s.tx+(Math.random()-.5)*8,y:s.ty+(Math.random()-.5)*8,vx:(Math.random()-.5)*.02,vy:-.015,life:700,max:700,r:6,grow:.012,drag:.98});}
-    VFX.prevS=G.shots.slice();
+    moTick(gd);VFX.prevS=G.shots.slice();
     VFX.wispT+=gd;if(VFX.wispT>140){VFX.wispT=0;const p=PATH[0];vAdd({type:'wisp',x:p.x+(Math.random()-.5)*22,y:p.y+(Math.random()-.5)*22,vx:(Math.random()-.5)*.01,vy:-.02,life:900,max:900,r:2});}
   }
   const P=VFX.parts;for(let i=P.length-1;i>=0;i--){const p=P[i];p.life-=gd;if(p.life<=0){P.splice(i,1);continue;}
@@ -4563,7 +4564,7 @@ function draw(){
   vFlushAir();
   for(const s of G.shots)drawShot(s);
   for(const f of G.fx)drawFx(f);
-  vDrawBooms();vDrawParts();vDrawCoins();
+  moDraw();vDrawBooms();vDrawParts();vDrawCoins();
   vDrawFloats();a3Tick();
   // 드래그 중인 유닛(고스트)
   if(drag&&drag.moved&&drag.from.tower){ctx.globalAlpha=0.75;ctx.save();ctx.translate(drag.x,drag.y);ctx.scale(1/A3XS,1);
@@ -4611,7 +4612,7 @@ function drawS27Fx(c){if(!G)return;
 function vDrawDecals(){const D=VFX.decals;if(!D.length)return;ctx.save();
   for(const d of D){ctx.globalAlpha=Math.min(1,d.life/1500)*.9;ctx.save();ctx.translate(d.x,d.y);ctx.scale(1/A3XS,1);ctx.rotate(d.rot);vBlit(ctx,d.spr,0,0,d.s);ctx.restore();}ctx.restore();}
 function vFace(e){const N=PATH.length,sg=(e.seg||0)%N,a=PATH[sg],b=PATH[(sg+1)%N];return Math.atan2(b.y-a.y,b.x-a.x);}
-function vDrawCorpses(){for(const c of VFX.corpses){const k=c.life/c.max,sp=vZDark(c.e);if(!sp)continue;ctx.save();ctx.globalAlpha=Math.min(1,k*1.7)*.9;
+function vDrawCorpses(){for(const c of VFX.corpses){if(zDrawFall(c))continue;const k=c.life/c.max,sp=vZDark(c.e);if(!sp)continue;ctx.save();ctx.globalAlpha=Math.min(1,k*1.7)*.9;
   ctx.translate(c.x,c.y);ctx.scale(1/A3XS,1);const fk=Math.min(1,(1-k)*3.4),sd=(Math.floor(c.x)&1)?1:-1;ctx.rotate(c.ang+fk*1.2*sd);const sc=1-(1-k)*.22;ctx.scale(sc*(1+.14*fk),sc*(1-.42*fk));vBlit(ctx,sp,0,0);ctx.restore();}}
 function vDrawBooms(){if(!VFX.booms.length)return;ctx.save();
   for(const b of VFX.booms){const k=b.life/b.max,q=1-k;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,k*1.4);ctx.save();a3X(b.x,b.y);vBlit(ctx,VS.fire,b.x,b.y,b.r*(.8+.8*q)*2/64);ctx.restore();
@@ -5094,6 +5095,95 @@ function vDrawUnitAt(g,v,x,y,aim,ha,fAge,mode,dt){const now=vNow(),z=v.z||1;
 function vFlushAir(){const Q=VFX.airQ;for(const q of Q){ctx.save();ctx.translate(q.x,q.y);ctx.scale(A3SC/A3XS,A3SC);ctx.translate(-q.x,-q.y);vDrawUnitAt(ctx,q.v,q.x,q.y,q.aim,q.ha,q.fAge,'body',q.dt);ctx.restore();}Q.length=0;}
 
 function drawTower(s){const t=s&&s.tower;if(!t)return;ctx.save();ctx.translate(t.x,t.y);ctx.scale(A3SC/A3XS,A3SC);ctx.translate(-t.x,-t.y);try{drawTower0(s);}finally{ctx.restore();}}
+/* ===== S30: 공격 동작 — 그림 부대가 무기 종류대로 반동·총구 불꽃·탄피·연기를 냄(그리기 전용, 전투 계산과 무관) =====
+   좌표는 그림 크기에 대한 비율(가운데 0,0 · 위쪽 -0.5 = 정면). 총구 위치는 그림을 재서 적음. */
+const MOM={'120mm 자주박격포':[[-.02,-.42]],'500MD':[[-.2,-.25],[.2,-.25]],'707특임대':[[0,-.49],[-.21,-.24],[.21,-.24],[0,-.05]],'81mm 박격포 소대':[[-.25,-.46],[0,-.46],[.26,-.46]],
+  '90mm 무반동총':[[-.16,-.49]],'AH-1S 코브라':[[-.24,-.14],[.24,-.14]],'AH-64E 아파치':[[-.23,-.16],[.23,-.16]],'아파치 공격헬기대대':[[-.02,-.4],[-.2,-.28],[.17,-.4]],'LAH 편대':[[.01,-.42],[.18,-.38],[-.16,-.37]],
+  'UH-60 블랙호크':[[-.16,-.12],[.16,-.12]],'수리온':[[-.16,-.12],[.16,-.12]],'K30 비호Ⅱ':[[-.17,-.49],[.17,-.49]],'비호':[[-.14,-.49],[.14,-.49]],'비호복합':[[-.18,-.49],[.18,-.49]],
+  '천호 방공복합':[[-.04,-.49],[.05,-.49]],'육군 방공여단':[[-.28,-.14],[.28,-.14]],'스텔스 저격조':[[-.17,-.49],[.18,-.11]],'특수정찰대':[[-.22,-.49],[.23,-.48]],'전방 수색조':[[-.12,-.49],[.2,-.32]],
+  '군단 포병여단':[[-.28,-.48],[.28,-.48]],'코드네임 유령':[[.23,-.49]],'연막 차장반':[[.2,-.49],[-.19,-.48]],'섬광 돌격조':[[-.29,-.4],[.27,-.31]],'특공대':[[0,-.49],[-.21,-.09],[.21,-.09]],
+  '특전여단':[[0,-.49],[-.2,-.13],[.21,-.13]],'특수전사령부':[[0,-.49],[-.17,-.23],[.17,-.23]],'군단 무인정찰대':[[0,-.24]],'천검 무인편대':[[0,-.24]],'송골매':[[0,-.3]],'드론봇 군단':[[0,-.35],[-.32,-.1],[.25,-.1]],
+  '드론봇 전투단':[[0,-.32],[-.25,-.24],[.23,-.24]],'드론봇중대':[[0,-.16],[-.2,-.3],[.13,-.3]],'자폭드론팀':[[0,-.17],[-.25,-.3],[.25,-.3]],'정찰드론':[[0,-.27]],'군견병':[[-.09,-.49]],'K3기관총사수':[[-.06,-.49]],
+  '지정사수':[[.06,-.49]],'비밀정보부':[[-.07,-.49]],'메티스-M 대전차':[[-.07,-.49]],'정비병':[[.25,-.46]],'정찰병':[[-.07,-.49]],'의무지원반':[[-.13,-.49]],'제독차':[[-.18,-.49],[.18,-.49]],'천광 레이저포대':[[0,-.1]]};
+// 포신과 몸통이 갈라지는 높이 — 포신만 따로 뒤로 밀렸다가 돌아옴
+const MOC={'K1A2 전차':-.27,'K1E1 전차':-.28,'K2 흑표':-.3,'수도기계화사단':-.3,'K9 천둥':-.23,'K9A1 자주포':-.28,'K105A1 자주포':-.36,'KH179 견인포':-.12,'군단 포병여단':-.12,'K21 보병전투차':-.31,'K808 백호':-.39,'K808A 천산':-.41,
+  'K200 APC':-.39,'K30 비호Ⅱ':-.24,'비호':-.19,'비호복합':-.22,'천호 방공복합':-.31,'K263 자주발칸':-.41,'발칸포반':-.12};
+// T 동작 길이(ms) · n 연발 수 · g 연발 간격 · kb 몸 밀림 · bb 포신 밀림 · f 불꽃 크기 · fl 불꽃 모양
+const MOK={rifle:{T:300,n:3,g:62,kb:1.2,bb:0,f:.5,fl:'star'},auto:{T:330,n:5,g:46,kb:.55,bb:2,f:.62,fl:'star'},gren:{T:260,n:1,g:200,kb:2.1,bb:0,f:.6,fl:'round'},rail:{T:460,n:1,g:300,kb:3.2,bb:0,f:.95,fl:'long'},
+  tank:{T:430,n:1,g:300,kb:1.5,bb:5,f:1.2,fl:'brake'},how:{T:560,n:1,g:380,kb:1.7,bb:5.6,f:1.25,fl:'brake'},mortar:{T:420,n:1,g:260,kb:0,bb:0,f:.8,fl:'round',sq:.1},tube:{T:380,n:1,g:260,kb:-1.2,bb:0,f:.75,fl:'round',back:1},
+  pod:{T:520,n:2,g:120,kb:1.5,bb:0,f:.85,fl:'round',back:.8},bal:{T:760,n:1,g:420,kb:.6,bb:0,f:1.25,fl:'round',sq:.05,back:1.2},air:{T:320,n:2,g:80,kb:1.4,bb:0,f:.55,fl:'round',back:.5},
+  flame:{T:300,n:1,g:300,kb:.8,bb:0,f:.7,fl:'round',jit:.7},gas:{T:300,n:1,g:300,kb:.5,bb:0,f:0,jit:.5},orb:{T:420,n:1,g:300,kb:0,bb:0,f:0},laser:{T:300,n:1,g:260,kb:0,bb:0,f:.9,fl:'round'}};
+const MOSP=new Map(),MOX={p:[],tr:[]},MO_MAX=150;let MOS=null;
+function moKind(n){const v=vVar(n),a=v[0],s=v[2],air=/^(quad|uav|md500|surion|cobra|apache|lah)$/.test(a);
+  if(n==='코드네임 유령')return'rail';if(s==='laser'||s==='flame'||s==='gas'||s==='orb'||s==='rail')return s;
+  if(air)return s==='bul'?'auto':'air';if(s==='bal')return'bal';if(s==='msl'||s==='rkt')return/^(atgm|manpads|at|intel)$/.test(a)?'tube':'pod';
+  if(s==='lob')return'gren';if(s==='shell')return/^(mortar|apc)$/.test(a)||/박격포/.test(n)?'mortar':'how';if(s==='shell0')return'tank';
+  return/^(mg|vulcan|spaag\d?|k21|wheeled|apc|ugv)$/.test(a)?'auto':'rifle';}
+function moSpec(n){let q=MOSP.get(n);if(!q){const k=moKind(n);q={k,K:MOK[k],m:MOM[n]||(k==='pod'||k==='bal'?[[0,-.14]]:[[0,-.48]]),c:MOC[n],air:/^(quad|uav|md500|surion|cobra|apache|lah)$/.test(vVar(n)[0])};MOSP.set(n,q);}return q;}
+function moSz(u){const ti=u.t==='secret'?7:u.t==='lab'?5:TIER_ORDER.indexOf(u.t);return Math.min(38,30+Math.max(0,ti)*1.2);}
+function moIdx(t){return Math.floor((t.flash||0)*.0137);}
+// 총구의 화면 위치(i번째 발) — 탄·탄피·연기가 여기서 나옴
+function moMuz(t,i,a,back){const u=U[t.name],sp=moSpec(t.name),sz=moSz(u),m=sp.m[(moIdx(t)+(i||0))%sp.m.length];if(a==null)a=VFX.aim.get(t);if(a==null)a=t.angle||0;
+  const ox=m[0]*sz,oy=(back!=null?back:-m[1])*sz,ca=Math.cos(a),sa=Math.sin(a);return{x:t.x+(oy*ca-ox*sa)*A3SC/A3XS,y:t.y+(oy*sa+ox*ca)*A3SC,ca,sa};}
+function moKick(q){return q<=0||q>=1?0:q<.1?q/.1:Math.pow(1-(q-.1)/.9,2.4);} // 확 밀렸다가 천천히 제자리
+function moInit(){const S0={},mk=(w,h,f)=>{const c=mkCv(w,h);f(c.getContext('2d'),w,h);return c;};
+  const rg=(g,x,y,r,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);a.forEach(([p,c])=>q.addColorStop(p,c));g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();};
+  const lobe=(g,x,y,a,l,w,c1,c2)=>{g.save();g.translate(x,y);g.rotate(a);const q=g.createLinearGradient(0,0,0,-l);q.addColorStop(0,c1);q.addColorStop(.45,c2);q.addColorStop(1,'rgba(255,90,20,0)');g.fillStyle=q;g.beginPath();g.moveTo(-w*.28,0);g.quadraticCurveTo(-w,-l*.45,0,-l);g.quadraticCurveTo(w,-l*.45,w*.28,0);g.fill();g.restore();};
+  const W='rgba(255,252,226,.98)',Y='rgba(255,196,84,.85)';
+  // 모두 아래 가운데가 총구, 위로 뿜음
+  S0.star=mk(48,56,(g,w,h)=>{const x=w/2,y=h-14;rg(g,x,y,13,[[0,'rgba(255,220,140,.9)'],[1,'rgba(255,140,40,0)']]);lobe(g,x,y,0,38,7,W,Y);for(const a of[-.95,.95])lobe(g,x,y,a,19,4.5,W,Y);for(const a of[-2.1,2.1])lobe(g,x,y,a,9,3,W,Y);});
+  S0.round=mk(56,56,(g,w,h)=>{const x=w/2,y=h-20;rg(g,x,y,19,[[0,'rgba(255,248,214,.98)'],[.35,'rgba(255,190,80,.8)'],[1,'rgba(255,110,30,0)']]);lobe(g,x,y,0,33,12,W,Y);});
+  S0.long=mk(40,84,(g,w,h)=>{const x=w/2,y=h-12;rg(g,x,y,11,[[0,'rgba(255,240,200,.95)'],[1,'rgba(255,150,50,0)']]);lobe(g,x,y,0,70,5.5,W,Y);for(const a of[-1.35,1.35])lobe(g,x,y,a,18,4,W,Y);});
+  S0.brake=mk(84,72,(g,w,h)=>{const x=w/2,y=h-22;rg(g,x,y,21,[[0,'rgba(255,244,206,.98)'],[.4,'rgba(255,176,70,.75)'],[1,'rgba(255,100,30,0)']]);lobe(g,x,y,0,46,13,W,Y);for(const a of[-1.45,1.45])lobe(g,x,y,a,36,9,W,Y);for(const a of[-1.95,1.95])lobe(g,x,y,a,22,6,W,Y);});
+  S0.puff=mk(48,48,(g)=>{[[24,24,20,.5],[17,20,13,.4],[31,21,12,.4],[25,31,13,.35]].forEach(([x,y,r,a])=>rg(g,x,y,r,[[0,'rgba(206,202,188,'+a+')'],[.6,'rgba(170,166,152,'+a*.55+')'],[1,'rgba(150,146,134,0)']]));});
+  MOS=S0;}
+// 부대 그리기(위로 향한 그림을 돌려서) — fAge: 발사 뒤 지난 시간
+function moDrawUnit(t,u,sk,x,y,aim,sz,fAge){if(!MOS)moInit();const sp=moSpec(t.name),K=sp.K,calm=vCalm(),lim=Math.max(120,(u.cd||600)*.85),T=Math.min(K.T,lim),n=calm?1:Math.max(1,Math.min(K.n,Math.floor(lim/K.g)));
+  let kb=0,bb=0,sx=1,sy=1,jx=0,rot=0,by=0,fi=-1,fq=1;
+  if(sp.air)by=Math.sin(vNow()*.0034+x*.1)*1.1;
+  if(fAge>=0&&fAge<T+K.g*(n-1)&&fAge<Math.max(T,lim)){fi=Math.min(n-1,Math.floor(fAge/K.g));const pa=fAge-fi*K.g,pT=n>1&&fi<n-1?K.g*1.5:Math.max(90,T-fi*K.g),k=moKick(Math.max(.02,pa/pT));fq=pa;
+    kb=K.kb*k;bb=(sp.c!=null?K.bb||K.kb*1.3:0)*k;if(sp.c==null&&K.bb>3)kb=K.bb*.62*k;if(K.sq){sy=1-K.sq*k;sx=1+K.sq*.55*k;}
+    if(K.jit){jx=Math.sin(fAge*.21)*K.jit*(1-fAge/T);}else if(n>1)rot=((fi+moIdx(t))%2?1:-1)*.022*k;if(calm){kb*=.5;bb*=.5;jx=rot=0;}}
+  const c=ctx,W0=sk.width,H0=sk.height;c.save();c.translate(x,y+by);c.rotate(aim+1.5708+rot);c.translate(jx,kb);if(sx!==1)c.scale(sx,sy);
+  if(bb>.25){const h=Math.round((sp.c+.5)*H0),hd=sz*h/H0;c.drawImage(sk,0,0,W0,h,-sz/2,-sz/2+bb,sz,hd);c.drawImage(sk,0,h,W0,H0-h,-sz/2,-sz/2+hd,sz,sz-hd);}
+  else c.drawImage(sk,-sz/2,-sz/2,sz,sz);
+  if(fi>=0){const id=moIdx(t)+fi,m=sp.m[id%sp.m.length],mx=m[0]*sz,my=m[1]*sz+bb,fd=K.fl==='star'?34:K.fl==='brake'||K.fl==='long'?85:75;
+    c.globalCompositeOperation='lighter';
+    if(K.fl&&fq<fd){const q=fq/fd,im=MOS[K.fl],s=K.f*(sz/34)*(.72+.5*Math.sin(Math.min(1,q*1.4)*Math.PI*.6))*(1+((id*37)%5-2)*.05),an=K.fl==='star'?12:K.fl==='long'?10:K.fl==='brake'?20:18,fw=im.width*s*.5,fh=im.height*s*.5;
+      c.save();c.translate(mx,my);if(K.fl==='star')c.scale(id%2?1:-1,1);c.globalAlpha=1-q*q*.75;c.drawImage(im,-fw/2,-fh+an*s*.5,fw,fh);c.globalAlpha=(1-q)*.55;vBlit(c,VS.flash[u.dt]||VS.flash.phys,0,0,K.f*.75);c.restore();}
+    if(K.back&&fq<130){const q=fq/130,s=K.back*(sz/34)*(.6+q*.5),im=MOS.round,ry=K===MOK.tube?sz*.36:my+sz*.16;c.save();c.translate(K===MOK.tube?mx*.6:mx,ry);c.rotate(Math.PI);c.globalAlpha=(1-q)*.85;c.drawImage(im,-14*s,-28*s+9*s,28*s,28*s);c.restore();}
+    if(sp.k==='orb'){for(let i=0;i<2;i++){const q=(fAge-i*110)/300;if(q<=0||q>=1)continue;c.globalAlpha=(1-q)*.8;c.strokeStyle=DT_COL[u.dt]||'#9fd8e8';c.lineWidth=1.4;c.beginPath();c.arc(0,-sz*.18,4+q*sz*.42,-2.5,-.64);c.stroke();}}
+    if(sp.k==='laser'){const q=fAge/T;c.globalAlpha=(1-q)*.9;vBlit(c,VS.glowW,mx,my,.42+.2*(1-q));}}
+  // 레이저: 쏘기 직전 렌즈에 빛이 모임
+  if(sp.k==='laser'&&t.cool>0&&t.cool<260&&fAge<(u.cd||600)*2){const q=1-t.cool/260,m=sp.m[0];c.globalCompositeOperation='lighter';c.globalAlpha=q*.75;vBlit(c,VS.glowW,m[0]*sz,m[1]*sz,.1+.28*q);c.globalAlpha=q*.7;c.strokeStyle=DT_COL[u.dt]||'#ffd27a';c.lineWidth=1.1;c.beginPath();c.arc(m[0]*sz,m[1]*sz,11*(1-q)+2,0,TAU);c.stroke();}
+  c.restore();}
+function moAdd(p){p.max=p.life;if(MOX.p.length>=MO_MAX)MOX.p.shift();MOX.p.push(p);}
+// 발사 순간 한 번: 탄피·연기·먼지·연발 탄줄기
+function moFire(s){const t=s.owner,u=t&&U[t.name];if(!u||!SKIN.u[t.name]||t.flash==null)return;if(vCalm())return;const sp=moSpec(t.name),K=sp.K,k=sp.k,a=Math.atan2(s.ty-t.y,s.tx-t.x),R=Math.random,lim=Math.max(120,(u.cd||600)*.85),n=Math.max(1,Math.min(K.n,Math.floor(lim/K.g))),z=moSz(u)/34;
+  const puff=(m,f,sd,sp0,r,life,gr,dl,al)=>{const v=sp0*(.7+R()*.6),w=(R()-.5)*sd;moAdd({k:'puff',x:m.x,y:m.y,vx:Math.cos(f+w)*v,vy:Math.sin(f+w)*v,life,r:r*z,g:gr,d:.93,dl:dl||0,al:al||.7});};
+  if(k==='rifle'||k==='auto'){for(let i=0;i<n;i++){const m=moMuz(t,i,a);
+      if(i)MOX.tr.push({x:m.x,y:m.y,tx:s.tx+(R()-.5)*9,ty:s.ty+(R()-.5)*9,dl:i*K.g,life:70,max:70,c:DT_COL[s.dt]||'#ffd27a'});
+      if(!sp.air&&(k==='rifle'?i<2:i%2===0)){const b=moMuz(t,i,a,.08),sd=a+1.5708+(R()-.5)*.7,v=.045+R()*.03;moAdd({k:'case',x:b.x,y:b.y,vx:Math.cos(sd)*v,vy:Math.sin(sd)*v-.05,gy:.00026,life:430,a:R()*6,w:(R()-.5)*.05,r:k==='auto'?2.6:2,dl:i*K.g});}}
+    puff(moMuz(t,0,a),a,.6,.03,3.2,300,.012,n*K.g*.6,.4);return;}
+  const m=moMuz(t,0,a);
+  if(k==='rail'){puff(m,a+1.35,.4,.05,4,420,.014);puff(m,a-1.35,.4,.05,4,420,.014);const b=moMuz(t,0,a,.05);moAdd({k:'case',x:b.x,y:b.y,vx:-m.sa*.05,vy:m.ca*.05-.06,gy:.00026,life:520,a:R()*6,w:.03,r:3,dl:140});}
+  else if(k==='tank'||k==='how'){for(const q of[-1.45,1.45,0])puff(m,a+q,.3,q?.085:.06,6,620,.018);puff(m,a,.8,.03,7,760,.014,60);const b=moMuz(t,0,a,-.3);for(const q of[1.9,-1.9])puff(b,a+q,.4,.05,5,520,.016,30,.45);moAdd({k:'ring',x:t.x,y:t.y,vx:0,vy:0,life:300,r:12*z,g:.05,dl:0});
+    if(k==='tank')return;const e=moMuz(t,0,a,-.36);moAdd({k:'case',x:e.x,y:e.y,vx:-Math.cos(a)*.05,vy:-Math.sin(a)*.05-.04,gy:.0002,life:560,a,w:.02,r:4.4,dl:260});}
+  else if(k==='mortar'){for(let i=0;i<3;i++)puff(m,-1.5708,.9,.045,5,640,.016,i*40);moAdd({k:'ring',x:t.x,y:t.y,vx:0,vy:0,life:260,r:9*z,g:.05,dl:0});}
+  else if(k==='gren'){puff(m,a,.5,.045,3.6,380,.013);puff(m,a,.9,.03,3.2,420,.012,40);}
+  else if(k==='tube'){const b=moMuz(t,0,a,-.42);for(let i=0;i<5;i++)puff(b,a+Math.PI,.9,.11,4.6,560,.018,i*18);puff(m,a,.6,.04,3.6,360,.012);}
+  else if(k==='pod'||k==='bal'||k==='air'){const c=k==='bal'?7:k==='pod'?5:2,b=moMuz(t,0,a);for(let i=0;i<c;i++)puff(b,k==='bal'?R()*TAU:a+Math.PI,k==='bal'?0:1.2,k==='bal'?.07:.08,k==='bal'?6.5:4.6,k==='bal'?820:560,.017,i*28);if(k==='bal')moAdd({k:'ring',x:t.x,y:t.y,vx:0,vy:0,life:360,r:13*z,g:.06,dl:0});}
+  else if(k==='flame'){for(let i=0;i<2;i++)puff(m,a,.7,.05,3.6,460,.014,120+i*60,.35);}}
+function moTick(gd){const old=new Set(VFX.prevS);for(const s of G.shots)if(!old.has(s))moFire(s);
+  const P=MOX.p;for(let i=P.length-1;i>=0;i--){const p=P[i];if(p.dl>0){p.dl-=gd;continue;}p.life-=gd;if(p.life<=0){P.splice(i,1);continue;}if(p.d){const k=Math.pow(p.d,gd/16);p.vx*=k;p.vy*=k;}p.x+=p.vx*gd;p.y+=p.vy*gd;if(p.gy)p.vy+=p.gy*gd;if(p.g)p.r+=p.g*gd;if(p.w)p.a+=p.w*gd*.5;}
+  const Q=MOX.tr;if(Q.length>120)Q.splice(0,Q.length-120);for(let i=Q.length-1;i>=0;i--){const p=Q[i];if(p.dl>0){p.dl-=gd;continue;}p.life-=gd;if(p.life<=0)Q.splice(i,1);}}
+function moDraw(){const P=MOX.p,Q=MOX.tr;if(!P.length&&!Q.length)return;if(!MOS)moInit();const c=ctx;c.save();
+  for(const p of P){if(p.dl>0)continue;const k=p.life/p.max;
+    if(p.k==='puff'){const w=p.r*2/A3XS,h=p.r*2;c.globalAlpha=Math.min(1,k*1.5)*p.al;c.drawImage(MOS.puff,p.x-w/2,p.y-h/2,w,h);}
+    else if(p.k==='ring'){c.globalAlpha=k*.4;c.strokeStyle='#d8cfae';c.lineWidth=1.6*k+.4;c.beginPath();c.ellipse(p.x,p.y+4,p.r/A3XS,p.r*.72,0,0,TAU);c.stroke();}
+    else{c.globalAlpha=Math.min(1,k*2.4);c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle='#7a5418';c.fillRect(-p.r/2-.4,-p.r*.22-.4,p.r+.8,p.r*.44+.8);c.fillStyle='#e6b64c';c.fillRect(-p.r/2,-p.r*.22,p.r,p.r*.44);c.restore();}}
+  if(Q.length){c.globalCompositeOperation='lighter';c.lineCap='round';for(const p of Q){if(p.dl>0)continue;const q=1-p.life/p.max,dx=p.tx-p.x,dy=p.ty-p.y,q0=Math.max(0,q-.22);c.globalAlpha=.85;c.strokeStyle=p.c;c.lineWidth=1.7;c.beginPath();c.moveTo(p.x+dx*q0,p.y+dy*q0);c.lineTo(p.x+dx*q,p.y+dy*q);c.stroke();}}
+  c.restore();}
 function drawTower0(s){const t=s.tower,u=U[t.name];if(!u)return;vInitFx();const c=vHex(RARITY[u.t]?RARITY[u.t].color:'#9aa5b1'),sel=G&&G.selected&&(G.selected===s||(G.selected.ci!=null&&G.selected.ci===s.ci));
   const ti=u.t==='secret'?7:u.t==='lab'?5:TIER_ORDER.indexOf(u.t),now=vNow(),x=t.x,y=t.y;
   if(u.junk){vBlit(ctx,vWaste(),x,y); // S34 핵폐기물: 드럼통만(공격·휘장 없음)
@@ -5109,9 +5199,7 @@ function drawTower0(s){const t=s.tower,u=U[t.name];if(!u)return;vInitFx();const 
   const aim=vAim(t),fAge=G?G.t-(t.flash==null?-9999:t.flash):9999;
   const sk=SKIN.u[t.name];
   if(sk){ // 이미지 스킨: 정면(총구)이 위쪽인 PNG → 타겟 방향으로 회전
-    ctx.save();ctx.translate(x,y);ctx.rotate(aim+1.5708);const sz=Math.min(38,30+Math.max(0,ti)*1.2);ctx.drawImage(sk,-sz/2,-sz/2,sz,sz); // S33: 등급 높을수록 크게
-    if(fAge<90){ctx.globalCompositeOperation='lighter';vBlit(ctx,VS.flash[u.dt]||VS.flash.phys,0,-sz/2-2,.6);}
-    ctx.restore();
+    moDrawUnit(t,u,sk,x,y,aim,moSz(u),fAge); // S30 공격 동작 · S33: 등급 높을수록 크게
   }else{const v=vUnit(t.name),ha=vHullAng(s);
     if(v.air){vDrawUnitAt(ctx,v,x,y,aim,ha,fAge,'shadow',u.dt);VFX.airQ.push({v,x,y,aim,ha,fAge,dt:u.dt});}
     else vDrawUnitAt(ctx,v,x,y,aim,ha,fAge,'both',u.dt);}
@@ -5136,6 +5224,7 @@ function vShotStyle(s){const o=s.owner;if(o&&o.name&&U[o.name])return vVar(o.nam
 function drawShot(s){const st=vShotStyle(s),o=s.owner,p=Math.max(0,Math.min(1,1-(s.life==null?0:s.life))),c=ctx;
   let sx=s.x,sy=s.y;
   if(o&&o.name&&U[o.name]&&!SKIN.u[o.name]){const v=vUnit(o.name),a0=VFX.aim.get(o),a=a0==null?Math.atan2(s.ty-s.y,s.tx-s.x):a0;sx+=Math.cos(a)*v.tip;sy+=Math.sin(a)*v.tip;}
+  else if(o&&o.name&&U[o.name]){const m=moMuz(o,0);sx=m.x;sy=m.y;} // S30: 그림 부대도 총구에서 나감
   const dx=s.tx-sx,dy=s.ty-sy,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,dc=DT_COL[s.dt]||'#ffd27a';
   const at=(q,h)=>[sx+dx*q,sy+dy*q-h*4*q*(1-q)],dir=h=>Math.atan2(dy-h*4*(1-2*p),dx);
   const puff=(x,y,r)=>{if(Math.random()<VFX.rdt/45)vAdd({type:'smoke',x,y,vx:(Math.random()-.5)*.01,vy:-.01,life:420,max:420,r,grow:.01,drag:.97});};
@@ -5270,6 +5359,30 @@ let VZP=null;
 // 28차: 좀비 그림 둘레에 옅은 빛 테두리를 한 번만 구워 두고 씀(매 프레임 계산 없음)
 const ZRIM=new Map();function zRim(im,boss){let c=ZRIM.get(im);if(c)return c;const n=im.naturalWidth||im.width;if(!n)return im;const p=Math.round(n*.06),q=n+p*2;c=mkCv(q,q);const g=c.getContext('2d');
   g.shadowColor=boss?'rgba(255,196,150,.9)':'rgba(226,240,190,.85)';g.shadowBlur=n*.022;for(let i=0;i<3;i++)g.drawImage(im,p,p,n,n);g.shadowBlur=0;g.shadowColor='transparent';g.drawImage(im,p,p,n,n);ZRIM.set(im,c);return c;}
+// ── 30차: 걷는 그림 ─────────────────────────────────────────
+// 네 칸(다리 벌림→스침→반대 다리→스침)을 실제로 움직인 거리에 맞춰 넘김: 느려지면 걸음도 느려지고, 기절하면 멈춤
+const ZWK=new WeakMap(),ZCELL=new Map(),ZDK=new Map();
+function zCells(im){let a=ZCELL.get(im);if(!a){const n=im.naturalHeight;a=[];for(let i=0,m=Math.max(1,Math.round(im.naturalWidth/n));i<m;i++){const c=mkCv(n,n);c.getContext('2d').drawImage(im,i*n,0,n,n,0,0,n,n);a.push(c);}ZCELL.set(im,a);}return a;}
+function zDark(c){let d=ZDK.get(c);if(!d){d=mkCv(c.width,c.height);const g=d.getContext('2d');g.drawImage(c,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(22,24,14,.55)';g.fillRect(0,0,d.width,d.height);ZDK.set(c,d);}return d;}
+// 보는 쪽: 가로로 갈 때는 가는 쪽, 세로로 갈 때는 부대가 있는 안쪽
+function zSide(e){const a=vFace(e),c=Math.cos(a);return c<-.05?-1:c>.05?1:(Math.sin(a)>0?-1:1);}
+function zWalk(e,zs,big){const hop=e.type==='tank',gt=G?G.t:0;let w=ZWK.get(e);
+  if(!w){const s=zSide(e);w={x:e.x,y:e.y,t:gt,d:VFX.phase.get(e)||0,k:s,f:0,q:0,c:-1};ZWK.set(e,w);}
+  const m=Math.hypot(e.x-w.x,e.y-w.y),dt=Math.max(0,Math.min(120,gt-w.t));w.x=e.x;w.y=e.y;w.t=gt;
+  if(m>.001&&m<60&&!(e.stunT>0))w.d+=Math.max(m*4/(zs*(hop?1.1:1)),dt*.001*(e.slowT>0?1.6:big?2.6:3.4));
+  w.k+=Math.max(-dt*.014,Math.min(dt*.014,zSide(e)-w.k));
+  const p=w.d%4;w.f=p|0;w.q=p-w.f;
+  if(big&&w.f!==w.c){if(w.c>=0&&!(w.f&1)&&!vCalm())for(let i=-1;i<2;i++)moAdd({k:'puff',x:e.x+(w.k<0?-1:1)*zs*.14+i*zs*.12,y:e.y+zs*.36,vx:i*.02,vy:-.008,life:420,r:zs*.045,g:.012,d:.93,dl:0,al:.4});w.c=w.f;}
+  return w;}
+// 걷는 몸통 한 장. 발은 늘 같은 높이(zs*.38), 강시는 두 발로 뛰어오름
+function zDrawWalk(c,e,im,zs,big,fade,ha){const w=zWalk(e,zs,big),cell=zCells(im)[w.f]||zCells(im)[0],sz=zs*1.06,zo=sz*1.12;
+  const up=e.type==='tank'?(w.f===1?Math.sin(w.q*Math.PI)*zs*.2:0):Math.sin(w.q*Math.PI)*zs*(w.f&1?.018:-.012);w.up=e.type==='tank'?up:0;
+  c.translate(0,zs*.38-sz*.485-up);c.scale(Math.abs(w.k)<.15?(w.k<0?-.15:.15):w.k,1);
+  c.drawImage(zRim(cell,big),-zo/2,-zo/2,zo,zo);
+  if(ha<80){c.globalCompositeOperation='lighter';c.globalAlpha=fade*(1-ha/80)*.45;c.drawImage(cell,-sz/2,-sz/2,sz,sz);c.globalCompositeOperation='source-over';c.globalAlpha=fade;}}
+// 쓰러짐: 발을 축으로 뒤로 넘어지며 사라짐
+function zDrawFall(c){const e=c.e,im=SKIN.w[zKey(e)],w=ZWK.get(e);if(!im||!w)return false;const big=!!(e.boss||e.mission),r=e.r||10,zs=big?r*4:r*3.3+18,sz=zs*1.06,k=c.life/c.max,t=Math.min(1,(1-k)*(big?2.2:3.2)),s=w.k<0?-1:1,cell=zCells(im)[w.f];
+  ctx.save();ctx.globalAlpha=Math.min(1,k*1.8);ctx.translate(c.x,c.y+zs*.38);ctx.scale(1/A3XS,1);ctx.scale(s,1);ctx.scale(1,1-.35*t*t);ctx.rotate(-1.45*t*t);ctx.drawImage(zDark(cell),-sz/2,-sz*.985,sz,sz);ctx.restore();return true;}
 function drawZombie(e){const c=ctx,r=e.r||10,gt=G?G.t:0,boss=!!e.boss,stun=e.stunT>0;vInitFx();
   let ph=VFX.phase.get(e);if(ph==null){ph=Math.random()*4;VFX.phase.set(e,ph);}
   const spd=Math.max(.4,e.spd||1)*(e.slowT>0?.45:1),fr=stun?0:(Math.floor(gt*.006*spd+ph)&3);
@@ -5291,8 +5404,10 @@ function drawZombie(e){const c=ctx,r=e.r||10,gt=G?G.t:0,boss=!!e.boss,stun=e.stu
     c.globalAlpha=fade*(1-pl)*.7;c.strokeStyle='#7cff6a';c.lineWidth=2;c.beginPath();c.arc(e.x,e.y,r+4+pl*20,0,TAU);c.stroke();c.globalAlpha=fade;}
   if(e.frenzyT>0){c.globalCompositeOperation='lighter';c.globalAlpha=fade*.55;vBlit(c,VS.red,e.x,e.y,r*2.6/64);c.globalCompositeOperation='source-over';c.globalAlpha=fade;} // S36 광분: 붉은 기운
   // 몸통
-  c.save();c.translate(e.x,e.y+bob);
-  if(zk){ // 왼쪽으로 갈 때만 좌우 반전, 걸을 때 몸을 좌우로 흔듦
+  const zw=zk&&SKIN.w[zKey(e)];c.save();c.translate(e.x,e.y+(zw?0:bob));
+  if(zw){zDrawWalk(c,e,zw,zs,bossArt,fade,gt-(VFX.hitT.has(e)?VFX.hitT.get(e):-9999));
+    if(e.shield>0){c.strokeStyle='#58a6ff';c.lineWidth=2.5;c.beginPath();c.arc(0,0,zs*.5,0,TAU);c.stroke();}
+  }else if(zk){ // 왼쪽으로 갈 때만 좌우 반전, 걸을 때 몸을 좌우로 흔듦
     c.translate(0,zs*.40);if(!stun)c.rotate(Math.sin(gt*.007*spd+ph*2)*(bossArt?.035:.085));if(Math.cos(vFace(e))<-0.05)c.scale(-1,1);
     const sz=zs,zo=sz*1.12;c.translate(0,-zs*.46);c.drawImage(zRim(zk,bossArt),-zo/2,-zo/2,zo,zo);
     const ha=gt-(VFX.hitT.has(e)?VFX.hitT.get(e):-9999);
@@ -5311,7 +5426,7 @@ function drawZombie(e){const c=ctx,r=e.r||10,gt=G?G.t:0,boss=!!e.boss,stun=e.stu
   if(brkOf(e)>0){const x=e.x+r+3,y=e.y-r*.4;c.fillStyle='#0d0e0a';c.beginPath();c.arc(x,y,4,0,TAU);c.fill();c.strokeStyle='#e0a526';c.lineWidth=1.2;c.beginPath();c.moveTo(x-2,y-2.5);c.lineTo(x,y);c.lineTo(x-1,y+.5);c.lineTo(x+1.5,y+2.5);c.stroke();}
   if(mbrkOf(e)>0){const x=e.x+r+3,y=e.y-r*.4+(brkOf(e)>0?9:0);c.fillStyle='#0d0e0a';c.beginPath();c.arc(x,y,4,0,TAU);c.fill();c.strokeStyle='#38c9d6';c.lineWidth=1.2;c.beginPath();c.moveTo(x,y-2.6);c.lineTo(x,y+2.6);c.moveTo(x-2.6,y);c.lineTo(x+2.6,y);c.stroke();}
   // 체력바: 피해를 입었거나 보스일 때만. 흰 잔상 = 방금 깎인 양
-  if(boss||hpr<.999||e.shield>0){const w=boss?(e.type==='final'||e.type==='mission'?72:56):Math.max(16,r*2.2),h=boss?5:3,x=Math.round(e.x-w/2),y=Math.max(boss?70:0,Math.round(e.y-(zk?zt+(boss?4:2):r+(boss?12:8))));
+  if(boss||hpr<.999||e.shield>0){const w=boss?(e.type==='final'||e.type==='mission'?72:56):Math.max(16,r*2.2),h=boss?5:3,x=Math.round(e.x-w/2),y=Math.max(boss?70:0,Math.round(e.y-(zw?zs*.63+h+1+((ZWK.get(e)||{}).up||0):zk?zt+(boss?4:2):r+(boss?12:8))));
     c.fillStyle='rgba(8,9,5,.85)';c.fillRect(x-1,y-1,w+2,h+2);c.fillStyle='#2a2c22';c.fillRect(x,y,w,h);
     c.fillStyle='#f4efe0';c.fillRect(x,y,w*Math.max(hpr,m.tr),h);
     c.fillStyle=hpr>.5?'#8fc23a':hpr>.25?'#e0a526':'#e5483b';c.fillRect(x,y,w*hpr,h);
