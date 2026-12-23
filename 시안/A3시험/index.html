@@ -935,7 +935,7 @@
   /* 28차: 새 전장 그림은 판 바깥까지 한 장으로 이어짐(뒤판 #mapBack) */
   #mapBack{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
   body.map3 #stage::before{ display:none !important; }
-  body.map3 #cv{ filter:none; -webkit-mask-image:none; mask-image:none; }
+  body.map3 #cv{ background:transparent; box-shadow:none; filter:none; -webkit-mask-image:none; mask-image:none; }
   @supports (height:100dvh){ #cv{ top:calc((100dvh - var(--u) * 508) / 2 - var(--u) * 36); } }
 
   /* 판 옆 안내 글·도움말은 뺌 · 전투 기록은 판 위 작은 알림으로 */
