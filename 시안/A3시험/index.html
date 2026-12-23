@@ -2947,7 +2947,7 @@ function showOps(){
       <button class="goBtn" onclick="startGame()">게임 시작</button>
       <button class="backLnk" onclick="showStart()">‹ 난이도 다시 고르기</button>
     </div></div>`;}
-function pickDiff(d){chosenDiff=d;showStart();}
+function pickDiff(d){chosenDiff=d;m3Load(d);showStart();}
 function pickDoctrine(k){chosenDoctrine=k;showOps();}
 function startGame(){if(G&&G.started&&!G.over&&G.wave>=1)recSave('quit'); // S28: 진행 중에 새로 시작하면 '중단'으로 기록
   G=newGame(chosenDiff);G.started=true;SLOTS.forEach(s=>s.tower=null);
@@ -4193,11 +4193,15 @@ const DECO=[];
   t:Math.random()<0.45?'bush':Math.random()<0.6?'rock':'crater',s:0.5+Math.random()});}})();
 
 // 배경 이미지 (assets/map_bg.png 가 있으면 사용, 없으면 코드 지형 폴백)
-const mapBg=new Image();let mapBgReady=false;
+let mapBg=new Image();let mapBgReady=false;
 mapBg.onload=()=>{mapBgReady=true;};
 let mapBgOld=false,mapBg3=true; // 28차: 길까지 그려진 전장 그림(전장3)을 먼저, 없으면 전장2, 그것도 없으면 옛 그림
 mapBg.onerror=()=>{mapBgReady=false;if(mapBg3){mapBg3=false;mapBg.src='../../assets/'+encodeURIComponent('전장2.webp');}else if(!mapBgOld){mapBgOld=true;mapBg.src='../../assets/'+encodeURIComponent('디펜스게임 배경.png');}};
 mapBg.src='../../assets/'+encodeURIComponent('전장3.webp');
+// 29차 난이도별 전장: 어려움=폐허 도시 방어선, 지옥·신=눈 덮인 최전방 초소, 나머지=전방 기지. 고른 난이도의 그림만 내려받고, 다 받기 전이나 못 받으면 전방 기지 그대로
+const M3F={'어려움':'전장_폐허도시.webp','지옥':'전장_눈초소.webp','신':'전장_눈초소.webp'},M3I={},M3BASE=mapBg;let m3Now='';
+function m3Load(d){const f=M3F[d];if(!f)return null;let im=M3I[f];if(!im){im=M3I[f]=new Image();im.onload=()=>{im.ok=true;};im.src='../../assets/'+encodeURIComponent(f);}return im;}
+function m3Pick(){if(!mapBg3||!mapBgReady)return;const d=(typeof G!=='undefined'&&G&&G.diff)||'보통',im=m3Load(d),n=im&&im.ok?M3F[d]:'';if(n===m3Now)return;m3Now=n;mapBg=n?im:M3BASE;M3K='';m3Back();}
 // 28차 전장 그림 깔기: 그림 속 길(가로 445.5~1474.4 · 세로 145.4~750.2, 1920×888)을 게임 길(x 130~630 · y 95~490)에 정확히 맞춤.
 // 길 안쪽만 화면 폭에 맞춰 늘리고 바깥 풍경은 비율 그대로 · 모자라는 가장자리는 거울처럼 이어 붙임
 const M3={x0:445.5,x1:1474.4,w:1920,h:888};
@@ -4207,7 +4211,9 @@ function m3Paint(g,cx,y0,k,GW,GH){const im=mapBg,s=580/M3.h*k,h=M3.h*s,hf=250*A3
     if(R+rw<GW){g.save();g.translate(2*(R+rw),0);g.scale(-1,1);g.drawImage(im,M3.x1,0,M3.w-M3.x1,M3.h,R,0,rw+.5,h);g.restore();}};
   if(y0>0){g.save();g.translate(0,y0);g.scale(1,-1);row();g.restore();}
   if(y0+h<GH){g.save();g.translate(0,y0+2*h);g.scale(1,-1);row();g.restore();}
-  g.save();g.translate(0,y0);row();g.restore();}
+  g.save();g.translate(0,y0);row();g.restore();
+  // 눈 초소는 바깥 나무가 밝아 메뉴 글자가 묻히므로 길 바깥만 살짝 어둡게
+  if(m3Now==='전장_눈초소.webp'){const x0=L-25*s,x1=R+25*s,yt=y0+118*s,yb=y0+778*s;g.save();g.fillStyle='rgba(6,12,30,.34)';g.beginPath();g.rect(0,0,GW,GH);if(g.roundRect)g.roundRect(x0,yt,x1-x0,yb-yt,24*s);else g.rect(x0,yt,x1-x0,yb-yt);g.fill('evenodd');g.restore();}}
 // 판 바깥(화면 좌우·위아래)까지 같은 그림을 이어 그리는 뒤판. 크기가 바뀔 때만 다시 그림
 let M3K='',m3T=-1;
 function m3Back(){try{if(!(mapBg3&&mapBgReady))return;const st=document.getElementById('stage');if(!st||!st.clientWidth)return;const a=st.getBoundingClientRect(),b=cv.getBoundingClientRect();if(!b.height)return;
@@ -4384,6 +4390,7 @@ function vBuildMap3(){const c=mkCv(Math.round(W*VK*A3XS),H*VK),g=c.getContext('2
   let per=0;for(let i=0;i<PATH.length;i++){const a=PATH[i],b=PATH[(i+1)%PATH.length];per+=Math.hypot(b.x-a.x,b.y-a.y);}
   // 길을 살짝 밝게(좀비가 어두운 바닥에 묻히지 않게) + 양 끝 흰 차선
   g.save();g.lineJoin='miter';const rd=(off,w,col)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.rect(PATH[0].x-off,PATH[0].y-off,500+off*2,395+off*2);g.stroke();};
+  if(m3Now==='전장_폐허도시.webp')rd(0,6,'#343538'); // 그림 속 가운데 점선이 진행 화살표와 겹쳐서 덮음
   rd(0,31,'rgba(196,186,158,.20)');rd(-13.2,1.1,'rgba(245,238,214,.34)');rd(13.2,1.1,'rgba(245,238,214,.34)');g.restore();
   // 길 위 진행 방향 화살표(칠해진 도로 표시)
   g.strokeStyle='rgba(240,226,170,.42)';g.lineWidth=2.6;g.lineJoin='round';g.lineCap='round';for(let d=62;d<per-30;d+=88){const p=vAlong(d);g.save();a3Xg(g,p.x,p.y);g.translate(p.x,p.y);g.rotate(p.a);for(const o of [-4,3]){g.beginPath();g.moveTo(o-3,-6);g.lineTo(o+3,0);g.lineTo(o-3,6);g.stroke();}g.restore();}
@@ -4392,6 +4399,7 @@ function vBuildMap3(){const c=mkCv(Math.round(W*VK*A3XS),H*VK),g=c.getContext('2
     g.strokeStyle='rgba(8,8,5,.75)';g.lineWidth=1.3;for(let i=0;i<9;i++){const a=R()*TAU;let x=p.x+Math.cos(a)*10,y=p.y+Math.sin(a)*10;g.beginPath();g.moveTo(x,y);for(let j=0;j<3;j++){const aa=a+(R()-.5)*.8;x+=Math.cos(aa)*6;y+=Math.sin(aa)*6;g.lineTo(x,y);}g.stroke();}
     g.lineCap='butt';g.lineWidth=4.5;g.strokeStyle='#16140c';g.beginPath();g.arc(p.x,p.y,21,0,TAU);g.stroke();g.setLineDash([5.5,5.5]);g.strokeStyle='#f0b429';g.stroke();g.setLineDash([]);g.restore();}
   for(const q of CELLS)vPad3(g,q.x,q.y);
+  if(m3Now){g.fillStyle='rgba(30,38,52,.13)';for(const q of CELLS)g.fillRect(q.x-PAD_H+1.2,q.y-PAD_Y+1.2,PAD_H*2-2.4,PAD_Y*2-2.4);} // 밝은 회색 바닥에서 빈 자리가 잘 보이게
   return c;}
 function a3Xg(g,x,y){g.translate(x,y);g.scale(1/A3XS,1);g.translate(-x,-y);}
 function vBuildMap(){if(mapBg3&&mapBgReady&&mapBg.naturalWidth>0)return vBuildMap3();
@@ -4447,7 +4455,7 @@ function vBuildMap(){if(mapBg3&&mapBgReady&&mapBg.naturalWidth>0)return vBuildMa
   // 조명: 좌상단 따뜻한 빛 / 우하단 푸른 그늘 / 가장자리 비네트
   let lg=g.createRadialGradient(W*.2,H*.1,0,W*.2,H*.1,W*.7);lg.addColorStop(0,'rgba(255,230,160,.10)');lg.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=lg;g.fillRect(0,0,W,H);
   return c;}
-function drawMap(){vInitFx();if(vFitT!==m3T){m3T=vFitT;m3Back();}const key=VK+'|'+A3XS+'|'+(mapBgReady?1:0)+(mapBg3?'n':'');
+function drawMap(){vInitFx();m3Pick();if(vFitT!==m3T){m3T=vFitT;m3Back();}const key=VK+'|'+A3XS+'|'+(mapBgReady?1:0)+(mapBg3?'n':'')+m3Now;
   if(MAPL.key!==key||!MAPL.c){MAPL.key=key;try{MAPL.c=vBuildMap();}catch(_){MAPL.c=null;}}
   if(MAPL.c)ctx.drawImage(MAPL.c,0,0,W,H);else{ctx.fillStyle='#2f3320';ctx.fillRect(0,0,W,H);}
   // 스폰 지점 맥동 (실시간)
