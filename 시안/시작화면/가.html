@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>좀비 라인 디펜스 시작 화면 가 · 작전 지도</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css">
+<style>html,body{margin:0;height:100%;background:#05060a;overflow:hidden}</style></head>
+<body>
+<section id="home32" aria-label="시작 화면">
+<style>
+#home32{position:absolute;inset:0;overflow:hidden;container-type:size;background:#0a0d11;color:#f3f5f8;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;word-break:keep-all}
+#home32 *{box-sizing:border-box}
+#home32>div{--k:calc(100cqh / 412)}
+#home32 button{appearance:none;background:none;border:0;border-radius:0;margin:0;padding:0;color:inherit;font:inherit;text-align:left;text-shadow:none;box-shadow:none;cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation}
+#home32 button:focus-visible{outline:3px solid #ffe28a;outline-offset:2px}
+#home32 h1,#home32 h2,#home32 h3,#home32 p{margin:0;font-weight:inherit}
+#home32 svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+#home32 .hd{font-family:"SUIT Variable",SUIT,"Pretendard Variable",sans-serif;font-weight:900;letter-spacing:-.03em}
+#home32 .stage{position:absolute;left:50%;top:50%;width:max(100cqw,calc(100cqh * 2.1622));aspect-ratio:1920/888;transform:translate(-50%,-50%)}
+#home32 .stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#home32 .h32say{position:absolute;left:50%;top:14px;transform:translate(-50%,-80px);padding:11px 20px;background:#0d1117;border-left:5px solid #f2c14e;color:#fff;font-weight:700;font-size:15px;line-height:1.3;white-space:nowrap;transition:transform .22s ease-out;z-index:90;pointer-events:none}
+#home32 .h32say.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#home32 *{animation:none!important;transition:none!important}}
+#home32{--go:#5fd97a;--gold:#f2c14e;--lit:#ffd35e}
+#home32 .edge{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,9,12,.86) 0,rgba(5,9,12,.34) 13%,rgba(5,9,12,0) 24%),radial-gradient(70% 62% at 0 100%,rgba(5,9,12,.80) 0,rgba(5,9,12,.50) 40%,rgba(5,9,12,0) 74%),linear-gradient(0deg,rgba(5,9,12,.72) 0,rgba(5,9,12,0) 20%)}
+#home32 .road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#home32 .road .u{stroke:rgba(20,12,4,.62);stroke-width:13}
+#home32 .road .a{stroke:#fff3cf;stroke-width:7;stroke-dasharray:2 17}
+#home32 .road .pass{stroke:var(--go);stroke-width:8;stroke-dasharray:none}
+#home32 .road .shut{stroke:var(--gold);stroke-width:7;stroke-dasharray:2 17}
+#home32 .haze{position:absolute;left:43%;top:44%;width:40%;height:46%;background:radial-gradient(closest-side,rgba(196,214,222,.36),rgba(196,214,222,0));animation:h32haze 16s ease-in-out infinite alternate;pointer-events:none}
+#home32 .haze.b{left:80%;top:4%;width:26%;height:88%;background:radial-gradient(closest-side,rgba(190,210,222,.30),rgba(190,210,222,0));animation-duration:21s}
+#home32.gateOpen .haze:not(.b){display:none}
+@keyframes h32haze{from{transform:translateX(-6%)}to{transform:translateX(7%)}}
+#home32 .dim{position:absolute;inset:0;opacity:0;transition:opacity .25s;pointer-events:none;background:radial-gradient(ellipse 15% 24% at var(--x,50%) var(--y,50%),rgba(4,7,10,0) 62%,rgba(4,7,10,.80) 100%)}
+#home32:not([data-open=single]) .dim{opacity:1}
+#home32[data-open=team] .dim{--x:56%;--y:72%}
+#home32[data-open=versus] .dim{--x:71.4%;--y:49%}
+#home32[data-pack=pack-air] .dim{--x:92%;--y:21%}
+#home32[data-pack=pack-navy] .dim{--x:91.5%;--y:47%}
+#home32[data-pack=pack-next] .dim{--x:90%;--y:73%}
+/* 지도 위의 누르는 자리: 상자 없이 그림 자체가 단추 */
+#home32 .stage button{position:absolute;transform:translate(-50%,-50%);text-align:center;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 3px #0a0702,0 0 3px #0a0702,0 1px 2px #0a0702,0 2px 5px rgba(0,0,0,.8)}
+#home32 .post{width:calc(var(--k)*88);height:calc(var(--k)*54)}
+#home32 .post>b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:calc(var(--k)*20);line-height:1}
+#home32 .post .r{position:absolute;left:50%;top:calc(50% + var(--k)*17);transform:translateX(-50%);white-space:nowrap;font-size:max(12px,calc(var(--k)*12.5));font-weight:700;color:#fff;display:none}
+#home32 .post.on .r,#home32 .post.done .r{display:block}
+#home32 .post.done .r{color:#a5f5b6}
+#home32 .post .f{position:absolute;left:calc(50% + var(--k)*20);bottom:calc(50% + var(--k)*5);width:calc(var(--k)*24);height:calc(var(--k)*30);color:#97a1a9;overflow:visible}
+#home32 .post.done .f{color:var(--go)}#home32 .post.on .f{color:#ff7a2f}
+#home32 .post .g{position:absolute;left:50%;top:50%;width:calc(var(--k)*128);height:calc(var(--k)*62);transform:translate(-50%,-50%);opacity:0;background:radial-gradient(closest-side,rgba(255,226,130,.10) 0,rgba(255,211,94,.62) 62%,rgba(255,196,60,0) 100%);animation:h32glow 2.8s ease-in-out infinite}
+#home32 .post.on .g{opacity:1}
+#home32 .post.on>b{color:#fff6d8;font-size:calc(var(--k)*23)}
+@keyframes h32glow{50%{filter:brightness(.72)}}
+#home32 .area{width:calc(var(--k)*132);height:calc(var(--k)*78)}
+#home32 .area b{display:block;font-size:calc(var(--k)*25);line-height:1.05}
+#home32 .area span{display:block;font-size:max(12px,calc(var(--k)*12.5));font-weight:700;line-height:1.3}
+#home32 .area em{font-style:normal;color:var(--lit)}
+#home32 .isle{width:calc(var(--k)*118);height:calc(var(--k)*92);display:flex;flex-direction:column;justify-content:flex-end}
+#home32 .isle b{font-size:max(13.5px,calc(var(--k)*15.5));line-height:1.15;white-space:nowrap}
+#home32 .isle span{font-size:max(12px,calc(var(--k)*12));font-weight:600;color:#ffe3a0}
+#home32 .lock{position:absolute;left:41.6%;top:84.2%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:max(12px,calc(var(--k)*13));font-weight:700;color:var(--lit);text-shadow:0 0 3px #000,0 1px 3px #000;pointer-events:none}
+#home32.gateOpen .lock{display:none}
+/* 화면 가장자리 */
+#home32 h1{position:absolute;left:max(calc(var(--k)*20),env(safe-area-inset-left));top:calc(var(--k)*12);font-size:calc(var(--k)*28);line-height:1.1;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8);pointer-events:none}
+#home32 .mini{position:absolute;right:max(calc(var(--k)*16),env(safe-area-inset-right));top:calc(var(--k)*2);display:flex;gap:calc(var(--k)*18)}
+#home32 .mini button{display:flex;align-items:center;gap:6px;font-size:max(13px,calc(var(--k)*14));font-weight:700;text-shadow:0 1px 4px #000}
+#home32 .solo{position:absolute;left:max(calc(var(--k)*20),env(safe-area-inset-left));bottom:calc(var(--k)*6);transition:opacity .2s}
+#home32 .solo h2{font-size:calc(var(--k)*60);line-height:1;letter-spacing:-.05em;display:flex;align-items:baseline;gap:calc(var(--k)*10);text-shadow:0 3px 10px rgba(0,0,0,.75)}
+#home32 .solo h2 small{font:700 max(13px,calc(var(--k)*14.5))/1.2 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#e6ecf0}
+#home32 .solo>div{display:flex;gap:calc(var(--k)*20);margin-top:calc(var(--k)*2)}
+#home32 .solo button{display:flex;align-items:center;gap:7px;font-size:max(14px,calc(var(--k)*16));font-weight:700}
+#home32 .solo svg{color:var(--lit)}
+#home32 .fire{position:absolute;right:max(calc(var(--k)*16),env(safe-area-inset-right));bottom:calc(var(--k)*10);width:calc(var(--k)*254);height:max(48px,calc(var(--k)*56));background:var(--go);color:#07200e;clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%);display:flex;align-items:center;gap:calc(var(--k)*13);padding:0 calc(var(--k)*34) 0 calc(var(--k)*20)}
+#home32 .fire b{font-size:calc(var(--k)*33);line-height:1}
+#home32 .fire span{font-size:max(12.5px,calc(var(--k)*13.5));font-weight:700;line-height:1.25}
+#home32 .fire:active{background:#a5f5b6}
+#home32:not([data-open=single]) :is(.solo,.fire){opacity:0;pointer-events:none}
+#home32:not([data-open=single]) .lock{opacity:0}
+#home32 .stage button{transition:opacity .2s}
+#home32:not([data-open=single]) .stage button:not(.cur){opacity:.28}
+/* 지역 설명: 지역 옆에 붙는 작전 쪽지 */
+#home32 .memo{position:absolute;bottom:calc(var(--k)*18);width:calc(var(--k)*372);padding:calc(var(--k)*16) calc(var(--k)*20) calc(var(--k)*12);background:#ece2c6;color:#2a2115;clip-path:polygon(0 0,95% 0,100% 9%,100% 100%,0 100%);opacity:0;transform:translateY(16px);transition:opacity .2s,transform .22s ease-out;pointer-events:none}
+#home32 .memo.on{opacity:1;transform:none;pointer-events:auto}
+#home32 .memo.t{left:calc(var(--k)*30)}#home32 .memo.v{left:calc(var(--k)*150)}#home32 .memo.p{left:calc(var(--k)*318)}
+#home32 .memo h2{font-size:calc(var(--k)*30);line-height:1.1}
+#home32 .memo h2 em{font:800 max(12.5px,calc(var(--k)*13.5))/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#a3321c;margin-left:10px}
+#home32 .memo p{font-size:max(13px,calc(var(--k)*14.5));line-height:1.45;font-weight:500;margin-top:5px}
+#home32 .memo p strong{font-weight:800}
+#home32 .memo .x{position:absolute;right:calc(var(--k)*12);top:calc(var(--k)*10);display:grid;place-items:center;font-size:20px;text-align:center}
+#home32 .memo .row{display:flex;align-items:center;gap:calc(var(--k)*16);margin-top:calc(var(--k)*8);border-top:1.5px solid #b9a97f;border-bottom:1.5px solid #b9a97f}
+#home32 .size{display:flex}
+#home32 .size button{font-size:calc(var(--k)*21);height:max(44px,calc(var(--k)*48));padding:0 calc(var(--k)*11);color:#93845f;text-align:center}
+#home32 .size button.on{color:#2a2115;box-shadow:inset 0 -5px 0 #a3321c}
+#home32 .seats{display:flex;gap:calc(var(--k)*7);color:#4d5b33}
+#home32 .seats svg{width:calc(var(--k)*37);height:calc(var(--k)*28)}
+#home32 .seats .off{opacity:.18}
+#home32 .acts{display:flex;gap:calc(var(--k)*24)}
+#home32 .acts button{display:flex;align-items:center;gap:7px;font-size:max(14px,calc(var(--k)*16));font-weight:800;color:#6f6243}
+#home32 .which{display:none}
+#home32[data-pack=pack-navy] .which.n,#home32[data-pack=pack-air] .which.a,#home32[data-pack=pack-next] .which.z{display:block}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="h32-lock" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="h32-check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square"/></symbol>
+<symbol id="h32-gear" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="square"/><circle cx="15" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="h32-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8.5 12h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="h32-cont" viewBox="0 0 24 24"><path d="M5 4v16M10 5l10 7-10 7z" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="h32-tech" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M4 16l8-7 8 7M4 21l8-7 8 7" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="h32-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+<symbol id="h32-anchor" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v14M7.500 10.500h9M3.500 14c.6 4 4 7 8.500 7s7.900-3 8.500-7M1.800 16.500l1.700-3 2.800 1.500M22.200 16.500l-1.700-3-2.800 1.500" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="h32-wing" viewBox="0 0 24 24"><path d="M12 9l2 3-2 5-2-5zM9 11C6 11 3 9.500 1 6.500c0 5 3 8.500 7.500 8.500M15 11c3 0 6-1.500 8-4.500 0 5-3 8.500-7.500 8.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="h32-more" viewBox="0 0 24 24"><path d="M12 2l2.600 7.400L22 12l-7.400 2.600L12 22l-2.600-7.400L2 12l7.400-2.600z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="h32-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.8" fill="none"/></symbol>
+<symbol id="h32-helmet" viewBox="0 0 32 24"><path d="M3 17C3 8 9 3 16 3s13 5 13 14l-3 1.500H6zM7 18.500V21h5M25 18.500V21h-5" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"/></symbol>
+</defs><symbol id="h32-flag" viewBox="0 0 24 30"><path d="M3 30V1" stroke="#2a1a0a" stroke-width="3.4" stroke-linecap="round"/><path d="M4.5 2.5c6-3 10 3 18 .5l-4 6 4 6c-8 2-12-3.500-18-.5z" fill="currentColor" stroke="#1a1008" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="h32-ring" viewBox="0 0 62 30"><path d="M12 5C28-1 56 2 58 13 60 25 34 29 18 27 4 25 0 17 5 10 9 4 24 1 40 3"/></symbol>
+</svg>
+<div class="stage"><img class="bg" src="img/ga.webp" alt="">
+  <svg class="road" viewBox="0 0 1920 888" preserveAspectRatio="none" aria-hidden="true">
+    <g class="u"><path id="h32r1" d="M286 636C278 590 290 556 330 536"/><path id="h32r2" d="M432 474C500 452 512 402 494 372C482 348 500 334 528 326"/></g>
+    <use href="#h32r1" class="pass"/><use href="#h32r2" class="pass"/>
+    <path class="a" d="M564 384C566 416 584 444 610 474C632 502 644 520 654 540M668 520C684 486 712 474 742 470"/>
+    <path class="a" d="M900 440C962 432 1002 408 998 374C994 338 952 322 962 298"/>
+    <path class="a" d="M1078 268C1140 268 1160 240 1156 214C1156 194 1186 186 1226 184"/>
+    <path class="shut" d="M658 552C672 596 696 618 726 640M900 684C950 700 1000 706 1050 706M1110 710C1190 708 1222 664 1212 616C1196 560 1236 520 1300 510"/></svg>
+  <i class="haze"></i><i class="haze b"></i>
+  <i class="edge"></i><i class="dim"></i>
+  <button class="post" data-diff="쉬움" style="left:18.4%;top:55.6%"><i class="g"></i><svg class="f"><use href="#h32-flag"/></svg><b class="hd">쉬움</b><span class="r"></span></button>
+  <button class="post" data-diff="보통" style="left:30.8%;top:33.6%"><i class="g"></i><svg class="f"><use href="#h32-flag"/></svg><b class="hd">보통</b><span class="r"></span></button>
+  <button class="post" data-diff="어려움" style="left:42.9%;top:51.2%"><i class="g"></i><svg class="f"><use href="#h32-flag"/></svg><b class="hd">어려움</b><span class="r"></span></button>
+  <button class="post" data-diff="지옥" style="left:51.9%;top:27.8%"><i class="g"></i><svg class="f"><use href="#h32-flag"/></svg><b class="hd">지옥</b><span class="r"></span></button>
+  <button class="post" data-diff="신" style="left:68.2%;top:19.4%"><i class="g"></i><svg class="f"><use href="#h32-flag"/></svg><b class="hd">신</b><span class="r"></span></button>
+  <button class="area" data-go="team" style="left:56.2%;top:71%"><b class="hd">팀전</b><span>2인 · 4인 <em>준비 중</em></span></button>
+  <button class="area" data-go="versus" style="left:71.4%;top:48.6%"><b class="hd">대전</b><span>2인 · 4인 <em>준비 중</em></span></button>
+  <button class="isle" data-go="pack-air" style="left:90.9%;top:22.4%"><b>공군 스타터팩</b><span>확장팩 · 준비 중</span></button>
+  <button class="isle" data-go="pack-navy" style="left:90.9%;top:47.6%"><b>해군 스타터팩</b><span>확장팩 · 준비 중</span></button>
+  <button class="isle" data-go="pack-next" style="left:90.4%;top:69%"><b>다음 확장팩</b><span>구상 중</span></button>
+  <div class="lock"><svg class="i"><use href="#h32-lock"/></svg>보통을 깨면 열려요</div>
+</div>
+<div class="ui">
+  <h1 class="hd">좀비 라인 디펜스</h1>
+  <div class="mini">
+    <button data-go="continue"><svg class="i"><use href="#h32-cont"/></svg>이어하기</button>
+    <button data-go="notes"><svg class="i"><use href="#h32-note"/></svg>패치노트</button>
+    <button data-go="setting"><svg class="i"><use href="#h32-gear"/></svg>설정</button></div>
+  <div class="solo"><h2 class="hd">싱글<small>혼자서 30웨이브</small></h2>
+    <div><button data-go="meta"><svg class="i"><use href="#h32-tech"/></svg>영구 기술</button><button data-go="book"><svg class="i"><use href="#h32-book"/></svg>도감</button></div></div>
+  <button class="fire" data-go="single" data-start><b class="hd">출전</b><span><span class="vDiff"></span> 작전<br><span class="vRec"></span></span></button>
+
+  <div class="memo t" data-panel="team"><button class="x" data-shut aria-label="닫기"><svg class="i"><use href="#h32-x"/></svg></button>
+    <h2 class="hd">팀전<em>준비 중</em></h2>
+    <p>방 하나에 다 같이 들어가서 함께 막아요.<br><strong>영구 기술 보상 없음</strong> · 재미로 하는 모드예요.</p>
+    <div class="row"><div class="size"><button class="hd" data-size="2">2인</button><button class="hd" data-size="4">4인</button></div>
+      <div class="seats" aria-hidden="true"><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg></div></div>
+    <div class="acts"><button data-go="team" data-soon><svg class="i"><use href="#h32-lock"/></svg>방 만들기</button><button data-go="team" data-soon><svg class="i"><use href="#h32-lock"/></svg>친구 방에 들어가기</button></div></div>
+
+  <div class="memo v" data-panel="versus"><button class="x" data-shut aria-label="닫기"><svg class="i"><use href="#h32-x"/></svg></button>
+    <h2 class="hd">대전<em>준비 중</em></h2>
+    <p>서로 겨루는 모드예요.<br>규칙은 아직 정하는 중이에요.</p>
+    <div class="row" style="border-bottom:0"><div class="size"><button class="hd" data-size="2">2인</button><button class="hd" data-size="4">4인</button></div>
+      <div class="seats" aria-hidden="true"><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg></div></div></div>
+
+  <div class="memo p" data-panel="pack"><button class="x" data-shut aria-label="닫기"><svg class="i"><use href="#h32-x"/></svg></button>
+    <h2 class="hd"><span class="which n">해군 스타터팩</span><span class="which a">공군 스타터팩</span><span class="which z">다음 확장팩</span></h2>
+    <p><span class="which n">바다 건너 섬에서 준비하고 있어요.</span><span class="which a">활주로가 있는 섬에서 준비하고 있어요.</span><span class="which z">마법사 등 새 부대를 구상하고 있어요.</span><strong>아직 준비 중</strong> · 나오면 이 섬이 열려요.</p></div>
+</div>
+<div class="h32say" role="status" aria-live="polite"></div>
+<script>
+(function(){
+/* 새 시작 화면(32차 시안) 공통 동작.
+   게임에 붙일 때: home32 구역이 'home32' 신호를 보냄 → e.detail = {go, start, diff, size}
+   받는 쪽에서 e.preventDefault()를 부르면 시안용 안내 글은 뜨지 않음. */
+const R=document.getElementById('home32'),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
+const DIFFS=['쉬움','보통','어려움','지옥','신'];
+const LINE={'쉬움':'처음 배우기 좋은 작전','보통':'깨면 팀전으로 가는 길이 열려요','어려움':'좀비가 더 단단하고 빨라요','지옥':'좀비가 쌓이면 금방 위험해요','신':'영구 기술 효과가 절반만 들어가요'};
+const GATE='보통';                                   // 팀전이 열리는 조건(가안)
+const S={diff:'보통',size:2,done:['쉬움'],last:{'보통':22},open:null,pack:null};   // 보기용 기록
+try{if(typeof recLoad==='function'){const a=recLoad();S.done=DIFFS.filter(d=>a.some(r=>r.diff===d&&r.result==='win'));S.last={};
+  a.forEach(r=>{S.last[r.diff]=Math.max(S.last[r.diff]||0,r.wave|0);});
+  S.diff=(typeof chosenDiff==='string'&&chosenDiff)||DIFFS.find(d=>!S.done.includes(d))||'신';}}catch(_){}
+const rec=d=>S.done.includes(d)?'깼어요':S.last[d]?S.last[d]+'웨이브까지':'첫 도전';
+const SAY={meta:'영구 기술 화면으로 이어져요',book:'도감 화면으로 이어져요',setting:'설정 창이 열려요',notes:'패치노트가 열려요',continue:'하던 판으로 돌아가요'};
+let tm;
+function say(t){const b=$('.h32say');b.textContent=t;b.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('on'),2100);}
+function send(go,start){return R.dispatchEvent(new CustomEvent('home32',{bubbles:true,cancelable:true,detail:{go,start:!!start,diff:S.diff,size:S.size}}));}
+function draw(){
+  $$('[data-diff]').forEach(b=>{const d=b.dataset.diff;b.classList.toggle('on',d===S.diff);b.classList.toggle('done',S.done.includes(d));
+    b.setAttribute('aria-pressed',d===S.diff);const r=b.querySelector('.r');if(r)r.textContent=rec(d);});
+  $$('[data-size]').forEach(b=>{b.classList.toggle('on',+b.dataset.size===S.size);b.setAttribute('aria-pressed',+b.dataset.size===S.size);});
+  $$('.seats').forEach(x=>{[...x.children].forEach((c,i)=>c.classList.toggle('off',i>=S.size));});
+  $$('.vDiff').forEach(x=>x.textContent=S.diff);$$('.vRec').forEach(x=>x.textContent=rec(S.diff));$$('.vLine').forEach(x=>x.textContent=LINE[S.diff]);
+  R.classList.toggle('gateOpen',S.done.includes(GATE));
+  R.dataset.open=S.open||'';R.dataset.pack=S.pack||'';
+  $$('[data-panel]').forEach(p=>{const on=p.dataset.panel===S.open;p.classList.toggle('on',on);p.inert=!on;});
+  $$('[data-go]').forEach(b=>b.classList.toggle('cur',b.dataset.go===(S.pack||S.open)));}
+const PANELS=$$('[data-panel]').map(p=>p.dataset.panel);
+function open(k,pack){S.open=k;S.pack=pack||null;draw();}
+R.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-shut]');if(!b||!R.contains(b))return;
+  if(b.dataset.diff){S.diff=b.dataset.diff;draw();return;}
+  if(b.dataset.size){S.size=+b.dataset.size;draw();return;}
+  if('shut' in b.dataset){open(HOME);return;}
+  const k=b.dataset.go;if(!k)return;
+  if('start' in b.dataset){if(send('single',true))say(S.diff+' 작전 출전! 다음은 작전 고르기예요');return;}
+  if('soon' in b.dataset){if(send(k,true))say('아직 준비 중이에요');return;}
+  const isPack=/^pack-/.test(k),p=PANELS.includes(k)?k:isPack&&PANELS.includes('pack')?'pack':null;
+  if(!send(k,false))return;
+  if(p)open(p,isPack?k:null);else if(SAY[k])say(SAY[k]);});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&R.isConnected&&S.open!==HOME)open(HOME);});
+const HOME='single';
+R.addEventListener('click',e=>{if(e.target.closest('[data-diff]')&&S.open!=='single')open('single');});
+S.open=HOME;draw();
+})();
+</script>
+</section>
+</body></html>

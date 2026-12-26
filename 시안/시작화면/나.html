@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>좀비 라인 디펜스 시작 화면 나 · 마지막 방어선</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css">
+<style>html,body{margin:0;height:100%;background:#05060a;overflow:hidden}</style></head>
+<body>
+<section id="home32" aria-label="시작 화면">
+<style>
+#home32{position:absolute;inset:0;overflow:hidden;container-type:size;background:#0a0d11;color:#f3f5f8;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;word-break:keep-all}
+#home32 *{box-sizing:border-box}
+#home32>div{--k:calc(100cqh / 412)}
+#home32 button{appearance:none;background:none;border:0;border-radius:0;margin:0;padding:0;color:inherit;font:inherit;text-align:left;text-shadow:none;box-shadow:none;cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation}
+#home32 button:focus-visible{outline:3px solid #ffe28a;outline-offset:2px}
+#home32 h1,#home32 h2,#home32 h3,#home32 p{margin:0;font-weight:inherit}
+#home32 svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+#home32 .hd{font-family:"SUIT Variable",SUIT,"Pretendard Variable",sans-serif;font-weight:900;letter-spacing:-.03em}
+#home32 .stage{position:absolute;left:50%;top:50%;width:max(100cqw,calc(100cqh * 2.1622));aspect-ratio:1920/888;transform:translate(-50%,-50%)}
+#home32 .stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#home32 .h32say{position:absolute;left:50%;top:14px;transform:translate(-50%,-80px);padding:11px 20px;background:#0d1117;border-left:5px solid #f2c14e;color:#fff;font-weight:700;font-size:15px;line-height:1.3;white-space:nowrap;transition:transform .22s ease-out;z-index:90;pointer-events:none}
+#home32 .h32say.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#home32 *{animation:none!important;transition:none!important}}
+#home32{--hot:#ff8a3c;--gold:#f2c14e;--go:#5fd97a}
+#home32 .tone{position:absolute;inset:0;background:#0b1a26;opacity:0;transition:opacity .3s;mix-blend-mode:multiply;pointer-events:none}
+#home32:not([data-open=single]) .tone{opacity:.62}
+#home32 .flare{position:absolute;right:-6%;top:-10%;width:60%;height:90%;background:radial-gradient(closest-side,rgba(255,150,60,.34),rgba(255,150,60,0));animation:h32flare 5.2s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+#home32 .mist{position:absolute;left:18%;bottom:20%;width:62%;height:34%;background:radial-gradient(closest-side,rgba(150,215,210,.20),rgba(150,215,210,0));animation:h32mist 15s ease-in-out infinite alternate;pointer-events:none}
+@keyframes h32flare{0%,100%{opacity:.55}38%{opacity:1}55%{opacity:.72}70%{opacity:.95}}
+@keyframes h32mist{from{transform:translateX(-7%)}to{transform:translateX(13%)}}
+#home32 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,9,13,.93) 0,rgba(6,9,13,.80) 24%,rgba(6,9,13,.30) 41%,rgba(6,9,13,0) 54%),linear-gradient(0deg,rgba(6,9,13,.94) 0,rgba(6,9,13,.72) 19%,rgba(6,9,13,0) 42%)}
+/* 왼쪽 세로 메뉴: 상자 없이 큰 글자와 한 줄로 이어진 길 */
+#home32 .left{position:absolute;left:max(calc(var(--k)*30),env(safe-area-inset-left));top:0;bottom:0;width:calc(var(--k)*302);display:flex;flex-direction:column;padding:calc(var(--k)*18) 0 calc(var(--k)*14)}
+#home32 h1{font-size:calc(var(--k)*27);line-height:1.1;color:#fff}
+#home32 h1 i{display:block;font:600 max(12px,calc(var(--k)*13))/1.4 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#aeb8c6;margin-top:3px}
+#home32 .way{position:relative;margin-top:calc(var(--k)*12);padding-left:calc(var(--k)*24)}
+#home32 .way::before{content:"";position:absolute;left:calc(var(--k)*5);top:calc(var(--k)*34);height:calc(100% - var(--k)*58);border-left:3px dashed #566274}
+#home32 .m{position:relative;display:flex!important;align-items:baseline;gap:calc(var(--k)*10);width:100%;color:#a5afbd}
+#home32 .m::before{content:"";position:absolute;left:calc(var(--k)*-24);top:50%;width:calc(var(--k)*13);height:calc(var(--k)*13);margin-top:calc(var(--k)*-6.5);transform:rotate(45deg);background:#0b1016;border:3px solid #566274}
+#home32 .m b{font-size:calc(var(--k)*27);line-height:calc(var(--k)*46);transition:color .15s}
+#home32 .m small{font-size:max(12px,calc(var(--k)*13));font-weight:600;color:#8f9aa9}
+#home32 .m .wait{margin-left:auto;font-size:max(12px,calc(var(--k)*12.5));font-weight:700;color:var(--gold);padding-right:calc(var(--k)*26)}
+#home32 .m.cur{color:#fff}#home32 .m.cur::before{border-color:var(--hot);background:var(--hot)}
+#home32 .m.cur b{color:#fff}
+#home32 .m.one b{font-size:calc(var(--k)*58);line-height:calc(var(--k)*66);letter-spacing:-.05em}
+#home32 .m.one small{color:#d6dde6;font-size:max(13px,calc(var(--k)*14.5))}
+#home32 .m.one.cur b{color:var(--hot)}
+#home32 .sub{display:flex;gap:calc(var(--k)*20);margin-top:calc(var(--k)*-2)}
+#home32 .sub button{display:flex;align-items:center;gap:7px;font-size:max(14px,calc(var(--k)*15.5));font-weight:700;color:#f3f5f8;padding-right:4px}
+#home32 .sub svg{color:var(--gold)}
+#home32 .gate{display:flex;align-items:center;gap:6px;font-size:max(12px,calc(var(--k)*12.5));font-weight:700;color:var(--gold);height:calc(var(--k)*22)}
+#home32 .packs{margin-top:auto;display:flex;align-items:center;border-top:1px solid #3d4857;padding-top:calc(var(--k)*5)}
+#home32 .packs>span{font-size:max(12px,calc(var(--k)*12.5));font-weight:700;color:#8f9aa9;margin-right:calc(var(--k)*12);line-height:1.3}
+#home32 .packs button{display:flex;align-items:center;gap:6px;height:max(44px,calc(var(--k)*46));padding:0 calc(var(--k)*9);font-size:max(13px,calc(var(--k)*14.5));font-weight:700;color:#aab4c2}
+#home32 .packs svg{font-size:1.25em}
+#home32 .packs button.cur{color:#fff}#home32 .packs button.cur svg{color:var(--hot)}
+/* 오른쪽 위 작은 메뉴 */
+#home32 .mini{position:absolute;right:max(calc(var(--k)*18),env(safe-area-inset-right));top:calc(var(--k)*8);display:flex;gap:calc(var(--k)*16)}
+#home32 .mini button{display:flex;align-items:center;gap:6px;font-size:max(13px,calc(var(--k)*14));font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.9);padding:0 4px}
+/* 오른쪽 아래: 고른 모드의 내용 */
+#home32 .pane{position:absolute;right:max(calc(var(--k)*22),env(safe-area-inset-right));bottom:calc(var(--k)*16);left:calc(var(--k)*30 + var(--k)*302 + var(--k)*22);opacity:0;transform:translateX(24px);transition:opacity .2s,transform .24s ease-out;pointer-events:none}
+#home32 .pane.on{opacity:1;transform:none;pointer-events:auto}
+#home32 .solo{display:flex;align-items:flex-end;gap:calc(var(--k)*14)}
+#home32 .diffs{flex:1;min-width:0}
+#home32 .diffs>p{font-size:max(12.5px,calc(var(--k)*14));font-weight:600;color:#dfe5ec;text-shadow:0 1px 3px #000}
+#home32 .diffs>p b{color:var(--hot);font-weight:800}
+#home32 .steps{display:flex;margin-top:calc(var(--k)*4);border-top:2px solid #6c7889}
+#home32 .steps button{position:relative;flex:1 1 auto;padding:calc(var(--k)*9) calc(var(--k)*7) 0 0;min-height:max(48px,calc(var(--k)*56));color:#b9c2ce;white-space:nowrap}
+#home32 .steps button::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:transparent}
+#home32 .steps b{display:block;font-size:calc(var(--k)*19);line-height:1.15}
+#home32 .steps .r{display:block;letter-spacing:-.03em;font-size:max(12px,calc(var(--k)*12));font-weight:600;color:#93a0b0;margin-top:2px}
+#home32 .steps .done{color:#dfe8ee}#home32 .steps .done .r{color:var(--go)}
+#home32 .steps .on{color:#fff}#home32 .steps .on::before{height:7px;top:-4px;background:var(--hot);width:86%}
+#home32 .steps .on b{color:#fff}
+#home32 .fire{flex:none;width:calc(var(--k)*168);height:calc(var(--k)*82);background:var(--hot);color:#1b0d02;clip-path:polygon(13% 0,100% 0,100% 100%,0 100%);padding-left:calc(var(--k)*36)}
+#home32 .fire b{display:block;font-size:calc(var(--k)*38);line-height:1}
+#home32 .fire span{display:block;font-size:max(12px,calc(var(--k)*13));font-weight:700;margin-top:3px}
+#home32 .fire:active{background:#ffb27a}
+#home32 .plan{border-top:3px solid var(--gold);background:linear-gradient(90deg,rgba(9,14,20,.94),rgba(9,14,20,.80));padding:calc(var(--k)*14) calc(var(--k)*20) calc(var(--k)*14)}
+#home32 .plan h2{font-size:calc(var(--k)*30);line-height:1.1;display:flex;align-items:baseline;gap:12px}
+#home32 .plan h2 em{font:700 max(12.5px,calc(var(--k)*14))/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:var(--gold)}
+#home32 .plan p{font-size:max(13px,calc(var(--k)*14.5));line-height:1.45;color:#d3dae3;margin-top:4px}
+#home32 .plan p strong{color:#fff}
+#home32 .room{display:flex;align-items:center;gap:calc(var(--k)*18);margin-top:calc(var(--k)*8)}
+#home32 .size{display:flex}
+#home32 .size button{padding:0 calc(var(--k)*12);height:max(44px,calc(var(--k)*46));font-size:calc(var(--k)*22);color:#8391a2;border-bottom:4px solid #3d4857;text-align:center}
+#home32 .size button.on{color:#fff;border-color:var(--hot)}
+#home32 .seats{display:flex;gap:calc(var(--k)*8)}
+#home32 .seats svg{width:calc(var(--k)*40);height:calc(var(--k)*30);color:#9fb0c2;transition:opacity .15s}
+#home32 .seats .off{opacity:.16}
+#home32 .seats svg:first-child{color:var(--hot)}
+#home32 .acts{display:flex;gap:calc(var(--k)*26);margin-top:calc(var(--k)*8);border-top:1px solid #3d4857}
+#home32 .acts button{font-size:max(14px,calc(var(--k)*17));font-weight:800;color:#8391a2;display:flex;align-items:center;gap:8px}
+#home32 .three{display:flex;margin-top:calc(var(--k)*8)}
+#home32 .three button{flex:1;padding:calc(var(--k)*8) calc(var(--k)*12) 0 0;color:#8f9cad}
+#home32 .three button+button{border-left:1px solid #3d4857;padding-left:calc(var(--k)*16)}
+#home32 .three svg{display:block;width:calc(var(--k)*44);height:calc(var(--k)*44)}
+#home32 .three b{display:block;font-size:calc(var(--k)*18);margin-top:6px;color:#dbe2ea}
+#home32 .three small{font-size:max(12px,calc(var(--k)*12.5));font-weight:600}
+#home32 .three .cur svg{color:var(--hot)}#home32 .three .cur b{color:#fff}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="h32-lock" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="h32-check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square"/></symbol>
+<symbol id="h32-gear" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="square"/><circle cx="15" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="h32-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8.5 12h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="h32-cont" viewBox="0 0 24 24"><path d="M5 4v16M10 5l10 7-10 7z" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="h32-tech" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M4 16l8-7 8 7M4 21l8-7 8 7" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="h32-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+<symbol id="h32-anchor" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v14M7.500 10.500h9M3.500 14c.6 4 4 7 8.500 7s7.900-3 8.500-7M1.800 16.500l1.700-3 2.800 1.500M22.200 16.500l-1.700-3-2.800 1.500" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="h32-wing" viewBox="0 0 24 24"><path d="M12 9l2 3-2 5-2-5zM9 11C6 11 3 9.500 1 6.500c0 5 3 8.500 7.500 8.500M15 11c3 0 6-1.500 8-4.500 0 5-3 8.500-7.500 8.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="h32-more" viewBox="0 0 24 24"><path d="M12 2l2.600 7.400L22 12l-7.400 2.600L12 22l-2.600-7.400L2 12l7.400-2.600z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="h32-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.8" fill="none"/></symbol>
+<symbol id="h32-helmet" viewBox="0 0 32 24"><path d="M3 17C3 8 9 3 16 3s13 5 13 14l-3 1.500H6zM7 18.500V21h5M25 18.500V21h-5" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"/></symbol>
+</defs><symbol id="h32-flag" viewBox="0 0 24 30"><path d="M3 30V1" stroke="#2a1a0a" stroke-width="3.4" stroke-linecap="round"/><path d="M4.5 2.5c6-3 10 3 18 .5l-4 6 4 6c-8 2-12-3.500-18-.5z" fill="currentColor" stroke="#1a1008" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="h32-ring" viewBox="0 0 62 30"><path d="M12 5C28-1 56 2 58 13 60 25 34 29 18 27 4 25 0 17 5 10 9 4 24 1 40 3"/></symbol>
+</svg>
+<div class="stage"><img class="bg" src="img/na.webp" alt=""><i class="tone"></i><i class="mist"></i><i class="flare"></i></div>
+<div class="shade"></div>
+<div class="ui">
+  <div class="left">
+    <h1 class="hd">좀비 라인 디펜스<i>육군의 마지막 방어선</i></h1>
+    <nav class="way" aria-label="모드">
+      <button class="m one" data-go="single"><b class="hd">싱글</b><small>혼자서 30웨이브</small></button>
+      <div class="sub"><button data-go="meta"><svg class="i"><use href="#h32-tech"/></svg>영구 기술</button><button data-go="book"><svg class="i"><use href="#h32-book"/></svg>도감</button></div>
+      <div class="gate"><svg class="i"><use href="#h32-lock"/></svg>싱글 보통을 깨면 다음 길이 열려요</div>
+      <button class="m" data-go="team"><b class="hd">팀전</b><small>2인 · 4인 같이</small><span class="wait">준비 중</span></button>
+      <button class="m" data-go="versus"><b class="hd">대전</b><small>2인 · 4인 겨루기</small><span class="wait">준비 중</span></button>
+    </nav>
+    <div class="packs"><span>확장팩</span>
+      <button data-go="pack-navy"><svg class="i"><use href="#h32-anchor"/></svg>해군</button>
+      <button data-go="pack-air"><svg class="i"><use href="#h32-wing"/></svg>공군</button>
+      <button data-go="pack-next"><svg class="i"><use href="#h32-more"/></svg>그다음</button></div>
+  </div>
+  <div class="mini">
+    <button data-go="continue"><svg class="i"><use href="#h32-cont"/></svg>이어하기</button>
+    <button data-go="notes"><svg class="i"><use href="#h32-note"/></svg>패치노트</button>
+    <button data-go="setting"><svg class="i"><use href="#h32-gear"/></svg>설정</button></div>
+
+  <div class="pane solo" data-panel="single">
+    <div class="diffs"><p><b class="vDiff"></b> · <span class="vLine"></span></p>
+      <div class="steps">
+        <button data-diff="쉬움"><b class="hd">쉬움</b><span class="r"></span></button>
+        <button data-diff="보통"><b class="hd">보통</b><span class="r"></span></button>
+        <button data-diff="어려움"><b class="hd">어려움</b><span class="r"></span></button>
+        <button data-diff="지옥"><b class="hd">지옥</b><span class="r"></span></button>
+        <button data-diff="신"><b class="hd">신</b><span class="r"></span></button></div></div>
+    <button class="fire" data-go="single" data-start><b class="hd">출전</b><span><span class="vDiff" style="display:inline"></span> 작전으로</span></button>
+  </div>
+
+  <div class="pane plan" data-panel="team">
+    <h2 class="hd">팀전<em>준비 중</em></h2>
+    <p>방 하나에 다 같이 들어가서 함께 막아요.<br><strong>영구 기술 보상 없음</strong> · 재미로 하는 모드예요.</p>
+    <div class="room"><div class="size"><button class="hd" data-size="2">2인</button><button class="hd" data-size="4">4인</button></div>
+      <div class="seats" aria-hidden="true"><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg></div></div>
+    <div class="acts"><button data-go="team" data-soon><svg class="i"><use href="#h32-lock"/></svg>방 만들기</button><button data-go="team" data-soon><svg class="i"><use href="#h32-lock"/></svg>친구 방에 들어가기</button></div>
+  </div>
+
+  <div class="pane plan" data-panel="versus">
+    <h2 class="hd">대전<em>준비 중</em></h2>
+    <p>서로 겨루는 모드예요. 규칙은 아직 정하는 중이에요.</p>
+    <div class="room"><div class="size"><button class="hd" data-size="2">2인</button><button class="hd" data-size="4">4인</button></div>
+      <div class="seats" aria-hidden="true"><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg><svg><use href="#h32-helmet"/></svg></div></div>
+  </div>
+
+  <div class="pane plan" data-panel="pack">
+    <h2 class="hd">확장팩<em>모두 준비 중</em></h2>
+    <div class="three">
+      <button data-go="pack-navy" data-soon><svg><use href="#h32-anchor"/></svg><b class="hd">해군 스타터팩</b><small>준비 중</small></button>
+      <button data-go="pack-air" data-soon><svg><use href="#h32-wing"/></svg><b class="hd">공군 스타터팩</b><small>준비 중</small></button>
+      <button data-go="pack-next" data-soon><svg><use href="#h32-more"/></svg><b class="hd">그다음 이야기</b><small>마법사 등 구상 중</small></button></div>
+  </div>
+</div>
+<div class="h32say" role="status" aria-live="polite"></div>
+<script>
+(function(){
+/* 새 시작 화면(32차 시안) 공통 동작.
+   게임에 붙일 때: home32 구역이 'home32' 신호를 보냄 → e.detail = {go, start, diff, size}
+   받는 쪽에서 e.preventDefault()를 부르면 시안용 안내 글은 뜨지 않음. */
+const R=document.getElementById('home32'),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
+const DIFFS=['쉬움','보통','어려움','지옥','신'];
+const LINE={'쉬움':'처음 배우기 좋은 작전','보통':'깨면 팀전으로 가는 길이 열려요','어려움':'좀비가 더 단단하고 빨라요','지옥':'좀비가 쌓이면 금방 위험해요','신':'영구 기술 효과가 절반만 들어가요'};
+const GATE='보통';                                   // 팀전이 열리는 조건(가안)
+const S={diff:'보통',size:2,done:['쉬움'],last:{'보통':22},open:null,pack:null};   // 보기용 기록
+try{if(typeof recLoad==='function'){const a=recLoad();S.done=DIFFS.filter(d=>a.some(r=>r.diff===d&&r.result==='win'));S.last={};
+  a.forEach(r=>{S.last[r.diff]=Math.max(S.last[r.diff]||0,r.wave|0);});
+  S.diff=(typeof chosenDiff==='string'&&chosenDiff)||DIFFS.find(d=>!S.done.includes(d))||'신';}}catch(_){}
+const rec=d=>S.done.includes(d)?'깼어요':S.last[d]?S.last[d]+'웨이브까지':'첫 도전';
+const SAY={meta:'영구 기술 화면으로 이어져요',book:'도감 화면으로 이어져요',setting:'설정 창이 열려요',notes:'패치노트가 열려요',continue:'하던 판으로 돌아가요'};
+let tm;
+function say(t){const b=$('.h32say');b.textContent=t;b.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('on'),2100);}
+function send(go,start){return R.dispatchEvent(new CustomEvent('home32',{bubbles:true,cancelable:true,detail:{go,start:!!start,diff:S.diff,size:S.size}}));}
+function draw(){
+  $$('[data-diff]').forEach(b=>{const d=b.dataset.diff;b.classList.toggle('on',d===S.diff);b.classList.toggle('done',S.done.includes(d));
+    b.setAttribute('aria-pressed',d===S.diff);const r=b.querySelector('.r');if(r)r.textContent=rec(d);});
+  $$('[data-size]').forEach(b=>{b.classList.toggle('on',+b.dataset.size===S.size);b.setAttribute('aria-pressed',+b.dataset.size===S.size);});
+  $$('.seats').forEach(x=>{[...x.children].forEach((c,i)=>c.classList.toggle('off',i>=S.size));});
+  $$('.vDiff').forEach(x=>x.textContent=S.diff);$$('.vRec').forEach(x=>x.textContent=rec(S.diff));$$('.vLine').forEach(x=>x.textContent=LINE[S.diff]);
+  R.classList.toggle('gateOpen',S.done.includes(GATE));
+  R.dataset.open=S.open||'';R.dataset.pack=S.pack||'';
+  $$('[data-panel]').forEach(p=>{const on=p.dataset.panel===S.open;p.classList.toggle('on',on);p.inert=!on;});
+  $$('[data-go]').forEach(b=>b.classList.toggle('cur',b.dataset.go===(S.pack||S.open)));}
+const PANELS=$$('[data-panel]').map(p=>p.dataset.panel);
+function open(k,pack){S.open=k;S.pack=pack||null;draw();}
+R.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-shut]');if(!b||!R.contains(b))return;
+  if(b.dataset.diff){S.diff=b.dataset.diff;draw();return;}
+  if(b.dataset.size){S.size=+b.dataset.size;draw();return;}
+  if('shut' in b.dataset){open(HOME);return;}
+  const k=b.dataset.go;if(!k)return;
+  if('start' in b.dataset){if(send('single',true))say(S.diff+' 작전 출전! 다음은 작전 고르기예요');return;}
+  if('soon' in b.dataset){if(send(k,true))say('아직 준비 중이에요');return;}
+  const isPack=/^pack-/.test(k),p=PANELS.includes(k)?k:isPack&&PANELS.includes('pack')?'pack':null;
+  if(!send(k,false))return;
+  if(p)open(p,isPack?k:null);else if(SAY[k])say(SAY[k]);});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&R.isConnected&&S.open!==HOME)open(HOME);});
+const HOME='single';
+S.open=HOME;draw();
+})();
+</script>
+</section>
+</body></html>
