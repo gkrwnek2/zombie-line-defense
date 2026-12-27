@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시작 화면 새 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
+@font-face{font-family:DH;src:url(../글꼴/dohyeon.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{--bg:#d9d2bf;--ink:#1d211c;--sub:#54574b;--line:#a59d86;--go:#2f7d3b;--gt:#fff;--on:#1d211c;--ont:#f3eedf;--shade:rgba(0,0,0,0);
+ font-family:"SUIT Variable",SUIT,Pretendard,sans-serif;background:var(--bg);color:var(--ink);font-weight:600}
+body.n{--bg:#171b1c;--ink:#ece7d8;--sub:#a5a698;--line:#454b48;--go:#5fd97a;--gt:#08210f;--on:#ece7d8;--ont:#171b1c;--shade:rgba(8,14,24,.38)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1{font-family:DH;font-weight:400;line-height:1}
+.go{background:var(--go);color:var(--gt);font-family:DH;font-size:27px;height:58px;border-radius:4px}
+.go:active{transform:translateY(2px)}
+.df{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.df button{flex:1;height:44px;font-size:14px;font-weight:700;border-left:1px solid var(--line)}
+.df button:first-child{border:0}.df .on{background:var(--on);color:var(--ont)}
+.last{font-size:13px;color:var(--sub)}.last b{color:var(--ink);font-weight:800}
+.soon{color:var(--sub);font-size:14px;height:44px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#lt{position:fixed;right:8px;top:6px;z-index:9;height:44px;padding:0 12px;font-size:13px;font-weight:700;background:var(--bg);color:var(--ink);border-radius:4px}
+.m{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(470px,56vw)}
+.m h1{font-size:43px;margin-bottom:7px}.m .last{margin-bottom:13px}.row{display:flex;gap:8px;margin-bottom:12px}.row .go{flex:1;text-align:left;padding:0 18px}.row .go small{font:700 14px SUIT,Pretendard;float:right;margin-top:8px}
+.tm{width:62px;border:1px solid var(--line);border-radius:4px;font-size:14px;line-height:1.25;color:var(--sub);height:58px}
+.sd{position:absolute;top:50%;transform:translateY(-50%);width:84px}.sd button{display:block;width:84px;height:62px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:800;border-radius:4px;margin:14px 0}.sd.l{left:12px}.sd.r{right:12px}
+nav button{min-width:52px}</style><body><canvas id="c"></canvas><main class="m"><h1>좀비 라인 디펜스</h1><p class="last">지난 판 <b>보통 24웨이브에서 패배</b></p><div class="row"><button class="go">시작 <small class="nm">보통</small></button><button class="tm">팀전<br>준비 중</button><button class="tm">대전<br>준비 중</button></div><div class="df"><button>쉬움</button><button class="on">보통</button><button>어려움</button><button>지옥</button><button>신</button></div></main>
+<nav class="sd l"><button>영구 기술</button><button>도감</button></nav><nav class="sd r"><button>확장팩</button><button>설정</button></nav><button id="lt"></button>
+<script>
+const Q=new URLSearchParams(location.search),C=document.getElementById('c'),X=C.getContext('2d'),L=document.getElementById('lt');
+const im=s=>{const i=new Image;i.src=s;return i},A='../../../assets/',R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let night=Q.get('n')==='1';const mode=()=>{document.body.classList.toggle('n',night);L.textContent=night?'밝은 화면':'어두운 화면'};L.onclick=()=>{night=!night;mode()};mode();
+document.querySelectorAll('.df button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.df button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.nm').forEach(x=>x.textContent=b.textContent)});
+const Z=['좀비','광란','좀비','방패병','좀비','철갑귀','좀비','분열체','좀비','괴성꾼','좀비','강시'].map(n=>im(A+'zombies3/'+n+'.webp'));
+let W,H;const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;C.width=W*d;C.height=H*d;X.setTransform(d,0,0,d,0,0)};onresize=fit;fit();
+function zom(i,x,y,s,flip,t){const g=Z[i%Z.length];if(!g.complete||!g.naturalWidth)return;const f=Math.floor(t*5+i*1.7)%4;
+ X.save();X.translate(x,y);if(flip)X.scale(-1,1);X.drawImage(g,f*160,0,160,160,-s/2,-s*.62,s,s);X.restore()}
+const M=im(A+encodeURIComponent('전장_폐허도시.webp'));
+function draw(t){const k=Math.max(W/1920*1.32,H/888*1.32),w=1920*k,h=888*k,ox=(W-w)/2,oy=(H-h)/2;
+ if(M.complete&&M.naturalWidth)X.drawImage(M,ox,oy,w,h);
+ X.fillStyle=getComputedStyle(document.body).getPropertyValue('--shade');X.fillRect(0,0,W,H);
+ const a=ox+472*k,b=ox+1448*k,c=oy+170*k,d=oy+724*k;X.fillStyle=getComputedStyle(document.body).getPropertyValue('--bg');X.fillRect(a,c,b-a,d-c);
+ const l=ox+441*k,r=ox+1479*k,u=oy+143*k,v=oy+754*k,p=2*(r-l+v-u),n=22;
+ const P=[];for(let i=0;i<n;i++){let s=((i*p/n)+t*16)%p,x,y,f=0;if(s<r-l){x=l+s;y=u}else if((s-=r-l)<v-u){x=r;y=u+s;f=1}else if((s-=v-u)<r-l){x=r-s;y=v;f=1}else{s-=r-l;x=l;y=v-s}P.push([y,x,i,f])}
+ P.sort((q,e)=>q[0]-e[0]).forEach(q=>zom(q[2],q[1],q[0],46,q[3],t))}
+let t0=0;function loop(ms){const t=R?1:ms/1000+20;X.clearRect(0,0,W,H);draw(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>

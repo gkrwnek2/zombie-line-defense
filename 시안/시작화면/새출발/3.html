@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시작 화면 새 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
+@font-face{font-family:DH;src:url(../글꼴/dohyeon.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{--bg:#d9d2bf;--ink:#1d211c;--sub:#54574b;--line:#a59d86;--go:#2f7d3b;--gt:#fff;--on:#1d211c;--ont:#f3eedf;--shade:rgba(0,0,0,0);
+ font-family:"SUIT Variable",SUIT,Pretendard,sans-serif;background:var(--bg);color:var(--ink);font-weight:600}
+body.n{--bg:#171b1c;--ink:#ece7d8;--sub:#a5a698;--line:#454b48;--go:#5fd97a;--gt:#08210f;--on:#ece7d8;--ont:#171b1c;--shade:rgba(8,14,24,.38)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1{font-family:DH;font-weight:400;line-height:1}
+.go{background:var(--go);color:var(--gt);font-family:DH;font-size:27px;height:58px;border-radius:4px}
+.go:active{transform:translateY(2px)}
+.df{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.df button{flex:1;height:44px;font-size:14px;font-weight:700;border-left:1px solid var(--line)}
+.df button:first-child{border:0}.df .on{background:var(--on);color:var(--ont)}
+.last{font-size:13px;color:var(--sub)}.last b{color:var(--ink);font-weight:800}
+.soon{color:var(--sub);font-size:14px;height:44px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#lt{position:fixed;right:8px;top:6px;z-index:9;height:44px;padding:0 12px;font-size:13px;font-weight:700;background:var(--bg);color:var(--ink);border-radius:4px}
+.m{position:absolute;inset:0;padding:22px 34px}.m h1{font-size:clamp(58px,10.2vw,96px);letter-spacing:-.02em}
+.b{position:absolute;left:34px;right:34px;bottom:70px;display:flex;gap:12px;align-items:center}.b .go{width:220px;flex:none}.b .df{flex:1}.b .df button{height:56px}
+.last{position:absolute;left:36px;bottom:134px}.ft{position:absolute;left:34px;right:34px;bottom:8px;display:flex;gap:24px}.ft button{height:44px;font-size:14px;font-weight:800}.ft .soon{font-weight:600}.ft i{flex:1}
+nav button{min-width:52px}</style><body><canvas id="c"></canvas><main class="m"><h1>좀비 라인 디펜스</h1><p class="last">지난 판 <b>보통 24웨이브에서 패배</b></p><div class="b"><button class="go">시작</button><div class="df"><button>쉬움</button><button class="on">보통</button><button>어려움</button><button>지옥</button><button>신</button></div></div><nav class="ft"><button>영구 기술</button><button>도감</button><button>확장팩</button><button>설정</button><i></i><button class="soon">팀전 준비 중</button><button class="soon">대전 준비 중</button></nav></main><button id="lt"></button>
+<script>
+const Q=new URLSearchParams(location.search),C=document.getElementById('c'),X=C.getContext('2d'),L=document.getElementById('lt');
+const im=s=>{const i=new Image;i.src=s;return i},A='../../../assets/',R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let night=Q.get('n')==='1';const mode=()=>{document.body.classList.toggle('n',night);L.textContent=night?'밝은 화면':'어두운 화면'};L.onclick=()=>{night=!night;mode()};mode();
+document.querySelectorAll('.df button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.df button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.nm').forEach(x=>x.textContent=b.textContent)});
+const Z=['좀비','광란','좀비','방패병','좀비','철갑귀','좀비','분열체','좀비','괴성꾼','좀비','강시'].map(n=>im(A+'zombies3/'+n+'.webp'));
+let W,H;const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;C.width=W*d;C.height=H*d;X.setTransform(d,0,0,d,0,0)};onresize=fit;fit();
+function zom(i,x,y,s,flip,t){const g=Z[i%Z.length];if(!g.complete||!g.naturalWidth)return;const f=Math.floor(t*5+i*1.7)%4;
+ X.save();X.translate(x,y);if(flip)X.scale(-1,1);X.drawImage(g,f*160,0,160,160,-s/2,-s*.62,s,s);X.restore()}
+function draw(t){const y=H*.47,s=H*.25,g=s*.62,n=Math.ceil(W/g)+3;for(let i=0;i<n;i++){const x=((i*g+t*14)%(n*g))-g;zom(i,x,y,s,0,t)}
+ X.fillStyle=getComputedStyle(document.body).getPropertyValue('--ink');X.fillRect(34,y+s*.37,W-68,2)}
+let t0=0;function loop(ms){const t=R?1:ms/1000+20;X.clearRect(0,0,W,H);draw(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>
