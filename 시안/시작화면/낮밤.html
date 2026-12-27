@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko" data-mode="day" data-face="2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>좀비 라인 디펜스 시작 화면</title>
+<!-- 제목 글꼴: 가석원·함렛·도현·기랑해랑 (모두 SIL OFL 무료 글꼴, 쓰는 글자만 남김) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){const r=document.documentElement,q=new URLSearchParams(location.search);let m=q.get('mode');try{m=m||localStorage.getItem('zld_look')}catch(e){}
+if(m!=='day'&&m!=='night')m=matchMedia('(prefers-color-scheme:dark)').matches?'night':'day';r.dataset.mode=m;const f=q.get('face');if(/^[1-4]$/.test(f||''))r.dataset.face=f})()</script>
+<style>
+@font-face{font-family:T1;src:url(글꼴/gasoek.woff2) format("woff2")}
+@font-face{font-family:T2;src:url(글꼴/hahmlet.woff2) format("woff2");font-weight:900}
+@font-face{font-family:T3;src:url(글꼴/dohyeon.woff2) format("woff2")}
+@font-face{font-family:T4;src:url(글꼴/kirang.woff2) format("woff2")}
+:root{--paper:#f3dcb8;--ink:#1a1512;--red:#c3281f;--bar:#f3dcb8;--on:#1a1512;--two:#1a1512;color-scheme:light}
+:root[data-mode=night]{--paper:#12161a;--ink:#0a0c0e;--bar:#12161a;--on:#ecdcbd;--two:#ecdcbd;color-scheme:dark}
+:root,:root[data-face="1"]{--face:T1;--fw:400;--fs:1;--ls:-.01em}
+:root[data-face="2"]{--face:T2;--fw:900;--fs:1.02;--ls:-.06em}
+:root[data-face="3"]{--face:T3;--fs:1.14;--ls:-.03em}
+:root[data-face="4"]{--face:T4;--fs:1.22;--ls:-.02em}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper)}
+#h{position:absolute;inset:0;overflow:hidden;container-type:size;background:var(--paper);color:var(--on);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#h *{box-sizing:border-box}#h>*{--k:calc(100cqh / 390)}
+button{appearance:none;background:none;border:0;border-radius:0;margin:0;padding:0;color:inherit;font:inherit;cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--red);outline-offset:-5px}
+h1,b{margin:0;font-family:var(--face),sans-serif;font-weight:var(--fw);letter-spacing:var(--ls)}
+.top{position:absolute;left:0;right:0;top:0;height:max(48px,calc(var(--k)*50));display:flex;padding:0 max(6px,env(safe-area-inset-right)) 0 max(calc(var(--k)*16),env(safe-area-inset-left))}
+h1{font-size:calc(var(--k)*25*var(--fs));line-height:1;align-self:center;margin-right:auto;white-space:nowrap}
+.menu{display:flex}.menu button{padding:0 calc(var(--k)*13);font-weight:600;font-size:max(14px,calc(var(--k)*15));white-space:nowrap}
+.menu button:active{color:var(--red)}
+.menu .look{margin-left:calc(var(--k)*8);padding-left:calc(var(--k)*18);position:relative}
+.menu .look::before{content:"";position:absolute;left:0;top:32%;bottom:32%;width:1px;background:currentColor;opacity:.45}
+.pan{position:absolute;top:calc(max(48px,var(--k)*50) + 10px);bottom:0;left:0;right:0;background:var(--ink)}
+:root[data-mode=night] .pan{background:#c9953f}
+.md{position:absolute;display:block;overflow:hidden;text-align:left}
+.md img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+:root[data-mode=day] .n,:root[data-mode=night] .d{display:none}
+.md span{position:absolute}.md b{display:block;line-height:1}.md small{display:block;margin-top:calc(var(--k)*6);line-height:1.35;font-weight:600;font-size:max(13px,calc(var(--k)*14.5))}
+.one{left:0;top:0;width:60.6%;height:100%;clip-path:polygon(0 0,100% 0,84% 100%,0 100%);color:#f3dcb8}
+.one img{object-position:20% 60%}
+.one span{left:max(calc(var(--k)*18),env(safe-area-inset-left));bottom:calc(var(--k)*20)}.one b{font-size:calc(var(--k)*66*var(--fs))}
+.two{left:56.4%;top:0;width:43.6%;height:51.5%;clip-path:polygon(11.2% 0,100% 0,100% 82%,0 100%);color:var(--two)}
+.two img{object-position:0 0%}
+.two span{left:12.5%;top:1.5%}
+.vs{left:51.6%;top:43.4%;width:48.4%;height:56.6%;clip-path:polygon(9.6% 16.6%,100% 0,100% 100%,0 100%);color:#f7e6c8}
+.vs img{object-position:0 60%}
+.vs span{left:8%;bottom:9%}
+.two b,.vs b{font-size:calc(var(--k)*40*var(--fs))}
+.two b{font-size:calc(var(--k)*35*var(--fs))}
+.md:active{filter:brightness(1.1)}
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--k)*10) max(calc(var(--k)*20),env(safe-area-inset-left)) calc(var(--k)*16);background:var(--paper);border-top:3px solid var(--on);transform:translateY(105%);visibility:hidden;transition:transform .2s ease-out,visibility .2s}
+.open .sheet{transform:none;visibility:visible}
+.sheet p{margin:0;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:max(14px,calc(var(--k)*16))}
+.lv{display:flex}.lv button{flex:1;text-align:left;height:calc(var(--k)*72)}.lv b{font-size:calc(var(--k)*31*var(--fs))}.lv button:nth-child(2){color:var(--red)}
+:root[data-mode=night] .lv button:nth-child(2){color:#ef6a4e}
+.say{position:absolute;left:50%;top:10px;transform:translate(-50%,-90px);padding:11px 18px;background:#1a1512;color:#f3dcb8;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .2s}.say.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><section id="h" aria-label="시작 화면">
+<div class="pan">
+<button class="md one" data-open><img class="d" src="img/one.webp" alt=""><img class="n" src="img/one_n.webp" alt=""><span><b>싱글</b><small>혼자서 끝까지 막기</small></span></button>
+<button class="md two" data-say="팀전은 준비 중입니다"><img class="d" src="img/two.webp" alt=""><img class="n" src="img/two_n.webp" alt=""><span><b>팀전</b><small>함께 막기<br>2인 · 4인</small></span></button>
+<button class="md vs" data-say="대전은 준비 중입니다"><img class="d" src="img/vs.webp" alt=""><img class="n" src="img/vs_n.webp" alt=""><span><b>대전</b><small>겨루기<br>2인 · 4인</small></span></button>
+</div>
+<div class="top"><h1>좀비 라인 디펜스</h1><div class="menu small"><button data-say="영구 기술 화면으로 들어갑니다">영구 기술</button><button data-say="도감 화면으로 들어갑니다">도감</button><button data-say="확장팩 화면으로 들어갑니다">확장팩</button><button data-say="설정 화면으로 들어갑니다">설정</button><button class="look" data-look>야간 모드</button></div></div>
+<div class="sheet"><p>난이도를 고르세요<button data-close>닫기</button></p><div class="lv"><button data-say="쉬움 난이도로 시작합니다"><b>쉬움</b></button><button data-say="보통 난이도로 시작합니다"><b>보통</b></button><button data-say="어려움 난이도로 시작합니다"><b>어려움</b></button><button data-say="지옥 난이도로 시작합니다"><b>지옥</b></button><button data-say="신 난이도로 시작합니다"><b>신</b></button></div></div>
+<div class="say" role="status"></div></section>
+<script>
+const r=document.documentElement,h=document.getElementById('h'),s=h.querySelector('.say'),lk=h.querySelector('[data-look]');let t;
+const name=()=>{lk.textContent=r.dataset.mode==='day'?'야간 모드':'밝은 모드'};name();
+h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if('look'in b.dataset){r.dataset.mode=r.dataset.mode==='day'?'night':'day';name();try{localStorage.setItem('zld_look',r.dataset.mode)}catch(_){}}
+else if('open'in b.dataset){h.classList.add('open');h.querySelector('.lv button:nth-child(2)').focus({preventScroll:true})}
+else if('close'in b.dataset)h.classList.remove('open');
+else{s.textContent=b.dataset.say;s.classList.add('on');clearTimeout(t);t=setTimeout(()=>s.classList.remove('on'),1600)}})
+</script></body></html>

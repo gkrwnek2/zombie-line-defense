@@ -76,19 +76,20 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:v
 }
 @media (max-width:360px){ body{font-size:15px} .wrap{padding:0 14px 60px} }
 /* v32 */
-#v32{margin:32px 0 8px;padding-bottom:26px;border-bottom:1px solid var(--line)}
-#v32 .tag{font-family:var(--f-head);font-weight:900;color:var(--bg);background:var(--sand);font-size:12px;letter-spacing:.1em;padding:2px 8px;display:inline-block}
-#v32 h2{font-family:var(--f-head);font-weight:900;font-size:clamp(24px,6vw,34px);line-height:1.25;margin:8px 0 2px;color:var(--sand)}
-#v32 .date{color:var(--dim);font-size:14px;margin:0 0 12px}
-#v32 .one{margin:0 0 16px;font-weight:600}
-#v32 table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.55}
-#v32 th{font-family:var(--f-head);font-weight:800;font-size:13px;text-align:left;color:var(--olive);padding:0 12px 8px 0;border-bottom:2px solid var(--olive)}
-#v32 td{vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}
-#v32 td:nth-child(2){font-family:var(--f-head);font-weight:800;color:var(--sand);white-space:nowrap}
-#v32 td:first-child{color:var(--dim)}
-#v32 details{margin-top:18px}
-#v32 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--f-head);font-weight:800;color:var(--sand)}
-@media (max-width:560px){#v32 thead{display:none}#v32 tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#v32 td{display:block;border:0;padding:0}#v32 td:nth-child(2){font-size:18px;white-space:normal}#v32 td:first-child{font-size:14px}}
+#v32,/* v32 */
+#v33{margin:32px 0 8px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+#v32 .tag,#v33 .tag{font-family:var(--f-head);font-weight:900;color:var(--bg);background:var(--sand);font-size:12px;letter-spacing:.1em;padding:2px 8px;display:inline-block}
+#v32 h2,#v33 h2{font-family:var(--f-head);font-weight:900;font-size:clamp(24px,6vw,34px);line-height:1.25;margin:8px 0 2px;color:var(--sand)}
+#v32 .date,#v33 .date{color:var(--dim);font-size:14px;margin:0 0 12px}
+#v32 .one,#v33 .one{margin:0 0 16px;font-weight:600}
+#v32 table,#v33 table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+#v32 th,#v33 th{font-family:var(--f-head);font-weight:800;font-size:13px;text-align:left;color:var(--olive);padding:0 12px 8px 0;border-bottom:2px solid var(--olive)}
+#v32 td,#v33 td{vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}
+#v32 td:nth-child(2),#v33 td:nth-child(2){font-family:var(--f-head);font-weight:800;color:var(--sand);white-space:nowrap}
+#v32 td:first-child,#v33 td:first-child{color:var(--dim)}
+#v32 details,#v33 details{margin-top:18px}
+#v32 summary,#v33 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--f-head);font-weight:800;color:var(--sand)}
+@media (max-width:560px){#v32 thead,#v33 thead{display:none}#v32 tr,#v33 tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#v32 td,#v33 td{display:block;border:0;padding:0}#v32 td:nth-child(2),#v33 td:nth-child(2){font-size:18px;white-space:normal}#v32 td:first-child,#v33 td:first-child{font-size:14px}}
 /* /v32 */
 </style>
 </head>
@@ -104,7 +105,8 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:v
 </header>
 
 <ul class="jump">
-  <li><a href="#v32">32차 최신 (실험판: 보급·창설·훈장)</a></li>
+  <li><a href="#v33">33차 최신 (시작 화면·해군 시험판)</a></li>
+  <li><a href="#v32">32차 (실험판: 보급·창설·훈장)</a></li>
   <li><a href="#v31">31차 (스킬 동작, 원수 약화)</a></li>
   <li><a href="#v30">30차 (걷는 좀비, 부대 공격 동작)</a></li>
   <li><a href="#v29">29차 (난이도마다 다른 전장)</a></li>
@@ -133,8 +135,24 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:v
   14차가 끝나면 이 칸의 내용을 아래 4단계 맨 위로 옮겨 "A3 14차" 항목으로 만들고,
   이 칸은 15차 예정으로 바꿔 쓰세요.
 ============================================================ -->
-<section id="v32">
+<section id="v33">
   <span class="tag">최신</span>
+  <h2>새 시작 화면과 해군 시험판</h2>
+  <p class="date">2026-12-27</p>
+  <p class="one">지금 게임과 실험판은 그대로입니다. 아래 두 가지는 따로 눌러 보는 화면입니다.</p>
+  <table><thead><tr><th>문제</th><th>새로 생긴 것</th><th>달라진 점</th></tr></thead><tbody>
+  <tr><td>시작 화면 그림과 글꼴이 어색함</td><td><a href="../시작화면/낮밤.html">밝은 모드와 야간 모드</a></td><td>그림 세 장을 새로 그리고 제목 글꼴을 바꿨습니다</td></tr>
+  <tr><td>메뉴를 누르다 팀전이 눌릴 수 있음</td><td>빈 띠</td><td>메뉴와 팀전 사이는 눌러도 아무 일이 없습니다</td></tr>
+  <tr><td>육군만 있음</td><td><a href="../해군팩/">해군 시험판</a></td><td>싸우는 중에도 배를 옮기고, 함포 지원을 직접 떨어뜨립니다</td></tr>
+  </tbody></table>
+  <details><summary>해군 시험판 규칙 펼치기</summary><ul>
+  <li>바다는 연안, 중해, 원해로 나뉩니다. 배마다 맞는 물길이 있고, 그 물길에서는 피해가 60% 늘어납니다.</li>
+  <li>좀비를 잡으면 함포가 찹니다. 다 차면 떨어뜨릴 곳을 직접 누릅니다. 한 웨이브에 한 번입니다.</li>
+  <li>배 9종, 10웨이브입니다. 좀비 40마리를 넘기면 집니다.</li>
+  <li>해군만의 좀비와 높은 계급 배는 아직 없습니다.</li>
+  </ul></details>
+</section>
+<section id="v32">
   <h2>실험판 — 이기는 길을 여러 갈래로</h2>
   <p class="date">2026-12-26</p>
   <p class="one">지금 게임은 그대로입니다. 아래 내용은 따로 연 <a href="https://gkrwnek2.github.io/zombie-line-defense/시안/A4시험/">실험판</a>에만 들어 있고, 기록도 섞이지 않습니다.</p>
