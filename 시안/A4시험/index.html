@@ -1338,6 +1338,53 @@
     #unitCard .ucAc{ flex-wrap:nowrap; } #unitCard .ucAc .ucSell{ flex:1 1 auto; border-bottom:0 !important; } #unitCard .ucAc .ucSkB{ border-left:1px solid rgba(255,255,255,.16) !important; } #unitCard .ucSell b{ font-size:12px; }
   }
 .hidden{display:none !important;}
+/* S37 시작 화면(만화풍) */
+@font-face{font-family:HM;src:url(../../assets/home/dohyeon.woff2) format("woff2");font-display:swap}
+#overlay.hmOn{display:block;position:fixed;inset:0;z-index:65;padding:0;overflow:hidden;background:#f2d3a8}
+#hm{--paper:#f2d3a8;--on:#2a1a10;--ink:#2a1a10;--gap:#2a1a10;--c1:#fff3dc;--c2:#2a1a10;--c3:#2a1a10;--red:#b3261c;position:absolute;inset:0;overflow:hidden;container-type:size;background:var(--paper);color:var(--on);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;text-align:left}
+#hm.night{--paper:#17130f;--on:#f2d3a8;--gap:#c9953f;--c2:#fff3dc;--c3:#fff3dc;--red:#ff7a5c}
+#hm *{box-sizing:border-box}#hm>*{--k:calc(100cqh / 390)}
+#overlay #hm button,#overlay #hm a{appearance:none;background:none;border:0;border-radius:0;box-shadow:none;text-shadow:none;margin:0;padding:0;color:inherit;font:inherit;letter-spacing:0;text-decoration:none;cursor:pointer;min-width:44px;min-height:44px;width:auto;touch-action:manipulation}
+#overlay #hm button:focus-visible,#overlay #hm a:focus-visible{outline:3px solid var(--red);outline-offset:-5px}
+#overlay #hm h1,#hm b{margin:0;font-family:HM,"SUIT Variable",sans-serif;font-weight:400;letter-spacing:-.03em;text-shadow:none;color:inherit}
+#hm .hTop{position:absolute;left:0;right:0;top:0;height:max(48px,calc(var(--k)*50));display:flex;padding:0 max(6px,env(safe-area-inset-right)) 0 max(calc(var(--k)*16),env(safe-area-inset-left))}
+#overlay #hm h1{font-size:calc(var(--k)*28);line-height:1;align-self:center;margin-right:auto;white-space:nowrap}
+#hm .hMenu{display:flex}
+#overlay #hm .hMenu button,#overlay #hm .hMenu a{display:flex;align-items:center;padding:0 calc(var(--k)*13);font-weight:600;font-size:max(14px,calc(var(--k)*15));white-space:nowrap}
+#hm .hMenu i{width:7px;height:7px;margin:0 0 9px 3px;background:var(--red);border-radius:50%}
+#hm .hPan{position:absolute;top:calc(max(48px,var(--k)*50) + 10px);bottom:0;left:0;right:0;background:var(--gap)}
+#overlay #hm .md{position:absolute;display:block;overflow:hidden;text-align:left}
+#hm .md img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#hm.night .md img{filter:brightness(.55) saturate(.8)}
+#hm .md span{position:absolute}#hm .md b{display:block;line-height:1}
+#hm .md small{display:block;margin-top:calc(var(--k)*6);line-height:1.35;font-weight:600;font-size:max(13px,calc(var(--k)*14.5))}
+#overlay #hm .one{left:0;top:0;width:60.6%;height:100%;clip-path:polygon(0 0,100% 0,84% 100%,0 100%);color:var(--c1)}
+#hm .one img{object-position:20% 6%}
+#hm .one span{left:max(calc(var(--k)*18),env(safe-area-inset-left));bottom:calc(var(--k)*20)}#hm .one b{font-size:calc(var(--k)*75)}
+#overlay #hm .two{left:56.4%;top:0;width:43.6%;height:51.5%;clip-path:polygon(11.2% 0,100% 0,100% 82%,0 100%);color:var(--c2)}
+#hm .two img{object-position:0 0}#hm .two span{left:12.5%;top:5%}#hm .two b{font-size:calc(var(--k)*40)}
+#overlay #hm .vs{left:51.6%;top:43.4%;width:48.4%;height:56.6%;clip-path:polygon(9.6% 16.6%,100% 0,100% 100%,0 100%);color:var(--c3)}
+#hm .vs img{object-position:0 60%}#hm .vs span{left:9.5%;bottom:7%}#hm .vs b{font-size:calc(var(--k)*45)}
+#overlay #hm .hGo{position:absolute;left:max(calc(var(--k)*205),calc(env(safe-area-inset-left) + var(--k)*188));top:2px;height:46px;display:flex;align-items:center;gap:9px;padding:0 calc(var(--k)*14);background:var(--red);color:#fff8ea;white-space:nowrap}
+#hm .hGo b{font-size:max(20px,calc(var(--k)*24));line-height:1.1}#hm .hGo small{font-weight:600;font-size:max(13px,calc(var(--k)*14))}
+#hm .hSh{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--k)*8) max(calc(var(--k)*20),env(safe-area-inset-left)) calc(var(--k)*14);background:var(--paper);border-top:3px solid var(--on);transform:translateY(105%);visibility:hidden;transition:transform .2s ease-out,visibility .2s}
+#hm .hSh.on{transform:none;visibility:visible}
+#hm .hRow{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600;font-size:max(14px,calc(var(--k)*16))}
+#overlay #hm .hRow button,#overlay #hm .hRow a{display:flex;align-items:center;padding:0 10px}
+#hm .hRow u{text-underline-offset:4px;margin-left:6px}
+#hm .hLv{display:flex}#overlay #hm .hLv button{flex:1;text-align:left;height:calc(var(--k)*82)}
+#hm .hLv b{display:block;font-size:calc(var(--k)*35);line-height:1.1}#hm .hLv small{font-size:max(13px,calc(var(--k)*14));font-weight:600}
+#overlay #hm .hLv .on{color:var(--red)}
+#hm input[type=range]{width:42%;height:44px;accent-color:var(--red)}
+#hm .hSay{position:absolute;left:50%;top:10px;transform:translate(-50%,-90px);padding:11px 18px;background:#2a1a10;color:#fff3dc;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .2s}#hm .hSay.on{transform:translate(-50%,0)}
+.pzChips .lock{opacity:.62}.pzChips .lock small{font-size:12px;font-weight:700}
+@media (prefers-reduced-motion:reduce){#hm *{transition:none!important}}
+
+/* 일시정지 창 단추: 손가락으로 누르기 쉽게 44px */
+#a3Pz .pzAct button,#a3Pz .pzRow .pzTg,#a3Pz .pzChips button{min-height:44px !important}
+#a3Pz .pzChips{gap:8px}#a3Pz .pzChips button{min-width:58px;padding:4px 10px !important}
+
+#overlay #hm.night .hGo{background:#b3261c;color:#fff8ea}
 </style>
 <style id="x32css">
   /* ===== 실험 장치 화면 ===== */
@@ -1471,7 +1518,7 @@
       <div id="bookInner">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
           <h2 style="margin:0;font-size:20px;">도감</h2>
-          <a class="linkBtn refLink" id="refLinkBook" href="../../자료/" target="_blank" rel="noopener">전체 도감 보기</a>
+          <a class="linkBtn refLink" id="refLinkBook" href="../../자료/?new" target="_blank" rel="noopener">전체 도감 보기</a>
           <button onclick="closeBook()" style="background:#30363d;font-size:13px;padding:6px 12px;">닫기</button>
         </div>
         <div id="bookBody"></div>
@@ -2557,7 +2604,8 @@ function xoJosa(s){const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172&
 try{if(X32.crack)document.getElementById('xCrkTip').classList.remove('hidden');}catch(_){}
 const SUMMON_COST=10, MAX_WAVE=30, START_GOLD=50, WAVE_REWARD=40;
 const WISP_TP=2;
-const WAVE_INTERVAL=30000, WAVE_PREP=20000, SPEEDS=[1,1.25,1.5,1.75,2]; // A3 2차: 최대 2배, 0.25씩
+function a3U3(n){return '../../assets/'+(n==='핵폐기물'?'units2/':'units3/')+encodeURIComponent(n==='특전여단'?'특전사 대원':n)+'.webp';} // 37차: 국군 그림
+const WAVE_INTERVAL=30000, WAVE_PREP=20000, SPEEDS=[1,1.25,1.5]; // 37차: 1·1.25배 무료, 1.5배 유료(출시 전이라 잠금 표시만)
 
 // ===== 사운드 (WebAudio 코드 생성 — 외부 파일 0, 버튼으로 토글) =====
 let AC=null,sfxOn=true;try{sfxOn=localStorage.getItem('zld4_sfx')!=='0';}catch(e){}
@@ -3086,7 +3134,7 @@ function metaStartLinks(){try{const M=metaLoad();
 
 let G;
 // 판 번호(S26): 소환 순서·웨이브 구성·항법 카드 같은 "운"을 번호 하나로 재현 → 같은 조건으로 다시 도전 가능
-function mkRng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function mkRng(seed){let a=seed>>>0;const f=function(){a=(a+0x6D2B79F5)>>>0;f.s=a;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};f.s=a;return f;}
 function rnd(){return G&&G.rng?G.rng():Math.random();}
 let nextSeed=null; // 재도전 때 쓸 판 번호
 function retrySame(){if(!G)return;nextSeed=G.seed;startGame();}
@@ -3235,29 +3283,41 @@ function lastRunLine(){try{const a=recLoad();let i=a.length-1;while(i>=0&&a[i].r
       +`<div class="lr2">기술 점수 +${pts}${nx}${r.endlessWave?` · 무한 ${r.endlessWave|0}웨이브`:''}</div></div>`;}
   const c=String(r.cause||'').replace(/\s+/g,' ').trim(),cc=c.length>30?c.slice(0,30)+'…':c;
   return `<div class="lastRun"><div class="lr0">지난 판${when}</div><div class="lr1">${es(r.diff)} · ${r.wave|0}웨이브에서 패배</div><div class="lr2">${cc?es(cc)+' · ':''}기술 점수 +${pts}${nx}</div></div>`;}catch(e){return '';}}
+// S37 시작 화면(만화풍): 싱글·팀전·대전 세 칸. 싱글을 누르면 난이도, 난이도를 누르면 작전 고르기로 간다.
+let HM_SH='',HM_T=0; // 열려 있는 아래 창: 'lv' 난이도 · 'set' 설정
+function hmNight(){try{return localStorage.getItem('zld_look')==='night';}catch(_){return false;}}
+function hmLook(){try{localStorage.setItem('zld_look',hmNight()?'day':'night');}catch(_){}showStart();}
+function hmOpen(k){HM_SH=HM_SH===k?'':k;showStart();}
+function hmSay(t){const s=document.querySelector('#hm .hSay');if(!s)return;s.textContent=t;s.classList.add('on');clearTimeout(HM_T);HM_T=setTimeout(()=>s.classList.remove('on'),1600);}
+function hmPick(d){chosenDiff=d;m3Load(d);HM_SH='';showOps();}
+function hmVib(){a3SetVib();showStart();}
 function showStart(){
-  const ov=document.getElementById('overlay');ov.classList.remove('hidden');ov.classList.add('lobbyOn');
-  const chips=Object.keys(DIFF).map(d=>`<button class="diffChip${d===chosenDiff?' on':''}${d==='신'?' god':''}" onclick="pickDiff('${d}')">${d}<span class="best">최고 ${getBest(d)}</span></button>`).join('');
-  const dc=DOCTRINE[chosenDoctrine]||{icon:''},n=recCount();
-  ov.innerHTML=`<div class="lobby">
-    <div id="head1"${titleReady?` class="art" style="--art:url('../../assets/${encodeURIComponent('타이틀.png')}')"`:''}>
-      <h1>좀비 라인 디펜스</h1>
-      <div class="tag">좀비가 트랙을 돌아요 · 육군을 배치해 30웨이브를 버티세요</div></div>
-    <div class="a3New"><b>이번 판에서 바뀐 것</b><ol><li>스킬마다 다른 동작: 폭격, 저격, 드론, 화염, 전기를 따로 그림</li><li>좀비가 걸어 다니고, 부대는 무기별로 다르게 쏨</li><li>원수 셋의 공격력을 낮춤</li></ol></div>
-    <div class="lrWrap" role="button" tabindex="0" onclick="openRecords()">${lastRunLine()}<span class="lrGo">${n?'내 기록 '+n+'판 보기 ›':''}</span></div>
-    <div class="lobbyBody">
-      <button class="startBtn" onclick="showOps()">시작<span class="s2">${chosenDiff} · ${dc.icon} ${chosenDoctrine} — 작전 확인 후 바로 배치</span></button>
-      <div class="sectionLbl">난이도</div>
-      <div class="diffRow" id="diffGrid">${chips}</div>
-      <div class="ledger">${metaStartLinks()}</div>
-      <div class="lobbyFoot"><span class="stencil">30웨이브 · 5웨이브마다 보스</span><a class="linkBtn refLink" id="refLinkStart" href="../../자료/" target="_blank" rel="noopener">전체 도감 보기</a></div>
-    </div></div>`;}
+  const ov=document.getElementById('overlay');ov.classList.remove('hidden');ov.classList.add('lobbyOn','hmOn');
+  const sv=rsPeek(),n=recCount(),nt=hmNight(),M=metaLoad(),im='../../assets/home/';
+  const lv=Object.keys(DIFF).map(d=>`<button class="${d===chosenDiff?'on':''}" onclick="hmPick('${d}')"><b>${d}</b><small>최고 ${getBest(d)}</small></button>`).join('');
+  const can=a3CanVib();
+  ov.innerHTML=`<div id="hm" class="${nt?'night':''}">
+    <div class="hPan">
+      <button class="md one" onclick="hmOpen('lv')"><img src="${im}one.webp" alt=""><span><b>싱글</b><small>혼자서 30웨이브 막기</small></span></button>
+      <button class="md two" onclick="hmSay('팀전은 준비 중이에요')"><img src="${im}two.webp" alt=""><span><b>팀전</b><small>함께 막기<br>준비 중</small></span></button>
+      <button class="md vs" onclick="hmSay('대전은 준비 중이에요')"><img src="${im}vs.webp" alt=""><span><b>대전</b><small>겨루기<br>준비 중</small></span></button>
+    </div>
+    ${sv?`<button class="hGo" onclick="rsLoad()"><b>이어하기</b><small>${sv.d} · ${sv.w}웨이브</small></button>`:''}
+    <div class="hTop"><h1>좀비 라인 디펜스</h1><div class="hMenu">
+      <button onclick="openMeta()">영구 기술${metaCanBuy()?'<i></i>':''}</button><a id="refLinkStart" href="../../자료/?new" target="_blank" rel="noopener">도감</a><button onclick="openRecords()">내 기록</button><button onclick="hmOpen('set')">설정</button></div></div>
+    <div class="hSh${HM_SH==='lv'?' on':''}"><div class="hRow"><span>${sv?'새로 시작하면 저장된 판은 지워져요':'난이도를 고르세요'}</span><span style="display:flex"><button onclick="metaToggle()">영구 기술 사용<u>${M.on?'켬':'끔'}</u></button><button onclick="hmOpen('')">닫기</button></span></div><div class="hLv" id="diffGrid">${lv}</div></div>
+    <div class="hSh${HM_SH==='set'?' on':''}"><div class="hRow"><span>설정</span><button onclick="hmOpen('')">닫기</button></div>
+      <div class="hRow"><span>효과음</span><input type="range" min="0" max="100" step="5" value="${+A3S.sfx||0}" aria-label="효과음 크기" oninput="a3SetSfx(this.value)" onchange="a3SfxTry()"></div>
+      <div class="hRow"><span>화면 밝기</span><button onclick="hmLook()"><u>${nt?'야간':'주간'}</u></button></div>
+      <div class="hRow"><span>진동</span>${can?`<button onclick="hmVib()"><u>${A3S.vib?'켜짐':'꺼짐'}</u></button>`:'<span>이 기기는 진동이 없어요</span>'}</div>
+      <div class="hRow"><span>바뀐 내용</span><a href="../패치노트/" target="_blank" rel="noopener"><u>보기</u></a></div></div>
+    <div class="hSay" role="status"></div></div>`;}
 // 작전 화면: 시작 → 작전 고르기 → 게임 시작 (처음 하는 사람에겐 규칙 3줄)
-function showOps(){const ov=document.getElementById('overlay');ov.classList.remove('hidden');ov.classList.add('lobbyOn');ov.innerHTML=xOpsHtml();ov.scrollTop=0;}
+function showOps(){const ov=document.getElementById('overlay');ov.classList.remove('hidden','hmOn');ov.classList.add('lobbyOn');ov.innerHTML=xOpsHtml();ov.scrollTop=0;}
 function pickDiff(d){chosenDiff=d;m3Load(d);showStart();}
 function pickDoctrine(k){chosenDoctrine=k;showOps();}
 function startGame(){if(G&&G.started&&!G.over&&G.wave>=1)recSave('quit'); // S28: 진행 중에 새로 시작하면 '중단'으로 기록
-  G=newGame(chosenDiff);G.started=true;SLOTS.forEach(s=>s.tower=null);xStart();
+  rsClear();G=newGame(chosenDiff);G.started=true;SLOTS.forEach(s=>s.tower=null);xStart();
   G.seed=nextSeed||Math.floor(100000+Math.random()*900000);nextSeed=null;G.rng=mkRng(G.seed);
   metaStart();recalcMods();G.gold=Math.max(0,START_GOLD+G.mod.startGold);
   document.getElementById('overlay').classList.add('hidden');
@@ -3702,7 +3762,7 @@ function openLab(){if(!G)return;if(G.paused){log('기술 카드를 먼저 골라
 function closeLab(){const el=document.getElementById('lab');if(el)el.classList.add('hidden');}
 function renderLab(){const el=document.getElementById('labBody');if(!el||!G)return;const u=G.uran||0,room=labRoom(),last=G.labLast;
   const pick=(k,list)=>{const can=u>=LAB[k].cost&&room;return `<div class="labPick n${list.length}">`+list.map(n=>
-    `<button class="labCand" ${can?'':'disabled'} onclick="labBuy('${k}','${n}')"><img src="../../assets/units2/${encodeURIComponent(n)}.webp" alt="" loading="lazy"><b>${shortName(n)}</b></button>`).join('')+'</div>';};
+    `<button class="labCand" ${can?'':'disabled'} onclick="labBuy('${k}','${n}')"><img src="${a3U3(n)}" alt="" loading="lazy"><b>${shortName(n)}</b></button>`).join('')+'</div>';};
   const head=(t,c,d)=>`<div class="labHead"><b>${t}</b><i>우라늄 ${c}개</i><span>${d}</span></div>`;
   el.innerHTML=`<div class="labHave">가진 우라늄 <b>${u}</b><span>보스 1마리마다 +1 · 한 판 최대 ${URAN_MAX}개 (지금까지 ${G.uranGot||0}개)</span></div>`
     +(last?`<div class="labRes win">${last.txt}</div>`:'')
@@ -3805,6 +3865,7 @@ function nextWave(){
   rewardNagCheck(); // S27 쌓인 보상 챙기기
   roleHint('wave'); // S33 빠진 역할 알림(쉬움·보통만)
   updateUI();
+  setTimeout(rsSave,0); // S37 갑자기 꺼져도 이 웨이브부터 이어하기
 }
 // 다음 웨이브 미리보기: 구성 요약 + 추천 화력 (상성 학습 유도)
 // S35 우리 덱 깎기·CC 계산: 칸에 놓인 유닛만 · 같은 이름은 1번만 · 스킬도 포함
@@ -3975,7 +4036,8 @@ function moveEnemy(e,dt){
 
 let last=0;
 function loop(ts){const dt=Math.min(40,ts-last);last=ts;if(G&&G.started&&!G.over&&!G.paused&&!A3P)update(dt*(G.speed||1));draw();requestAnimationFrame(loop);}
-function toggleSpeed(){if(!G)return;const i=SPEEDS.indexOf(G.speed);G.speed=SPEEDS[(i+1)%SPEEDS.length];updateUI();}
+const SPD_PAID=1.5;function spdOpen(x){return x<SPD_PAID||globalThis.ZLD_PRO===true;}
+function toggleSpeed(){if(!G)return;const a=SPEEDS.filter(spdOpen),i=a.indexOf(G.speed);G.speed=a[(i+1)%a.length];updateUI();}
 const BUFF_CAP=1.8; // 버프 중첩 상한 — 통신병 도배 스노볼 방지
 function buffMult(t){let dm=1,as=1;const seen={};
   for(const s of SLOTS){const b=s.tower;if(!b||b===t||seen[b.name])continue;const bu=U[b.name].buff;
@@ -4322,14 +4384,14 @@ function defeatDiag(){
   else tip='화력을 더 올려 보세요 — 소환·조합·강화를 더 부지런히!';
   return `<br><span style="font-size:12px;color:#d29922">붕괴 원인: ${tip}</span>`;
 }
-function gameOver(){G.over=true;G.reserve=[];G.resSel=null;G.sellAsk=null;saveScore();SFX.lose(); // S30: 대기소 비움
+function gameOver(){rsClear();G.over=true;G.reserve=[];G.resSel=null;G.sellAsk=null;saveScore();SFX.lose(); // S30: 대기소 비움
   metaAward(); // S36b 기술 점수
   recSave('loss',G.lostBy||defeatDiag().replace(/<[^>]+>/g,'').replace(/^[\s\S]*붕괴 원인:\s*/,'').trim()); // S28 내 기록
   if(G.endless){saveEndless();showResult('무한 모드 종료',
     `난이도 <b>${G.diff}</b> · <b style="color:#a371f7">${G.wave}웨이브</b>까지 버텼습니다! (최고 ${getEndlessBest(G.diff)})${defeatDiag()}`,true);return;}
   showResult('방어선 붕괴',
   `난이도 <b>${G.diff}</b> · 도달 웨이브 <b style="color:#79c0ff">${G.wave}/${MAX_WAVE}</b><br>좀비가 수용 한계를 넘어섰습니다.${lossWhy()}${defeatDiag()}`,true);}
-function gameWin(){if(G.won)return;G.won=true;G.over=true;medalJudge();saveScore();SFX.win();metaAward();recSave('win');
+function gameWin(){if(G.won)return;rsClear();G.won=true;G.over=true;medalJudge();saveScore();SFX.win();metaAward();recSave('win');
   const ov=document.getElementById('overlay');ov.classList.remove('hidden');ov.classList.add('lobbyOn');
   const dust=[[-78,-26],[-64,34],[-22,-48],[12,50],[64,-42],[88,28],[118,-8],[-100,6]].map(p=>`<i class="dust" style="--dx:${p[0]}px;--dy:${p[1]}px"></i>`).join('');
   ov.innerHTML=`<div class="lobby"><div class="endWrap win">
@@ -4421,8 +4483,60 @@ function openRecords(){renderRecords();document.getElementById('rec').classList.
 function closeRecords(){document.getElementById('rec').classList.add('hidden');
   const ov=document.getElementById('overlay'),dg=document.getElementById('diffGrid');
   if(dg&&ov&&!ov.classList.contains('hidden')&&ov.contains&&ov.contains(dg))showStart();} // 시작 화면이면 판 수 표시 갱신
-// 창을 닫거나 새로고침하면 진행 중인 판을 '중단'으로 기록
-try{window.addEventListener('pagehide',()=>{if(G&&G.started&&!G.over&&G.wave>=1)recSave('quit');});}catch(e){}
+// ===== 37차: 화면을 끄면 일시정지 · 껐다 켜도 이어하기 =====
+// 판 전체를 글자로 바꿔 이 기기에 하나만 저장한다. 표(부대·좀비·카드 표)에 있는 것은 이름만 적어 두고 되살릴 때 표에서 다시 찾는다.
+const RS_KEY='zld4_resume',RS_VER=1;
+let RS_K=null,RS_BAD=[];
+function rsTables(){return {SLOTS,CELLS,PATH,DIFF,U,ZTYPE,MOD_BASE,DOCTRINE,NAVCARDS,TECH_CARDS,TECH_LOOT,TECH_BY,META_TREE,ZTRAIT,QCHAIN,MISSIONS,RECIPE,RECIPE2,SKILLS,XO,XC,MEDALS,RARITY,LAB,DECKS};}
+function rsKnown(){if(RS_K)return RS_K;const m=new Map(),T=rsTables();
+  const go=(o,p,d)=>{if(!o||(typeof o!=='object'&&typeof o!=='function')||m.has(o)||d>5)return;m.set(o,p);if(typeof o==='function')return;
+    for(const k of Object.keys(o)){if(p[0]==='SLOTS'&&p.length===2)return;go(o[k],p.concat(k),d+1);}};
+  for(const k in T)go(T[k],[k],0);return RS_K=m;}
+function rsPack(root){const K=rsKnown(),ids=new Map(),out=[];RS_BAD=[];
+  const enc=(v,w)=>{if(v===undefined)return {u:1};if(v===null||typeof v==='boolean'||typeof v==='string')return v;
+    if(typeof v==='number')return Number.isFinite(v)?v:{n:String(v)};
+    if(K.has(v))return {k:K.get(v)};
+    if(typeof v==='function'){RS_BAD.push(w);return {u:1};}
+    if(typeof Node!=='undefined'&&v instanceof Node||typeof HTMLImageElement!=='undefined'&&v instanceof HTMLImageElement){RS_BAD.push(w);return null;}
+    if(ids.has(v))return {r:ids.get(v)};
+    const id=out.length;ids.set(v,id);out.push(null);
+    if(Array.isArray(v))out[id]=['a',v.map((x,i)=>enc(x,w+'[]'))];
+    else if(v instanceof Set)out[id]=['s',[...v].map(x=>enc(x,w+'{}'))];
+    else if(v instanceof Map)out[id]=['m',[...v].map(x=>[enc(x[0],w),enc(x[1],w)])];
+    else{const o={};for(const k of Object.keys(v))o[k]=enc(v[k],w+'.'+k);out[id]=['o',o];}
+    return {r:id};};
+  const r=enc(root,'G');return {r,out};}
+function rsUnpack(p){const T=rsTables(),objs=p.out.map(x=>x[0]==='a'?[]:x[0]==='s'?new Set():x[0]==='m'?new Map():{});
+  const dec=v=>{if(v===null||typeof v!=='object')return v;if('u'in v)return undefined;if('n'in v)return Number(v.n);if('r'in v)return objs[v.r];
+    let o=T;for(const k of v.k){o=o[k];if(o===undefined)throw new Error('표가 바뀜');}return o;};
+  p.out.forEach((x,i)=>{const o=objs[i];if(x[0]==='a')x[1].forEach(v=>o.push(dec(v)));else if(x[0]==='s')x[1].forEach(v=>o.add(dec(v)));
+    else if(x[0]==='m')x[1].forEach(v=>o.set(dec(v[0]),dec(v[1])));else for(const k in x[1])o[k]=dec(x[1][k]);});
+  return dec(p.r);}
+function rsState(){const g=Object.assign({},G);delete g.rng;return {g,tw:SLOTS.map(s=>s.tower),cn:CRAFT_N,x:globalThis.__x||null};}
+function rsSave(){try{if(!G||!G.started||G.over)return false;
+  const o={v:RS_VER,at:Date.now(),d:G.diff,c:G.doctrine,w:G.wave,s:G.rng&&G.rng.s,el:Date.now()-(G.t0||Date.now()),p:rsPack(rsState())};
+  localStorage.setItem(RS_KEY,JSON.stringify(o));return true;}catch(e){return false;}}
+function rsClear(){try{localStorage.removeItem(RS_KEY);}catch(_){}}
+function rsPeek(){try{const o=JSON.parse(localStorage.getItem(RS_KEY)||'null');return o&&o.v===RS_VER&&o.p&&DIFF[o.d]?o:null;}catch(_){return null;}}
+function rsHide(){try{if(!G||!G.started||G.over)return;if(!A3P)a3Pause(true);rsSave();}catch(_){}}
+// 저장해 둔 판을 되살린다. 되살리지 못하면 저장을 지우고 첫 화면에 그대로 둔다.
+function rsLoad(){const o=rsPeek();if(!o)return false;let st;
+  try{st=rsUnpack(o.p);if(!st||!st.g||!Array.isArray(st.tw)||st.tw.length!==SLOTS.length)throw 0;}catch(_){rsClear();showStart();return false;}
+  chosenDiff=o.d;chosenDoctrine=o.c||chosenDoctrine;try{m3Load(o.d);}catch(_){}
+  G=st.g;G.rng=mkRng(o.s);SLOTS.forEach((s,i)=>s.tower=st.tw[i]||null);CRAFT_N=st.cn||0;globalThis.__x=st.x||null;
+  G.t0=Date.now()-(o.el||0);G.aiming=false;G.sellAsk=null;G.speed=spdOpen(G.speed)?G.speed:1;
+  document.getElementById('overlay').classList.add('hidden');document.getElementById('overlay').classList.remove('lobbyOn');
+  try{document.getElementById('wispMenu').classList.add('hidden');}catch(_){}
+  for(const f of [recalcMods,renderOdds,renderWarn,renderGoals])try{f();}catch(_){}
+  G.invSig='x';G.opSig='';
+  // 고르던 창이 있으면 다시 띄운다
+  try{document.getElementById('overlay').classList.remove('hmOn');
+    const nv=document.getElementById('nav');nv.classList.toggle('hidden',!G.techOffer);if(G.techOffer)renderTech();
+    if(G.xf&&G.xf.offer)xfShow();
+    G.rewardPop=false;if(G._rpPaused){G.paused=false;G._rpPaused=false;}renderReward();}catch(_){}
+  updateUI();a3Pause(true);return true;}
+// 창을 닫거나 새로고침하면 저장해 두고, 저장이 안 되는 기기에서만 '중단'으로 기록
+try{window.addEventListener('pagehide',()=>{if(G&&G.started&&!G.over&&!rsSave()&&G.wave>=1)recSave('quit');});}catch(e){}
 function renderRecords(){const body=document.getElementById('recBody');if(!body)return;
   const a=recLoad(),sm=recSummary(a),cur=G&&G.diff?G.diff:chosenDiff;let h='';
   if(!a.length)h='<p class="recNote">아직 기록이 없어요. 한 판이 끝나면 여기에 쌓여요.</p>';
@@ -4565,7 +4679,7 @@ function skinPrep(im,name){try{
 (function(){
   // 27차: 새 그림(units2·zombies2) 먼저 · 못 불러오면 옛 그림으로 대신
   const load=(map,dir,key,file,old)=>{const im=new Image();
-    let tr=0,ok=0;const src='../../assets/'+dir+'2/'+encodeURIComponent(file||key)+'.webp';
+    let tr=0,ok=0;const src=dir==='units'?a3U3(key):'../../assets/'+dir+'2/'+encodeURIComponent(file||key)+'.webp';
     im.onload=()=>{ok=1;map[key]=im;};
     im.onerror=()=>{if(++tr<8)setTimeout(()=>{im.src=src+'?r='+tr;},Math.min(6000,700*tr));if(tr!==3)return;const o=new Image();o.onload=()=>{if(!ok)map[key]=dir==='units'?skinPrep(o,key):o;};o.src='../../assets/'+dir+'/'+encodeURIComponent(old||file||key)+'.png';};
     im.src=src;};
@@ -6338,7 +6452,7 @@ try{if(!(+A3S.sfx>0))sfxOn=false;}catch(_){}
 function a3SaveSet(){try{localStorage.setItem('zld4_a3set',JSON.stringify(A3S));}catch(_){}}
 function a3Out(){try{if(!AC)return null;if(!AC._a3g){const g=AC.createGain();g.connect(AC.destination);AC._a3g=g;}
   AC._a3g.gain.value=Math.max(0,Math.min(1,(+A3S.sfx||0)/100));return AC._a3g;}catch(_){return null;}}
-function a3Spd0(){try{const v=+A3S.spd;return SPEEDS.indexOf(v)>=0?v:1;}catch(_){return 1;}}
+function a3Spd0(){try{const v=+A3S.spd;return SPEEDS.indexOf(v)>=0&&spdOpen(v)?v:1;}catch(_){return 1;}}
 function a3CanVib(){try{return typeof navigator!=='undefined'&&typeof navigator.vibrate==='function';}catch(_){return false;}}
 // --- 일시정지 (기술 카드용 G.paused와 따로) ---
 let A3P=false,A3PZ='',A3SQ=null,A3UCS=null,A3MT=0;
@@ -6349,19 +6463,19 @@ function a3PzFill(){try{const $=id=>document.getElementById(id);
   const s=$('pzSfx');if(s)s.value=String(+A3S.sfx||0);const sv=$('pzSfxV');if(sv)sv.textContent=String(+A3S.sfx||0);
   const v=$('pzVib'),can=a3CanVib();if(v){v.textContent=!can?'없음':A3S.vib?'켜짐':'꺼짐';v.disabled=!can;if(v.classList)v.classList.toggle('on',can&&!!A3S.vib);}
   const vn=$('pzVibN');if(vn)vn.textContent=can?'':'이 기기는 진동이 없어요';
-  const sp=$('pzSpd');if(sp)sp.innerHTML=SPEEDS.map(x=>'<button type="button" class="'+(x===a3Spd0()?'on':'')+'" onclick="a3SetSpd('+x+')">'+x+'배</button>').join('');
+  const sp=$('pzSpd');if(sp)sp.innerHTML=SPEEDS.map(x=>'<button type="button" class="'+(x===a3Spd0()?'on':'')+(spdOpen(x)?'':' lock')+'" onclick="a3SetSpd('+x+')">'+x+'배'+(spdOpen(x)?'':' <small>유료</small>')+'</button>').join('');
   for(const k of ['re','ex']){const b=$(k==='re'?'pzRe':'pzEx');if(b&&b.classList)b.classList.toggle('ask',A3PZ===k);}
-  const m=$('pzMsg');if(m)m.textContent=A3PZ==='re'?'한 번 더 누르면 처음부터 다시 해요. 지금 판은 중단으로 기록돼요.':A3PZ==='ex'?'한 번 더 누르면 첫 화면으로 나가요. 지금 판은 중단으로 기록돼요.':'';}catch(_){}}
+  const m=$('pzMsg');if(m)m.textContent=A3PZ==='re'?'한 번 더 누르면 처음부터 다시 해요. 지금 판은 중단으로 기록돼요.':A3PZ==='ex'?'한 번 더 누르면 첫 화면으로 나가요. 이 판은 저장되고, 첫 화면에서 이어할 수 있어요.':'';}catch(_){}}
 function a3SetSfx(v){try{A3S.sfx=Math.max(0,Math.min(100,Math.round(+v||0)));sfxOn=A3S.sfx>0;
   try{localStorage.setItem('zld4_sfx',sfxOn?'1':'0');}catch(_){}a3SaveSet();initAudio();a3Out();
   const sv=document.getElementById('pzSfxV');if(sv)sv.textContent=String(A3S.sfx);}catch(_){}}
 function a3SfxTry(){try{if(sfxOn)tone(660,.07,'square',.05);}catch(_){}}
 function a3SetVib(){try{if(!a3CanVib())return;A3S.vib=!A3S.vib;a3SaveSet();if(A3S.vib)vib(40);a3PzFill();}catch(_){}}
-function a3SetSpd(x){try{if(SPEEDS.indexOf(+x)<0)return;A3S.spd=+x;a3SaveSet();a3PzFill();}catch(_){}}
+function a3SetSpd(x){try{if(SPEEDS.indexOf(+x)<0)return;if(!spdOpen(+x)){const m=document.getElementById('pzMsg');if(m)m.textContent='1.5배는 유료 기능이에요. 정식 출시 때 열려요.';return;}if(G)G.speed=+x;A3S.spd=+x;a3SaveSet();a3PzFill();}catch(_){}}
 function a3PzAsk(k){try{if(A3PZ!==k){A3PZ=k;a3PzFill();return;}
   A3PZ='';a3Pause(false);
   if(k==='re'){startGame();}
-  else if(k==='ex'){try{if(G&&G.started&&!G.over&&G.wave>=1)recSave('quit');}catch(_){}location.reload();}}catch(_){}}
+  else if(k==='ex'){rsSave();location.reload();}}catch(_){}}
 try{if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',function(e){try{
   if(e.key!=='Escape'&&e.key!=='Esc')return;
   if(A3SQ){e.preventDefault();a3SellNo();return;}
@@ -6844,7 +6958,7 @@ if(rp3Ok()){for(const id of ['summonBtn','barSummon']){const sb=document.getElem
     sb.addEventListener('contextmenu',e=>{e.preventDefault();});sb.addEventListener('selectstart',e=>{e.preventDefault();});
     sb.addEventListener('dragstart',e=>{e.preventDefault();});}
   window.addEventListener('blur',()=>{try{stopHoldSummon();}catch(_){}});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)try{stopHoldSummon();}catch(_){}});}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)try{stopHoldSummon();rsHide();}catch(_){}});}
 
 // --- ② 덱 추천 끄기 ---
 rpRecoHtml=function(){return '';};

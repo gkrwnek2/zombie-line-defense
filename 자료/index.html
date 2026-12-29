@@ -190,8 +190,8 @@ var ROLE_C={'기절':'#e0a526','감속':'#5f9ac8','광역':'#d6453a','보스':'#
 var PAL=['#e0a526','#5f9ac8','#d6453a','#9b7ec8','#5f9a86','#c46f9a','#8e9b3c','#e07a3a','#7f939c','#d4b24c'];
 function rc(r){if(ROLE_C[r])return ROLE_C[r];for(var k in ROLE_C)if(r.indexOf(k)>=0)return ROLE_C[k];var h=0;for(var i=0;i<r.length;i++)h=(h*31+r.charCodeAt(i))>>>0;return PAL[h%PAL.length];}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function src(n){return '../assets/units/'+encodeURIComponent(n)+'.png';}
-function ic(u,cls,w){var rg=(u.tier==='mythic'||u.tier==='apex'||u.tier==='hidden')?' rg':'';return u.img?'<img class="'+cls+rg+'" src="'+src(u.name)+'" alt="" width="'+w+'" height="'+w+'" loading="lazy" decoding="async">':'';}
+var NEWART=/[?&]new\b/.test(location.search);function src(n){return NEWART?'../assets/units3/'+encodeURIComponent({'특전여단':'특전사 대원','백두금강정찰':'군단 무인정찰대'}[n]||n)+'.webp':'../assets/units/'+encodeURIComponent(n)+'.png';}
+function ic(u,cls,w){var rg=(u.tier==='mythic'||u.tier==='apex'||u.tier==='hidden')?' rg':'';return (u.img||NEWART)?'<img onerror="this.remove()" class="'+cls+rg+'" src="'+src(u.name)+'" alt="" width="'+w+'" height="'+w+'" loading="lazy" decoding="async">':'';}
 function norm(s){return String(s).toLowerCase().replace(/[\s·\-]/g,'');}
 function pct(x){return Math.round(x*1000)/10+'%';}
 function goLink(j,cnt){var v=U[j];if(!v)return '';return '<a class="go" href="#u'+j+'" data-go="'+j+'">'+ic(v,'',30)+'<span>'+esc(v.name)+'</span></a>'+(cnt>1?'<span class="x2">×'+cnt+'</span>':'');}
