@@ -160,7 +160,9 @@
   .skList{margin-top:8px;border-top:1px solid #232b36;padding-top:6px;}
   .skList .skHead{font-size:11px;color:#9aa5b1;margin-bottom:3px;}
   .skList .skRow{font-size:12px;line-height:1.45;padding:3px 0 3px 9px;border-left:2px solid #6b7a3a;margin-bottom:3px;}
-  .skList .skRow b{color:#e3ec8c;font-weight:700;margin-right:6px;}
+  @media (max-height:420px){.ucSkL .skT:not(.kh):not(.km):not(.kp):not(.kn),.ucSkR .skT:not(.kh):not(.km):not(.kp):not(.kn){display:none}.ucSkL .skT,.ucSkR .skT{font-size:10px!important;padding:1px 3px!important;margin-left:3px!important}}
+.skT{font-style:normal;font-weight:700;font-size:11px;line-height:1;padding:2px 4px;margin-left:5px;border:1px solid #8b8f7c;border-radius:2px;color:#c9ccb8;white-space:nowrap}.skT.kh{color:#ff9f6e;border-color:#ff9f6e}.skT.km{color:#79c0ff;border-color:#79c0ff}.skT.kp{color:#f2cc60;border-color:#f2cc60}
+.skList .skRow b{color:#e3ec8c;font-weight:700;margin-right:6px;}
   .skList .skRow span{color:#c9d1d9;}
   .craft .info{flex:1; min-width:0; line-height:1.4;} .craft .rcp{color:var(--dim); font-size:12px;}
   .craft button{flex:0 0 auto; min-width:78px; min-height:44px; padding:8px 12px; font-size:15px; font-family:var(--f-head); font-weight:800; letter-spacing:.5px; background:linear-gradient(180deg,#8367ad,#624b86);}
@@ -4346,8 +4348,11 @@ function updateSkq(dt){const q=G.skq;if(!q||!q.length)return;
     if(b.st)b.st.dmg+=Math.max(0,h-G.enemies.reduce((a,e)=>a+e.hp,0));}
 }
 function skillBadge(n){const k=(SKILLS[n]||[]).length;return k?`<span class="skBadge" title="등급 스킬 ${k}개">스킬 ${k}</span>`:'';}
+/* 40차: 스킬마다 피해 종류 이름표 */
+function skKind(s,n){if(['burn','poison','field'].includes(s.fx))return ['고정 피해','p'];if(['rally','gold'].includes(s.fx)||!(s.k||s.mp||s.cp||s.th))return ['보조','n'];const d=(U[n]||{}).dt;return d==='magic'?['마법 피해','m']:d==='pierce'?['고정 피해','p']:['물리 피해','h'];}
+function skTag(s,n){const k=skKind(s,n);return '<i class="skT">스킬</i><i class="skT k'+k[1]+'">'+k[0]+'</i>';}
 function skillListHtml(n){const L=SKILLS[n];if(!L||!L.length)return '';
-  return `<div class="skList"><div class="skHead">등급 스킬 ${L.length}개</div>`+L.map(s=>`<div class="skRow"><b>${s.nm}</b><span>${skillText(s)}</span></div>`).join('')+'</div>';}
+  return `<div class="skList"><div class="skHead">등급 스킬 ${L.length}개</div>`+L.map(s=>`<div class="skRow"><b>${s.nm}${skTag(s,n)}</b><span>${skillText(s)}</span></div>`).join('')+'</div>';}
 // 설명 문장(쉬운 말) — 선택창·도감에서 사용
 function skAreaWord(r){return r>=100?'넓은 범위':r>=70?'보통 범위':'좁은 범위';}
 function skillText(s){
@@ -6628,7 +6633,7 @@ function renderBook(){const body=document.getElementById('bookBody');if(!body)re
 function a3UcSkill(){const t=G&&G.selected&&G.selected.tower;A3UCS=(t&&A3UCS!==t)?t:null;unitCardFill();}
 function a3SkHtml(n){let L=[];try{L=(typeof SKILLS!=='undefined'&&SKILLS[n])||[];}catch(_){L=[];}
   if(!L.length)return '<p class="ucEnd">스킬 없음</p>';
-  return '<div class="ucSkL">'+L.map(s=>'<div class="ucSkR"><b>'+s.nm+'</b><span>'+skillText(s)+'</span></div>').join('')+'</div>';}
+  return '<div class="ucSkL">'+L.map(s=>'<div class="ucSkR"><b>'+s.nm+skTag(s,n)+'</b><span>'+skillText(s)+'</span></div>').join('')+'</div>';}
 // --- 판매 확인 창: 판매 버튼을 한 번 더 눌러도 바로 팔리지 않게 화면 가운데에서 한 번 더 묻기 ---
 function a3Jo(w){const c=String(w).charCodeAt(String(w).length-1)-0xAC00;return (c>=0&&c<11172)?(c%28?'을':'를'):'을(를)';}
 function a3SellAsk(){try{const t=G&&G.selected&&G.selected.tower;if(!t||t.locked||!G.started||G.over)return;A3SQ=t;
