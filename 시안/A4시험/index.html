@@ -1361,9 +1361,9 @@
 #overlay #hm .one{left:0;top:0;width:60.6%;height:100%;clip-path:polygon(0 0,100% 0,84% 100%,0 100%);color:var(--c1)}
 #hm .one img{object-position:20% 6%}
 #hm .one span{left:max(calc(var(--k)*18),env(safe-area-inset-left));bottom:calc(var(--k)*20)}#hm .one b{font-size:calc(var(--k)*75)}
-#overlay #hm .two{left:56.4%;top:0;width:43.6%;height:51.5%;clip-path:polygon(11.2% 0,100% 0,100% 82%,0 100%);color:var(--c2)}
+#overlay #hm .two{left:55.9%;top:0;width:44.1%;height:51.5%;clip-path:polygon(11.34% 0,100% 0,100% 82%,0 100%);color:var(--c2)}
 #hm .two img{object-position:0 0}#hm .two span{left:12.5%;top:5%}#hm .two b{font-size:calc(var(--k)*40)}
-#overlay #hm .vs{left:51.6%;top:43.4%;width:48.4%;height:56.6%;clip-path:polygon(9.6% 16.6%,100% 0,100% 100%,0 100%);color:var(--c3)}
+#overlay #hm .vs{left:51.2%;top:42.9%;width:48.8%;height:57.1%;clip-path:polygon(9.49% 16.46%,100% 0,100% 100%,0 100%);color:var(--c3)}
 #hm .vs img{object-position:0 60%}#hm .vs span{left:9.5%;bottom:7%}#hm .vs b{font-size:calc(var(--k)*45)}
 #overlay #hm .hGo{position:absolute;left:max(calc(var(--k)*205),calc(env(safe-area-inset-left) + var(--k)*188));top:2px;height:46px;display:flex;align-items:center;gap:9px;padding:0 calc(var(--k)*14);background:var(--red);color:#fff8ea;white-space:nowrap}
 #hm .hGo b{font-size:max(20px,calc(var(--k)*24));line-height:1.1}#hm .hGo small{font-weight:600;font-size:max(13px,calc(var(--k)*14))}
@@ -1522,7 +1522,7 @@
       <div id="bookInner">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
           <h2 style="margin:0;font-size:20px;">도감</h2>
-          <a class="linkBtn refLink" id="refLinkBook" href="../../자료/?new" target="_blank" rel="noopener">전체 도감 보기</a>
+          <a class="linkBtn refLink" id="refLinkBook" href="../../자료/덱도감/?deck=army" target="_blank" rel="noopener">전체 도감 보기</a>
           <button onclick="closeBook()" style="background:#30363d;font-size:13px;padding:6px 12px;">닫기</button>
         </div>
         <div id="bookBody"></div>
@@ -3297,20 +3297,21 @@ function hmSay(t){const s=document.querySelector('#hm .hSay');if(!s)return;s.tex
 function hmPick(d){chosenDiff=d;m3Load(d);HM_SH='';showOps();}
 function hmVib(){a3SetVib();showStart();}
 function hmAuto(){a3SetAuto();showStart();}
+const DECK_HOME={one:'onek',two:'twok',vs:'vsk',dir:'../../assets/home/'}; // 덱마다 이 줄만 바꾸면 세 장이 함께 바뀐다
 function showStart(){
   const ov=document.getElementById('overlay');ov.classList.remove('hidden');ov.classList.add('lobbyOn','hmOn');
-  const sv=rsPeek(),n=recCount(),nt=hmNight(),M=metaLoad(),im='../../assets/home/';
+  const sv=rsPeek(),n=recCount(),nt=hmNight(),M=metaLoad(),im=DECK_HOME.dir;
   const lv=Object.keys(DIFF).map(d=>`<button class="${d===chosenDiff?'on':''}" onclick="hmPick('${d}')"><b>${d}</b><small>최고 ${getBest(d)}</small></button>`).join('');
   const can=a3CanVib();
   ov.innerHTML=`<div id="hm" class="${nt?'night':''}">
     <div class="hPan">
-      <button class="md one" onclick="hmOpen('lv')"><img src="${im}onek.webp" alt=""><span><b>싱글</b><small>혼자서 30웨이브 막기</small></span></button>
-      <button class="md two" onclick="hmSay('팀전은 준비 중이에요')"><img src="${im}two.webp" alt=""><span><b>팀전</b><small>함께 막기<br>준비 중</small></span></button>
-      <button class="md vs" onclick="hmSay('대전은 준비 중이에요')"><img src="${im}vs.webp" alt=""><span><b>대전</b><small>겨루기<br>준비 중</small></span></button>
+      <button class="md one" onclick="hmOpen('lv')"><img src="${im}${DECK_HOME.one}.webp" alt=""><span><b>싱글</b><small>혼자서 30웨이브 막기</small></span></button>
+      <button class="md two" onclick="hmSay('팀전은 준비 중이에요')"><img src="${im}${DECK_HOME.two}.webp" alt=""><span><b>팀전</b><small>함께 막기<br>준비 중</small></span></button>
+      <button class="md vs" onclick="hmSay('대전은 준비 중이에요')"><img src="${im}${DECK_HOME.vs}.webp" alt=""><span><b>대전</b><small>겨루기<br>준비 중</small></span></button>
     </div>
     ${sv?`<button class="hGo" onclick="rsLoad()"><b>이어하기</b><small>${sv.d} · ${sv.w}웨이브</small></button>`:''}
     <div class="hTop"><h1>좀비 라인 디펜스</h1><div class="hMenu">
-      <button onclick="openMeta()">영구 기술${metaCanBuy()?'<i></i>':''}</button><a id="refLinkStart" href="../../자료/?new" target="_blank" rel="noopener">도감</a><button onclick="openRecords()">내 기록</button><button onclick="hmOpen('set')">설정</button></div></div>
+      <button onclick="openMeta()">영구 기술${metaCanBuy()?'<i></i>':''}</button><a id="refLinkStart" href="../../자료/덱도감/?deck=army" target="_blank" rel="noopener">도감</a><button onclick="openRecords()">내 기록</button><button onclick="hmOpen('set')">설정</button></div></div>
     <div class="hSh${HM_SH==='lv'?' on':''}"><div class="hRow"><span>${sv?'새로 시작하면 저장된 판은 지워져요':'난이도를 고르세요'}</span><span style="display:flex"><button onclick="metaToggle()">영구 기술 사용<u>${M.on?'켬':'끔'}</u></button><button onclick="hmOpen('')">닫기</button></span></div><div class="hLv" id="diffGrid">${lv}</div></div>
     <div class="hSh${HM_SH==='set'?' on':''}"><div class="hRow"><span>설정</span><button onclick="hmOpen('')">닫기</button></div>
       <div class="hRow"><span>효과음</span><input type="range" min="0" max="100" step="5" value="${+A3S.sfx||0}" aria-label="효과음 크기" oninput="a3SetSfx(this.value)" onchange="a3SfxTry()"></div>
@@ -4824,8 +4825,8 @@ function vPadOut(g,x,y,R){g.fillStyle='rgba(12,10,6,.55)';g.beginPath();g.arc(x,
 const MAPL={c:null,key:''};
 // 28차 배치칸: 콘크리트 마당에 칠한 주차선처럼 옅은 칸 + 네 모서리 흰 꺾쇠
 function vPad3(g,x,y){const hw=PAD_H-1.2,hh=PAD_Y-1.2,k=7,kx=k/A3XS;g.fillStyle='rgba(40,38,26,.10)';g.fillRect(x-hw,y-hh,hw*2,hh*2);
-  g.strokeStyle='rgba(52,48,32,.30)';g.lineWidth=.8;g.strokeRect(x-hw,y-hh,hw*2,hh*2);
-  g.strokeStyle='rgba(255,252,236,.80)';g.lineWidth=1.5;g.beginPath();for(const a of [-1,1])for(const b of [-1,1]){g.moveTo(x+a*(hw-kx),y+b*hh);g.lineTo(x+a*hw,y+b*hh);g.lineTo(x+a*hw,y+b*(hh-k));}g.stroke();}
+  g.strokeStyle='rgba(52,48,32,.16)';g.lineWidth=.8;g.strokeRect(x-hw,y-hh,hw*2,hh*2);
+}
 function vBuildMap3(){const c=mkCv(Math.round(W*VK*A3XS),H*VK),g=c.getContext('2d');m3Paint(g,380*VK*A3XS,0,VK,c.width,c.height);g.setTransform(VK*A3XS,0,0,VK,0,0);const R=vRand(20260924);
   let per=0;for(let i=0;i<PATH.length;i++){const a=PATH[i],b=PATH[(i+1)%PATH.length];per+=Math.hypot(b.x-a.x,b.y-a.y);}
   // 길을 살짝 밝게(좀비가 어두운 바닥에 묻히지 않게) + 양 끝 흰 차선
@@ -5088,7 +5089,7 @@ function drawSlotCell(c,hi){ctx.save();ctx.translate(c.x,c.y);ctx.scale(1,PAD_SY
 function drawSlotCell0(c,hi){const dragging=drag&&drag.moved,h=PAD_H+1;
   if(hi){const pl=.5+.5*Math.sin(vNow()*.012);ctx.fillStyle='rgba(160,190,80,.2)';ctx.fillRect(c.x-h,c.y-h,h*2,h*2);ctx.strokeStyle='#cfe07a';ctx.lineWidth=2;vBrk(ctx,c.x,c.y,h+pl*2,7);}
   else if(_comboSet){const nm=cellName(c);if(nm&&_comboSet.has(nm)){const pl=.5+.5*Math.sin(vNow()*.008+c.i);ctx.strokeStyle='rgba(242,184,64,'+(.5+.5*pl).toFixed(2)+')';ctx.lineWidth=2.2;vBrk(ctx,c.x,c.y,h+1,9);}}
-  else if(dragging&&!cellTop(c)){ctx.fillStyle='rgba(207,224,122,.4)';ctx.beginPath();ctx.arc(c.x,c.y,2,0,TAU);ctx.fill();}}
+  else if(dragging&&!cellTop(c)){ctx.fillStyle='rgba(235,240,210,.13)';ctx.fillRect(c.x-h+2,c.y-h+2,h*2-4,h*2-4);}}
 // A3 조합 모드: 지금 만들 수 있는 조합의 재료 이름들
 function comboNames(){const set=new Set();try{const inv=inventory();
   for(const r in RECIPE){if((isSecret(r)&&!secretKnown(r))||(typeof GHOST!=='undefined'&&r===GHOST))continue;const need=needCount(recipeFor(r,inv));
