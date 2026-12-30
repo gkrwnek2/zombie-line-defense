@@ -1676,8 +1676,8 @@
       <summary>상성 빠른표</summary>
       <div style="font-size:12.5px;color:#a9b3bf;line-height:1.7;">
         <b style="color:#ff9f6e">총격대</b> · <b style="color:#79c0ff">포격대</b> · <b style="color:#f2cc60">저격대</b><br>
-        <span id="xCrkTip" class="hidden">방어력 = 총격을 막음 · 맷집 = 포격을 막음 · 저격은 둘 다 무시<br>포격이 갑옷에 금을 내요. 세 번 모이면 4초 동안 갑옷이 깨져 총격과 포격이 잘 들어요.<br>갑옷이 깨진 보스는 포격에 40% 더 다쳐요.<br></span>
-        강시·방패병(단단함)=<b style="color:#79c0ff">포격대</b> 또는 총격대+<b style="color:#f0955e">방어력 깎기</b> / 치유체(맷집)=<b style="color:#ff9f6e">총격대</b> 또는 <b style="color:#f2cc60">저격대</b> / 철갑귀·보스=<b style="color:#f2cc60">저격대</b><br>
+        <span id="xCrkTip" class="hidden">방어력 = 총격을 막음 · 마법 저항 = 포격을 막음 · 저격은 둘 다 무시<br>포격이 갑옷에 금을 내요. 세 번 모이면 4초 동안 갑옷이 깨져 총격과 포격이 잘 들어요.<br>갑옷이 깨진 보스는 포격에 40% 더 다쳐요.<br></span>
+        강시·방패병(단단함)=<b style="color:#79c0ff">포격대</b> 또는 총격대+<b style="color:#f0955e">방어력 깎기</b> / 치유체(마법 저항)=<b style="color:#ff9f6e">총격대</b> 또는 <b style="color:#f2cc60">저격대</b> / 철갑귀·보스=<b style="color:#f2cc60">저격대</b><br>
         괴성꾼 = 주변 좀비를 광분(빨라짐)시킴 → 기절·감속으로 대응 · 1~10웨이브는 방어력 0</div>
     </details>
     <details class="card fold" data-k="log">
@@ -1762,17 +1762,17 @@ const TIER_ORDER=['common','uncommon','special','rare','legend','mythic','apex',
 // S34 정렬·판매가용 등급 위치: 원수는 부사관과 장교 사이(4.5), 폐기물은 맨 아래
 function tIdx(t){if(t==='hidden')return 5.5;if(t==='lab')return 4.5;if(t==='secret')return 7.5;const i=TIER_ORDER.indexOf(t);return i>=0?i:-1;}
 
-// 피해 종류: phys(총격대·방어력 영향) magic(포격대·맷집 영향) pierce(저격대)
+// 피해 종류: phys(총격대·방어력 영향) magic(포격대·마법 저항 영향) pierce(저격대)
 const DT_NAME={phys:'총격대',magic:'포격대',pierce:'저격대'};
-// S35 수치 방어력(원랜디·워크래프트3 방식): 좀비마다 방어력(armor)·맷집(mres) 숫자를 가짐
+// S35 수치 방어력(원랜디·워크래프트3 방식): 좀비마다 방어력(armor)·마법 저항(mres) 숫자를 가짐
 // 받는 피해 배율 = 1/(1+0.06×A) (A=방어력). 깎여서 음수가 되면 2−0.94^(−A) (최대 2배까지 더 아픔)
-// 총격대=방어력, 포격대=맷집, 저격대=항상 1.0. 방어력 깎기·방어력 깎기는 방어력 "점수"를 빼는 방식(합계 최대 FULL_BRK)
+// 총격대=방어력, 포격대=마법 저항, 저격대=항상 1.0. 방어력 깎기·방어력 깎기는 방어력 "점수"를 빼는 방식(합계 최대 FULL_BRK)
 const ARM_K=0.06,FULL_BRK=223; // FULL_BRK = 풀깎(깎기 최대 합계) — 신 난이도 막판 보스 방어력과 맞춤
 function armorMul(A){A=+A;if(!(A===A))A=0;return A>=0?1/(1+ARM_K*A):2-Math.pow(1-ARM_K,-A);}
 function numArm(v){return typeof v==='number'?v:0;}
 function xHalf(a){return a>0&&G&&G.xoU>G.t&&G.xoK==="기술개발"?a*Math.max(0,1-.5*XC.orderMul):a;} // 약점 분석
 function effArm(e){return xHalf(numArm(e.armor)-brkOf(e));}   // 깎인 뒤 방어력
-function effMres(e){return xHalf(numArm(e.mres)-mbrkOf(e)-(e.crkT>G.t?e.crkCut:0));}  // 깎인 뒤 맷집
+function effMres(e){return xHalf(numArm(e.mres)-mbrkOf(e)-(e.crkT>G.t?e.crkCut:0));}  // 깎인 뒤 마법 저항
 // 종류별 "단단함" 판단(미리보기·패배 진단용): 방어 성향이 0.8 이상이면 단단한 편
 function armorHi(z){return (z.armP||0)>=0.8;}
 function mresHi(z){return (z.mresP||0)>=0.8;}
@@ -1943,7 +1943,7 @@ const SKD={
   '장갑 파쇄':['count',15,'shred',{r:70,v:30}],
   '장갑 파쇄Ⅱ':['count',12,'shred',{r:90,v:40}],
   '약점 폭로':['count',12,'shred',{r:80,v:45,m:1}],
-  // S34 방어력 깎기 스킬(m:1 = 맷집 약화) · 원수·유령 전용
+  // S34 방어력 깎기 스킬(m:1 = 저항 약화) · 원수·유령 전용
   '전자기 교란':['count',10,'shred',{r:90,v:40,m:1}],
   '전술핵 투하':['hit',0.10,'bomb',{r:150,k:4,nuke:1}],
   '방사능 낙진':['count',10,'poison',{r:110,k:0.18,dur:5000,n:3}], // 13차: 불 → 독구름
@@ -2085,9 +2085,9 @@ const SKILLS_BY={
 };
 // ===== 역할안 R1 (2026-10-17 승인) — 유닛마다 주 역할 하나 · 0 = 그 효과 없앰 =====
 const ROLE_PLAN_R1={"해군특임대":{"r":"stun","set":{"dmg":180,"splash":30,"stun":900,"bossBonus":1.5,"execute":0},"sk":[["저격 일격","강습 섬광탄"]]},"천왕봉급 상륙함":{"r":"stun","set":{"dmg":230,"splash":70,"stun":500}},"무인잠수정대":{"r":"slow","set":{"dmg":170,"splash":50,"slow":0.6,"slowDur":1500,"armBrk":0}},"127mm 함포함":{"r":"slow","set":{"dmg":150,"splash":65,"slow":0.7,"dot":{"dps":80,"dur":2500}},"sk":[["파편 탄막","연막 제압"]]},"이순신급 구축함":{"r":"brk","set":{"dmg":340,"splash":55,"armBrk":50,"bossBonus":0}},"홍상어 호위함":{"r":"brk","set":{"dmg":420,"armBrk":70,"maxHpPct":0.015,"bossBonus":1.3},"sk":[["관통 탄두","장갑 파쇄"]]},"충남급 호위함":{"r":"mbrk","set":{"dmg":210,"splash":70,"mBrk":55}},"MH-60R 시호크":{"r":"mbrk","set":{"dmg":150,"splash":30,"mBrk":65,"curHpPct":0},"sk":[["약점 저격","전자기 교란"]]},"소양급 군수지원함":{"r":"sup","set":{"dmg":100,"buff":{"dmg":1.3,"as":1.3}}},"P-3C 해상초계기":{"r":"sup","set":{"dmg":100,"range":280,"buff":0}},"윤영하급 고속함":{"r":"aoe","set":{"dmg":270,"splash":110,"maxHpPct":0.02,"mBrk":0}},"유도탄기동전대":{"r":"aoe","set":{"dmg":320,"splash":55,"stun":0,"bossBonus":0},"sk":[["탄도탄 정밀타격","자탄 살포"]]},"해성 유도탄함":{"r":"aoe","set":{"dmg":650,"splash":95,"maxHpPct":0.02,"bossBonus":0}},"안창호급 잠수함":{"r":"boss","set":{"dmg":1150,"splash":0,"bossBonus":2},"sk":[["충격파 탄두","탄도탄 정밀타격"]]},"동해급 초계함":{"r":"boss","set":{"dmg":400,"bossBonus":1.8,"curHpPct":0.04}},"레이저함":{"r":"stun","set":{"dmg":320,"stun":700,"dot":{"dps":60,"dur":2000},"bossBonus":0},"sk":[["레이저 소각","섬광 교란Ⅱ"]]},"무인전력전단":{"r":"slow","set":{"dmg":260,"splash":60,"slow":0.5,"slowDur":2000,"stun":0,"armBrk":0},"sk":[["드론 전술 연동","연막 제압"]]},"해상헬기편대":{"r":"brk","set":{"dmg":380,"armBrk":75}},"세종대왕급 이지스함":{"r":"mbrk","set":{"dmg":1300,"curHpPct":0.03,"mBrk":70},"sk":[["충격파 탄두","약점 폭로"]]},"무인수상정전대":{"r":"sup","set":{"dmg":340,"buff":{"dmg":1.15,"as":1.15},"debuff":1.1,"armBrk":25,"mBrk":25,"slow":0.85,"stun":0,"maxHpPct":0},"sk":[["편대 집중 폭격","드론 전술 연동"]]},"호위함전대":{"r":"aoe","set":{"dmg":980,"splash":130,"stun":0,"mBrk":0},"sk":[["충격파 탄두Ⅱ","다연장 로켓 세례"]]},"방공함전대":{"r":"aoe","set":{"dmg":380,"cd":400,"splash":60,"curHpPct":0,"slow":0},"sk":[["약점 저격Ⅱ","파편 탄막"]]},"전략잠수함":{"r":"boss","set":{"dmg":3000,"splash":80,"stun":0,"bossBonus":2},"sk":[["충격파 탄두Ⅱ","탄도탄 정밀타격Ⅱ"]]},"해상항공전단":{"r":"boss","set":{"dmg":720,"bossBonus":2.2,"curHpPct":0.05}},"상륙기동전단":{"r":"stun","set":{"dmg":1200,"splash":60,"stun":1000,"bossBonus":1.5,"execute":0},"sk":[["저격 일격","섬광 교란Ⅱ"]]},"화생방방호사령부":{"r":"slow","set":{"dmg":800,"slow":0.5,"slowDur":2500,"dot":{"dps":500,"dur":3000}}},"기동함대":{"r":"brk","set":{"dmg":900,"armBrk":100,"buff":0,"stun":0},"sk":[["기갑 독려","철갑탄 일제사격"],["기갑 돌파","철갑 연사"]]},"무인함대":{"r":"mbrk","set":{"dmg":1300,"mBrk":100,"slow":0,"stun":0,"maxHpPct":0},"sk":[["전파 교란Ⅲ","전자기 교란"]]},"해군작전사령부":{"r":"sup","set":{"dmg":800,"buff":{"dmg":1.45,"as":1.35},"armBrk":0},"sk":[["장갑 파쇄Ⅱ","기갑 독려"]]},"해상정찰비행대":{"r":"sup","set":{"dmg":900,"debuff":1.2,"armBrk":30,"mBrk":30,"slow":0.85}},"이지스기동함대":{"r":"boss","set":{"dmg":2600,"splash":70,"bossBonus":2,"mBrk":0,"stun":0},"sk":[["충격파 탄두Ⅲ","탄도탄 정밀타격Ⅲ"]]},"국군통수권":{"r":"sup","keep":1},"해군정보단":{"r":"boss","keep":1},"심해-Ω":{"r":"aoe","keep":1},"코드네임 심해":{"r":"mbrk","keep":1}};
-const ROLE_NAME_R1={stun:'기절',slow:'감속',brk:'방어력 깎기',mbrk:'방어력 깎기',sup:'강화',aoe:'광역',boss:'보스'};
+const ROLE_NAME_R1={stun:'기절',slow:'감속',brk:'방어력 깎기',mbrk:'저항 깎기',sup:'강화',aoe:'광역',boss:'보스'};
 function rpRoles(u){const s=[];if(u.stun)s.push('기절');if(u.slow)s.push('감속');if(u.armBrk)s.push('방어력 깎기');
-  if(u.debuff)s.push('증폭');if(u.buff)s.push('강화');if((u.bossBonus||0)>=1.5)s.push('보스');if(u.maxHpPct)s.push('최대%');if(u.curHpPct)s.push('현재%');
+  if(u.debuff)s.push('증폭');if(u.buff)s.push('강화');if((u.bossBonus||0)>=1.5)s.push('보스');if(u.maxHpPct)s.push('최대%');if(u.curHpPct)s.push('현재%');if(u.lostHpPct)s.push('잃은%');
   if(u.execute)s.push('처형');if(u.dot)s.push('지속');if((u.splash||0)>=70)s.push('광역');return s;}
 (function(){const miss=[];
   for(const n in ROLE_PLAN_R1){const p=ROLE_PLAN_R1[n],u=U[n];if(!u)continue; // 화생방방호사령부처럼 아직 없는 유닛은 건너뜀
@@ -2102,7 +2102,7 @@ function rpRoles(u){const s=[];if(u.stun)s.push('기절');if(u.slow)s.push('감�
 // 지운 효과·줄어든 스킬만큼 공격력을 올려 전체 힘은 그대로(정확한 값은 시뮬에서 다시 맞춤)
 const ROLE_PLAN_V2={"이순신급 구축함":{"p":"brk","v":50,"sk":["전차포 일제사격","정밀 유도 일격"]},"윤영하급 고속함":{"p":"slow","v":{"mul":0.8,"dur":1500},"sk":["다연장 로켓 세례","관통 탄두"]},"MH-60R 시호크":{"p":"mbrk","v":65,"sk":["헬파이어 일제사격","연쇄 유도탄"]},"해군특임대":{"p":"stun","v":{"every":3000,"ms":500},"sk":["저격 일격","소탕 작전"]},"안창호급 잠수함":{"p":"boss","v":2,"sk":["탄도탄 정밀타격Ⅱ","포병 집중사격"]},"소양급 군수지원함":{"p":"buff","v":{"dmg":1.3,"as":1.15},"sk":["전차포 일제사격","약점 저격"]},"무인잠수정대":{"p":"slow","v":{"mul":0.6,"dur":1500},"sk":["자폭 드론 투하","드론 연쇄 돌입"]},"유도탄기동전대":{"p":"maxpct","v":0.015,"sk":["미사일 일제사격","관통 탄두Ⅱ"]},"천왕봉급 상륙함":{"p":"stun","v":{"every":3000,"ms":400},"sk":["천산 포격","정밀 유도 일격"]},"홍상어 호위함":{"p":"brk","v":60,"sk":["약점 저격Ⅱ","파편 탄막"]},"충남급 호위함":{"p":"mbrk","v":55,"sk":["포병 집중사격","자탄 살포"]},"127mm 함포함":{"p":"dot","v":{"dps":20,"dur":3500,"ps":1},"sk":["독가스 포탄","포병 일제사격"]},"P-3C 해상초계기":{"p":"buff","v":{"dmg":1,"as":1.3},"sk":["정밀 폭격 유도","약점 저격"]},"해성 유도탄함":{"p":"dotAmp","v":0.25,"sk":["소이 로켓 세례","탄도탄 정밀타격"]},"동해급 초계함":{"p":"boss","v":1.8,"sk":["약점 저격Ⅱ","전차포 일제사격"]},"전략잠수함":{"p":"boss","v":2.2,"sk":["탄도탄 정밀타격Ⅱ","자탄 살포"]},"레이저함":{"p":"stun","v":{"every":3000,"ms":500},"sk":["연쇄 레이저","레이저 소각"]},"무인전력전단":{"p":"slow","v":{"mul":0.5,"dur":2000},"sk":["자폭 드론 편대","드론 연쇄 돌입"]},"세종대왕급 이지스함":{"p":"mbrk","v":70,"sk":["집속탄 세례","약점 저격Ⅱ"]},"해상헬기편대":{"p":"brk","v":75,"sk":["공대지 로켓 세례","저격 일격"]},"무인수상정전대":{"p":"buff","v":{"dmg":1.1,"as":1.25},"sk":["연쇄 유도탄","편대 집중 폭격"]},"해상항공전단":{"p":"exec","v":0.15,"sk":["암살 저격","헬파이어 일제사격"]},"호위함전대":{"p":"dot","v":{"dps":260,"dur":3000},"sk":["다연장 로켓 세례","포병 일제사격"]},"방공함전대":{"p":"amp","v":1.15,"sk":["파편 탄막","미사일 일제사격"]},"기동함대":{"p":"brk","v":100,"sk":["집속탄 세례","정시 포격"]},"상륙기동전단":{"p":"stun","v":{"every":2500,"ms":700},"sk":["소탕 작전Ⅱ","저격 일격"]},"해상정찰비행대":{"p":"slow","v":{"mul":0.65,"dur":2000},"sk":["정밀 폭격 유도","드론 연쇄 돌입"]},"무인함대":{"p":"mbrk","v":100,"sk":["자폭 드론 군집","드론 포위망"]},"해군작전사령부":{"p":"buff","v":{"dmg":1.45,"as":1.35},"sk":["합동 화력 집중","정시 집중타격"]},"이지스기동함대":{"p":"dotAmp","v":0.4,"sk":["궤도 소이탄","탄도탄 정밀타격Ⅲ"]},"국군통수권":{"p":"buff","v":{"dmg":1.25,"as":1.25},"sk":["다연장 로켓 세례","합동 화력 집중"]},"해군정보단":{"p":"exec","v":0.2,"sk":["암살 저격","제거 명령"]},"심해-Ω":{"p":"stun","v":{"every":3000,"ms":1000},"sk":["현무 궤도 포격","탄도탄 정밀타격Ⅲ"]},"코드네임 심해":{"p":"dot","v":{"dps":240,"dur":5000,"ps":1},"sk":["전술핵 투하","방사능 낙진"]},"심해정찰대":{"p":"amp","v":1.2,"sk":["그림자 소탕","저격 일격"]},"전자전함대":{"p":"slow","v":{"mul":0.75,"dur":1500},"sk":["전격 연쇄","전자기 펄스"]},"스텔스 잠수조":{"p":"maxpct","v":0.03,"sk":["은밀 저격","관통 탄두Ⅱ"]},"자폭무인정팀":{"p":"dotAmp","v":0.25,"sk":["자폭 드론 군집","열압력 폭격"]},"섬광 침투조":{"p":"stun","keep":1},"연막 차장정":{"p":"slow","keep":1,"drop":["dot"]},"어뢰 매복정":{"p":"brk","keep":1},"해상 지휘소":{"p":"buff","keep":1},"81mm 박격포정":{"p":"mbrk","keep":1}};
 const RP2_COMP={"w":{"stun":0.08,"slow":0.05,"armBrk":0.05,"mBrk":0.05,"buff":0.08,"debuff":0.06,"dot":0.05,"execute":0.05,"bossBonus":0.04,"maxHpPct":0.06,"curHpPct":0.05},"stunEvery":0.04,"perSkill":0.04,"cap":0.35};
-const RP2_BRK="방어력 깎기",RP2_MBRK="방어력 깎기";
+const RP2_BRK="방어력 깎기",RP2_MBRK="저항 깎기";
 Object.assign(SKD,{"연쇄 유도탄":["count",8,"chain",{"jumps":4,"k":0.7,"r":90}],"드론 연쇄 돌입":["count",10,"chain",{"jumps":5,"k":0.6,"r":80}],"연쇄 레이저":["count",6,"chain",{"jumps":4,"k":0.6,"r":90}],"전격 연쇄":["count",6,"chain",{"jumps":5,"k":0.6,"r":100}],"전자기 펄스":["count",10,"bomb",{"r":90,"k":1}],"정시 포격":["time",6,"bomb",{"r":100,"k":2}],"정시 집중타격":["time",5,"snipe",{"k":3,"bp":true}],"궤도 소이탄":["count",8,"burn",{"r":110,"k":0.5,"dur":3000}],"독가스 포탄":["count",12,"poison",{"r":60,"k":0.17,"dur":4500,"n":2}]});
 Object.assign(SKILL_N,{legend:2,mythic:2,apex:2,hidden:2,secret:2});
 const RP2_NAME={stun:'기절',slow:'감속',brk:RP2_BRK,mbrk:RP2_MBRK,buff:'강화',amp:'증폭',dot:'지속',dotAmp:'지속 강화',exec:'처형',boss:'보스',maxpct:'최대%'};
@@ -2145,8 +2145,8 @@ function rpChain(t,u,s,target,dmg,transport,st){const hit=new Set();let cur=targ
     px=cur.x;py=cur.y;skDmg(cur,dmg*s.k*Math.pow(0.8,j),u,t,transport);
     let nx=null,bd=s.r||90;for(const e of G.enemies){if(hit.has(e))continue;const d=Math.hypot(e.x-px,e.y-py);if(d<=bd){bd=d;nx=e;}}cur=nx;}
   st.dmg+=Math.max(0,h-G.enemies.reduce((a,e)=>a+e.hp,0));}
-// 13차: 방어력 깎기 없앰 → 같은 크기의 방어력 깎기(armBrk)로 (나중에 맷집용 깎기를 따로 만들 때: mBrkWas·rpWas·mWas 표시된 곳을 되돌림)
-(function(){if(RP2_BRK!=='방어력 깎기')return; // 공개판만
+// 13차: 방어력 깎기 없앰 → 같은 크기의 방어력 깎기(armBrk)로 (나중에 마법 저항용 깎기를 따로 만들 때: mBrkWas·rpWas·mWas 표시된 곳을 되돌림)
+(function(){/* 41차: 마법 부대는 마법 저항을 깎는다 */for(const n in U){const u=U[n];if(u.mBrk>0)u.mBrk=Math.round(u.mBrk*1.6/5)*5;if(u.mBrk>0&&!(u.armBrk>0)){if(u.role===RP2_BRK)u.role=RP2_MBRK;if(u.roles)u.roles=u.roles.map(r=>r===RP2_BRK?RP2_MBRK:r);}}return; // 공개판만
   for(const n in U){const u=U[n];
     if(u.mBrk){u.mBrkWas=u.mBrk;u.armBrk=Math.max(u.armBrk||0,u.mBrk);delete u.mBrk;}
     if(u.rpKind==='mbrk'){u.rpKind='brk';u.rpWas='mbrk';}
@@ -2450,7 +2450,7 @@ function draftBuy(){if(!G||G.over||X32.supply!==2)return null;
   try{row[1]==='legend'||row[1]==='rare'?SFX.legend():SFX.summon();}catch(_){}
   G.invSig='';G._resSig='';updateUI();return G.sp.last;}
 function xSlowTick(dt){G.xSlowA-=dt;if(G.xSlowA<=0){G.xSlowA=400;for(const e of G.enemies)applySlow(e,0.65,700,'진흙');}}
-// --- ② 갑옷 균열: 포격이 3번 닿으면 갑옷이 깨져 맷집이 줄고 파편이 튐 ---
+// --- ② 갑옷 균열: 포격이 3번 닿으면 갑옷이 깨져 마법 저항이 줄고 파편이 튐 ---
 const CRK={need:3,gap:500,ms:4000,lock:2000,fxMax:12};
 function crkAdd(e,s){
   if(e.crkL>G.t)return;const o=s.owner||s,m=e.crkM||(e.crkM=new Map()),lt=m.get(o);
@@ -2489,7 +2489,7 @@ function xfPick(nm){if(!G||!G.xf||!G.xf.offer||!G.xf.offer.includes(nm))return f
 const XO_CD=45000,X_PC=v=>Math.round(v*100*XC.orderMul);
 const XO={
   '화력특화':{nm:'일제 사격',ms:6000,tx:()=>`6초 동안 모든 부대 공격 속도 +${X_PC(.45)}%`},
-  '기술개발':{nm:'약점 분석',ms:8000,tx:()=>`8초 동안 모든 적의 방어력·맷집 −${Math.min(100,X_PC(.5))}%`},
+  '기술개발':{nm:'약점 분석',ms:8000,tx:()=>`8초 동안 모든 적의 방어력·마법 저항 −${Math.min(100,X_PC(.5))}%`},
   '경제특화':{nm:'긴급 예산',ms:0,tx:()=>`지금 골드의 ${X_PC(.2)}%를 더 받음 (지금은 최대 ${Math.round((60+(G?G.wave:0)*4)*XC.orderMul)}, 웨이브마다 +${Math.round(4*XC.orderMul)})`},
   '정예소수':{nm:'정예 돌격',ms:8000,tx:()=>`등급 높은 3기만 8초 동안 공격 +${X_PC(.9)}%`},
   '물량전':{nm:'총동원',ms:10000,tx:()=>`병장 이하 부대 10초 동안 공격 +${X_PC(1)}%`}};
@@ -2510,7 +2510,7 @@ function xoDm(t){const k=G.xoK;if(k==='물량전')return XO_LOW[U[t.name].t]?1+X
 // --- ⑤ 작전 훈장 --- (이겼을 때만, 훈장 1개 +1점 · 한 판 최대 +3점 · 그 난이도에서 처음 딴 훈장 +1점)
 const MEDAL_MAX=3,MEDAL_BOSS_MS=30000;
 const WALL={'쉬움':.2,'보통':.25,'어려움':.3,'지옥':.4,'신':.7}; // 철벽: 난이도마다 적 한도가 달라 기준도 다르게
-const FAST={'쉬움':30,'보통':30,'어려움':60,'지옥':100,'신':45}; // 속전속결: 난이도마다 보스 맷집이 달라 시간도 다르게(초)
+const FAST={'쉬움':30,'보통':30,'어려움':60,'지옥':100,'신':45}; // 속전속결: 난이도마다 보스 마법 저항이 달라 시간도 다르게(초)
 function medalTx(m,d){return m.id==='fast'?`모든 보스를 나온 지 ${FAST[d]||30}초 안에 처치`:m.id==='wall'?`적 수가 한도의 ${Math.round((WALL[d]||.35)*100)}%를 한 번도 넘지 않음`:m.tx;}
 const MEDALS=[
   {id:'wall',nm:'철벽',tx:'적 수가 한도의 35%를 한 번도 넘지 않음',ok:m=>m.pk<=(WALL[G.diff]||.35)},
@@ -2527,7 +2527,7 @@ function medalJudge(){if(!X32.medal||!G||!G.xm||G.xm.got)return;const m=G.xm,t=m
   try{const M=metaLoad();if(!M.medal)M.medal={};for(const id of m.got){const k=medalKey(G.diff,id);if(!M.medal[k]&&Object.keys(M.medal).length<MEDAL_FIRST_CAP){M.medal[k]=1;m.fresh.push(id);}}if(m.fresh.length)metaSave();}catch(_){}
   G.medalPts=Math.min(MEDAL_MAX,m.got.length)+m.fresh.length;xRec().medal=m.got.map(id=>MEDALS.find(x=>x.id===id).nm);}
 // ===== 실험 장치 화면 (X32) =====
-const X_DTX={phys:'방어력에 막혀요',magic:'맷집에 막혀요',pierce:'방어력·맷집을 무시해요'};
+const X_DTX={phys:'방어력에 막혀요',magic:'마법 저항에 막혀요',pierce:'방어력·마법 저항을 무시해요'};
 const X_DTC={phys:'#ff9f6e',magic:'#79c0ff',pierce:'#f2cc60'};
 const X_ICO={
   dmg:'<path d="M9 21V9c0-3.2 1.6-5.4 3-6.5C13.4 3.6 15 5.8 15 9v12z"/><path d="M9 17h6"/>',
@@ -2656,14 +2656,14 @@ window.addEventListener('pointerdown',initAudio); // 브라우저 정책: 첫 �
 // 강화: 타입별 골드 업그레이드 (공격력·공속 상승)
 const UPG_BASE=30, UPG_DMG=0.12, UPG_AS=0.13, AS_CAP=4; // 레벨당 공격력+12%, 공속+13% (S35 공속 상향) · 공속 합계 최대 4배
 function upgCost(lv){return Math.max(1,Math.round(UPG_BASE*Math.pow(1.45,lv)*(G&&G.mod?G.mod.upgCost:1)));}
-// 좀비: armP·mresP = 방어력·맷집 성향(1.0=그 난이도 최고치). 실제 숫자는 zArmor()가 난이도·웨이브로 계산(S35)
+// 좀비: armP·mresP = 방어력·마법 저항 성향(1.0=그 난이도 최고치). 실제 숫자는 zArmor()가 난이도·웨이브로 계산(S35)
 // S36 괴성꾼: SCREAM_EVERY마다 반경 SCREAM_R 안 좀비를 SCREAM_DUR 동안 광분(이속 ×FRENZY_MUL). 감속은 광분 중에도 그대로 걸림
 const SCREAM_EVERY=4000,SCREAM_R=90,SCREAM_DUR=3000,FRENZY_MUL=1.35;
 const ZTYPE={
   normal:{name:'좀비',color:'#7ee787',hp:1.0,spd:0.9,r:9,armP:0.35,mresP:0.35},
   runner:{name:'광란',color:'#f0883e',hp:0.5,spd:1.7,r:8,armP:0.25,mresP:0.25},
-  tank:{name:'강시',color:'#aeb6bf',hp:1.9,spd:0.55,r:13,armP:0.85,mresP:0.1}, // A3: 강시 약화(체력·방어력·맷집)
-  armored:{name:'철갑귀',color:'#9aa4ae',hp:1.4,spd:0.8,r:11,armP:0.8,mresP:0.8}, // S36: 방어력·맷집 둘 다 높음 → 저격대·깎기
+  tank:{name:'강시',color:'#aeb6bf',hp:1.9,spd:0.55,r:13,armP:0.85,mresP:0.1}, // A3: 강시 약화(체력·방어력·마법 저항)
+  armored:{name:'철갑귀',color:'#9aa4ae',hp:1.4,spd:0.8,r:11,armP:0.8,mresP:0.8}, // S36: 방어력·마법 저항 둘 다 높음 → 저격대·깎기
   // 특수 능력 좀비
   splitter:{name:'분열체',color:'#d29922',hp:1.6,spd:0.85,r:11,armP:0.45,mresP:0.45,split:2},
   shielded:{name:'방패병',color:'#58a6ff',hp:1.4,spd:0.8,r:11,armP:1,mresP:0.35,shield:0.5},
@@ -2687,7 +2687,7 @@ const DIFF={
 // lap = 좀비가 트랙 한 바퀴를 돌 때마다 최대체력의 몇 %를 회복하는지(빠를수록 자주 회복 → 감속·기절이 중요)
 // need = 이 난이도에서 필요한 깎기·CC 비율(풀깎 223 대비) — 화면 깎기 게이지의 "필요" 표시
 function zArmor(type,w,kind){const z=ZTYPE[type]||{},T=(G&&G.dcfg&&G.dcfg.arm)||0,p=kind==='m'?(z.mresP||0):(z.armP||0);
-  if(!(w>10))return 0; // S36: 1~10웨이브는 방어력·맷집 0 (능력 있는 병장 유닛이 나오기 전)
+  if(!(w>10))return 0; // S36: 1~10웨이브는 방어력·마법 저항 0 (능력 있는 병장 유닛이 나오기 전)
   const k=Math.pow(Math.min(1,(w-10)/20),2.2); // 11웨이브부터 천천히 올라(20웨이브 약 22%) 30웨이브에 최대 — 막판 필요 방어력 깎기는 S35 그대로
   const f=z.boss?0.1+1.0*k:0.05+0.95*k; // 보스: 30웨이브에 ×1.1
   return Math.round(T*p*f);}
@@ -2702,11 +2702,11 @@ let chosenDiff='보통';
 // 두 시스템의 모든 효과를 G.mod 하나로 합산. 작전 선택·항법 획득 때만 recalcMods()로 갱신(매프레임 X)
 // S35: as=아군 공속 배율, buffAmp=강화(버프) 효과 배율, pierceBuff=저격대 유닛이 받는 강화 효과 배율, lapHeal=한 바퀴 회복 배율
 //      brkAdd/mbrkAdd=방어력 깎기·방어력 깎기 점수 가산 — S36 기술 카드는 이 값들만 바꾸면 됨
-const MOD_BASE={dmg:1,as:1,buffAmp:1,pierceBuff:1.5,lapHeal:1,brkAdd:0,brkAdd:/*원래 mbrk*/0,summonCost:1,waveReward:1,killGold:1,bossGold:1,upgCost:1,
+const MOD_BASE={dmg:1,as:1,buffAmp:1,pierceBuff:1.5,lapHeal:1,brkAdd:0,mbrkAdd:0,summonCost:1,waveReward:1,killGold:1,bossGold:1,upgCost:1,
   enemyHp:1,earlyHp:1,enemySpd:1,score:1,capAdd:0,eliteBias:0,startGold:0,startTier:'special',
   // S36b 기술 카드 필드 (곱=1, 가산=0)
-  brkMul:1,brkMul:/*원래 mbrk*/1,dmgPhys:1,dmgMagic:1,dmgPierce:1,asPierce:1,bossDmg:1,slowMul:1,stunMul:1,dotMul:1,buffRange:1,
-  brkDur:0,brkDur:/*원래 mbrk*/0,ampAdd:0,pierceBuffAdd:0,waveInterest:0,interestCap:0};
+  brkMul:1,mbrkMul:1,dmgPhys:1,dmgMagic:1,dmgPierce:1,asPierce:1,bossDmg:1,slowMul:1,stunMul:1,dotMul:1,buffRange:1,
+  brkDur:0,mbrkDur:0,ampAdd:0,pierceBuffAdd:0,waveInterest:0,interestCap:0};
 // 가산 항목(곱연산이 아니라 더하는 값)
 const MOD_ADD=['capAdd','eliteBias','startGold','brkAdd','mbrkAdd','brkDur','mbrkDur','ampAdd','pierceBuffAdd','waveInterest','interestCap'];
 
@@ -2779,11 +2779,11 @@ const TECH_CARDS=[
   {id:'tc_barrel',name:'포신 교체',rarity:'C',branch:'phys',line:null,effect:'총격대 공격력 +10%',m:{dmgPhys:1.1}},
   {id:'tc_shock',name:'충격 장약',rarity:'U',branch:'phys',line:null,effect:'기절 시간 +20% (보스는 원래대로 절반 규칙)',m:{stunMul:1.2}},
   {id:'tc_shatter',name:'파쇄 지속',rarity:'U',branch:'phys',line:null,effect:'방어력 깎기가 1초 더 오래 남음',m:{brkDur:1000}},
-  {id:'tc_rune',name:'저주 각인',rarity:'C',branch:'magic',line:'rune',effect:'방어력 깎기 +8 (방어력 깎기 부대가 있을 때 더해짐)',m:{brkAdd:/*원래 mbrk*/8}},
-  {id:'tc_reso',name:'공명 증폭',rarity:'U',branch:'magic',line:'rune',effect:'부대가 거는 방어력 깎기 효과 +6%',m:{brkMul:/*원래 mbrk*/1.06}},
+  {id:'tc_rune',name:'저주 각인',rarity:'C',branch:'magic',line:'rune',effect:'저항 깎기 +8 (저항 깎기 부대가 있을 때 더해짐)',m:{mbrkAdd:8}},
+  {id:'tc_reso',name:'공명 증폭',rarity:'U',branch:'magic',line:'rune',effect:'부대가 거는 저항 깎기 효과 +6%',m:{mbrkMul:1.06}},
   {id:'tc_focus',name:'마력 증폭기',rarity:'C',branch:'magic',line:null,effect:'포격대 공격력 +10%',m:{dmgMagic:1.1}},
   {id:'tc_frost',name:'냉각 탄두',rarity:'U',branch:'magic',line:null,effect:'감속 효과 +15% (최대 60% 그대로)',m:{slowMul:1.15}},
-  {id:'tc_hex',name:'저주 지속',rarity:'U',branch:'magic',line:null,effect:'방어력 깎기가 1초 더 오래 남음',m:{brkDur:/*원래 mbrk*/1000}},
+  {id:'tc_hex',name:'저주 지속',rarity:'U',branch:'magic',line:null,effect:'저항 깎기가 1초 더 오래 남음',m:{mbrkDur:1000}},
   {id:'tc_relay',name:'통신 중계기',rarity:'C',branch:'pierce',line:null,effect:'강화 부대의 효과 범위 +12%',m:{buffRange:1.12}},
   {id:'tc_sync',name:'전술 동기화',rarity:'U',branch:'pierce',line:'sync',effect:'저격대가 받는 강화 효과 1.5배 → 1.6배',m:{pierceBuffAdd:0.1}},
   {id:'tc_core',name:'관통 탄심',rarity:'C',branch:'pierce',line:null,effect:'저격대 공격력 +10%',m:{dmgPierce:1.1}},
@@ -2796,7 +2796,7 @@ const TECH_RISK=[
   {id:'tk_glass',name:'유리 대포',upT:'공격력 +25%',dnT:'트랙 수용 한계 −3',up:{dmg:1.25},dn:{capAdd:-3}},
   {id:'tk_black',name:'암시장',upT:'즉시 200골드',dnT:'소환 가격 +30%',up:{},dn:{summonCost:1.3},now:'gold200'},
   {id:'tk_stim',name:'각성제',upT:'강화 부대 효과 +20%',dnT:'좀비 이동속도 +10%',up:{buffAmp:1.2},dn:{enemySpd:1.1}},
-  {id:'tk_depleted',name:'열화 탄두',upT:'방어력 깎기 +15',dnT:'좀비 체력 +10%',up:{brkAdd:15/*원래 맷집용 +15도 있었음*/},dn:{enemyHp:1.1}},
+  {id:'tk_depleted',name:'열화 탄두',upT:'방어력 깎기 +15',dnT:'좀비 체력 +10%',up:{brkAdd:15/*원래 마법 저항용 +15도 있었음*/},dn:{enemyHp:1.1}},
   {id:'tk_allin',name:'총력전',upT:'보스 피해 +30%',dnT:'일반 좀비 처치 골드 −30%',up:{bossDmg:1.3},dn:{killGold:0.7}}];
 // 합치기: 같은 줄(line) 카드 2장이 모이면 고르는 순간 자동으로 1장(더 센 카드)으로 — 줄마다 한 판 1번
 const TECH_MERGE=[
@@ -2804,7 +2804,7 @@ const TECH_MERGE=[
   {id:'tm_rapid',name:'자동 장전기',line:'rapid',effect:'공격속도 +15%',m:{as:1.15}},
   {id:'tm_coin',name:'전시 경제',line:'coin',effect:'처치 골드 +15%, 웨이브 보상 +15%, 이자 5%(최대 30)',m:{killGold:1.15,waveReward:1.15,waveInterest:0.05,interestCap:30}},
   {id:'tm_ap',name:'열화우라늄탄',line:'ap',effect:'방어력 깎기 +12, 방어력 깎기 효과 +6%',m:{brkAdd:12,brkMul:1.06}},
-  {id:'tm_rune',name:'심연 각인',line:'rune',effect:'방어력 깎기 +12, 방어력 깎기 효과 +6%',m:{brkAdd:/*원래 mbrk*/12,brkMul:/*원래 mbrk*/1.06}},
+  {id:'tm_rune',name:'심연 각인',line:'rune',effect:'저항 깎기 +12, 저항 깎기 효과 +6%',m:{mbrkAdd:12,mbrkMul:1.06}},
   {id:'tm_sync',name:'합동 지휘망',line:'sync',effect:'저격대 강화 배율 +0.15, 강화 효과 +5%, 강화 범위 +12%',m:{pierceBuffAdd:0.15,buffAmp:1.05,buffRange:1.12}},
   {id:'tm_hunt',name:'거인 사냥',line:'hunt',effect:'보스 피해 +30%',m:{bossDmg:1.3}},
   {id:'tm_logi',name:'군수 혁신',line:'logi',effect:'소환 가격 −15%, 강화 가격 −25%',m:{summonCost:0.85,upgCost:0.75}}];
@@ -2813,7 +2813,7 @@ const TECH_LOOT=[
   {id:'tl_golem',boss:'거대 골렘 좀비',name:'골렘 파편 방벽',effect:'트랙 수용 한계 +1',m:{capAdd:1}},
   {id:'tl_rot',boss:'부패 거인',name:'부패 배양액',effect:'지속 피해 +20%, 감속 +10%',m:{dotMul:1.2,slowMul:1.1}},
   {id:'tl_steel',boss:'강철 골렘',name:'강철 해체술',effect:'주력 갈래에 맞춰 변신 — 총격대·포격대: 방어력 깎기 +10 / 저격대: 저격대 강화 배율 +0.10',
-    byType:{phys:{brkAdd:10},magic:{brkAdd:/*원래 mbrk*/10},pierce:{pierceBuffAdd:0.1}},byText:{phys:'방어력 깎기 +10',magic:'방어력 깎기 +10',pierce:'저격대 강화 배율 +0.10'}},
+    byType:{phys:{brkAdd:10},magic:{mbrkAdd:10},pierce:{pierceBuffAdd:0.1}},byText:{phys:'방어력 깎기 +10',magic:'저항 깎기 +10',pierce:'저격대 강화 배율 +0.10'}},
   {id:'tl_plague',boss:'역병 군주',name:'역병 해독제',effect:'좀비 한 바퀴 회복량 −25%',m:{lapHeal:0.75}},
   {id:'tl_titan',boss:'파멸의 타이탄',name:'타이탄 장갑판',effect:'보스 피해 +15%, 기절 +10%',m:{bossDmg:1.15,stunMul:1.1}},
   {id:'tl_abyss',boss:'심연의 군주',name:'심연의 핵',effect:'공격력 +8%, 공격속도 +8%',m:{dmg:1.08,as:1.08}},
@@ -2824,7 +2824,7 @@ const TECH_RNAME={C:'일반',U:'고급',R:'특급',X:'위험',L:'전리품',M:'�
 const TECH_BNAME={all:'공통',phys:'총격대',magic:'포격대',pierce:'저격대'};
 // 기술 합계 상한 [최소, 최대] — 카드·전리품·영구 기술만 (작전과 위험 카드 대가는 따로)
 const TECH_CAP={dmg:[0,1.4],as:[0,1.35],dmgPhys:[0,1.25],dmgMagic:[0,1.25],dmgPierce:[0,1.25],asPierce:[0,1.2],bossDmg:[0,1.45],
-  brkMul:[0,1.12],brkMul:/*원래 mbrk*/[0,1.12],brkDur:[0,2000],brkDur:/*원래 mbrk*/[0,2000],buffAmp:[0,1.15],pierceBuffAdd:[0,0.25],buffRange:[0,1.3],
+  brkMul:[0,1.12],mbrkMul:[0,1.12],brkDur:[0,2000],mbrkDur:[0,2000],buffAmp:[0,1.15],pierceBuffAdd:[0,0.25],buffRange:[0,1.3],
   slowMul:[0,1.25],stunMul:[0,1.3],dotMul:[0,1.4],lapHeal:[0.55,1],ampAdd:[0,0.08],capAdd:[-99,4],summonCost:[0.8,1],
   killGold:[0,1.4],waveReward:[0,1.4],waveInterest:[0,0.06],interestCap:[0,30]};
 const TECH_BRK_CAP={쉬움:30,보통:30,어려움:27,지옥:22,신:18}; // 방어력 깎기·방어력 깎기 추가분(카드·영구 기술) 상한
@@ -2856,7 +2856,7 @@ const META_TREE=[
   {id:'fire_strike',br:'화력',name:'포격 지원',max:3,cost:[3,5,8],per:{strikeCd:-0.02},txt:v=>`포격 재사용 대기 −${metaPc(-v)}%`},
   {id:'fire_mark',br:'화력',name:'표적 훈련',max:2,cost:[5,9],per:{ampAdd:0.003},txt:v=>`표적 피해 +${metaPc(v)}%p`},
   {id:'eng_brk',br:'기뢰제거정',name:'장갑 파쇄 교범',max:1,cost:[6,10,15],per:{brkAdd:1},txt:v=>`방어력 깎기 +${v} (방어력 깎기 부대가 있을 때)`},
-  {id:'eng_mbrk',br:'기뢰제거정',name:'마력 분쇄 교범',max:1,cost:[6,10,15],per:{brkAdd:/*원래 mbrk*/1},txt:v=>`방어력 깎기 +${v} (방어력 깎기 부대가 있을 때)`},
+  {id:'eng_mbrk',br:'기뢰제거정',name:'마력 분쇄 교범',max:1,cost:[6,10,15],per:{mbrkAdd:1},txt:v=>`저항 깎기 +${v} (저항 깎기 부대가 있을 때)`},
   {id:'eng_pierce',br:'기뢰제거정',name:'관통 조율 교범',max:3,cost:[6,10,15],per:{pierceBuffAdd:0.005},txt:v=>`저격대 강화 배율 +${(+v).toFixed(2)}`},
   {id:'eng_cap',br:'기뢰제거정',name:'참호 구축',max:1,cost:[10,18],per:{capAdd:1},txt:v=>`트랙 수용 한계 +${v}`},
   {id:'cmd_reroll',br:'지휘',name:'작전 참모',max:1,cost:[8,15],per:{techBank:1},txt:v=>`판마다 다시 뽑기 +${v}회 (아껴 두기 가능)`},
@@ -3200,9 +3200,9 @@ function sheetAct(k){try{if(k!=='speed'&&k!=='sfx')drawerClose();
   if(F[k])F[k]();sheetRender(true);}catch(_){}}
 // ===== S37 판 위 덧칠(HUD) =====
 const ZTRAIT={normal:'특별한 능력 없이 떼로 몰려와요',runner:'아주 빨라요 · 체력은 약해요',tank:'느리지만 튼튼 · 단단함 — 포격대가 유리',
-  armored:'단단하고 맷집도 좋음 — 저격대·깎기 유닛이 유리',splitter:'쓰러지면 작은 좀비 2마리로 갈라져요',shielded:'보호막이 먼저 피해를 받아요 · 단단함 — 포격대가 유리',
-  healer:'주변 좀비 체력을 조금씩 채워요 · 맷집 좋음 — 총격대가 유리',screamer:'4초마다 괴성 → 주변 좀비가 잠깐 빨라져요 · 기절시키면 못 질러요',
-  boss:'5웨이브마다 나오는 우두머리 · 단단하고 맷집도 좋음 — 저격대가 유리',final:'마지막 우두머리 · 아주 튼튼해요'};
+  armored:'단단하고 마법 저항도 높음 — 저격대·깎기 유닛이 유리',splitter:'쓰러지면 작은 좀비 2마리로 갈라져요',shielded:'보호막이 먼저 피해를 받아요 · 단단함 — 포격대가 유리',
+  healer:'주변 좀비 체력을 조금씩 채워요 · 마법 저항 높음 — 총격대가 유리',screamer:'4초마다 괴성 → 주변 좀비가 잠깐 빨라져요 · 기절시키면 못 질러요',
+  boss:'5웨이브마다 나오는 우두머리 · 단단하고 마법 저항도 높음 — 저격대가 유리',final:'마지막 우두머리 · 아주 튼튼해요'};
 function zKey(e){return e&&e.mission&&typeof MISSIONS!=='undefined'?'m'+MISSIONS.indexOf(e.mission):(e&&e.type)||'normal';}
 function zSkin(e){try{return SKIN.z[zKey(e)]||null;}catch(_){return null;}}
 // 초상에 띄울 대표 좀비: 살아 있는 보스 > 트랙에 가장 많은 종류 > 다음 웨이브에 가장 많은 종류
@@ -3235,7 +3235,7 @@ function hudTick(){try{const hud=document.getElementById('hud');if(!hud||!hud.cl
     const hz=$('hudZ');if(hz){hz.className=rep&&(rep.boss||rep.mission)?'boss':'';
       const sk=rep&&zKey(rep),seen=G.zSeen||(G.zSeen={});if(rep&&!rep.preview&&!seen[sk]){seen[sk]=1;if(G.wave>1||Object.keys(seen).length>1){hz.className+=' new';}}}}
   if(G._zc)zCardFill();}catch(_){}}
-// 좀비 작은 카드: 초상을 누르거나 판에서 좀비를 누르면 — 체력·방어력·맷집·이동속도·특성
+// 좀비 작은 카드: 초상을 누르거나 판에서 좀비를 누르면 — 체력·방어력·마법 저항·이동속도·특성
 function zCardShow(e){try{const el=document.getElementById('zCard');if(!el||!e||!G)return;G._zc=e;G._zcSig=null;zCardFill();el.classList.remove('hidden');vib(8);}catch(_){}}
 function zCardClose(){try{if(G)G._zc=null;const el=document.getElementById('zCard');if(el&&el.classList)el.classList.add('hidden');}catch(_){}}
 function zCardToggle(){try{const el=document.getElementById('zCard');if(el&&el.classList&&!el.classList.contains('hidden')){zCardClose();return;}
@@ -3253,7 +3253,7 @@ function zCardFill(){try{const el=document.getElementById('zCard'),e=G&&G._zc;if
   el.innerHTML=`<div class="zcIn" style="--zc:${col}"><div class="zcHd"><b>${nm}</b><span>${live?'ON TRACK':'NEXT WAVE'}</span></div>
     <div class="zcRow">체력<b>${hp}</b></div>
     <div class="zcRow">방어력<b>${a}${ea!==a?` <em>→${ea}</em>`:''}</b></div>
-    <div class="zcRow">맷집<b>${m}${em!==m?` <em>→${em}</em>`:''}</b></div>
+    <div class="zcRow">마법 저항<b>${m}${em!==m?` <em>→${em}</em>`:''}</b></div>
     <div class="zcRow">이동속도<b>${sp}%<small> 기본 대비${live&&e.frenzyT>0?' · 광분 중':''}</small></b></div>
     ${tr?`<div class="zcTr"><small>특성</small>${tr}</div>`:''}<span class="zcX">눌러서 닫기 · →숫자 = 깎인 뒤</span></div>`;}catch(_){}}
 // 내 유닛 작은 카드(휴대폰): 공격력·공격속도·사거리·특성·스킬 + 판매·잠금·자세히
@@ -3526,7 +3526,7 @@ const MISSIONS=[
   {name:'강철 골렘',     color:RARITY.special.color,hpMul:20, limit:3,reward:{type:'pick',tier:'special'},  rw:'상병 선택권',trait:'단단한 좀비 — 포격대·저격대가 유리',armX:1.2,mresX:0.4},
   {name:'역병 군주',     color:RARITY.rare.color,hpMul:32, limit:4,reward:{type:'pick',tier:'rare'},     rw:'병장 선택권',trait:'주변 좀비 체력 회복 → 주변 잡몹부터 정리',healAura:0.03},
   {name:'파멸의 타이탄', color:RARITY.legend.color,hpMul:48, limit:5,reward:{type:'pick',tier:'legend'},   rw:'부사관 선택권',trait:'기절 면역',stunImm:true},
-  {name:'심연의 군주',   color:RARITY.mythic.color,hpMul:70, limit:5,reward:{type:'pick',tier:'legend',gold:300},   rw:'부사관 선택권 + 300골드',trait:'맷집 좋은 좀비 — 총격대·저격대가 유리',armX:0.4,mresX:1.2},
+  {name:'심연의 군주',   color:RARITY.mythic.color,hpMul:70, limit:5,reward:{type:'pick',tier:'legend',gold:300},   rw:'부사관 선택권 + 300골드',trait:'마법 저항 높은 좀비 — 총격대·저격대가 유리',armX:0.4,mresX:1.2},
   {name:'종말의 화신',   color:RARITY.apex.color,hpMul:84,limit:5,reward:{type:'pick',tier:'legend',n:2,gold:300},     rw:'부사관 선택권 ×2 + 300골드',trait:'한 번 쓰러지면 체력 30%로 부활',revive:0.3},
 ];
 // S36 미션 보스 체력 배율(난이도별) — 옛 실패 벌칙표(MISSION_FAIL) 대신
@@ -3917,7 +3917,7 @@ function fieldFx(){const M=(G&&G.mod)||{},r={brk:0,brkSk:0,mbrk:0,mbrkSk:0,amp:0
     if(u.stun)add('stun',n,sn,`${u.stunEvery?`${u.stunEvery/1000}초마다 1번`:u.stunP?`공격 때 ${Math.round(u.stunP*100)}% 확률`:`공격마다(${(u.cd/1000).toFixed(1)}초에 1번)`} ${u.stun/1000}초`);
     if(u.dot)add('dot',n,sn,'');
     if(u.execute&&add('exec',n,sn,`${Math.round(u.execute*100)}%`))r.exec=Math.max(r.exec,u.execute);
-    if(u.maxHpPct||u.curHpPct)add('pct',n,sn,[u.maxHpPct?`최대 ${+(u.maxHpPct*100).toFixed(1)}%`:'',u.curHpPct?`현재 ${+(u.curHpPct*100).toFixed(1)}%`:''].filter(Boolean).join(' '));
+    if(u.maxHpPct||u.curHpPct||u.lostHpPct)add('pct',n,sn,[u.maxHpPct?`최대 ${+(u.maxHpPct*100).toFixed(1)}%`:'',u.curHpPct?`현재 ${+(u.curHpPct*100).toFixed(1)}%`:'',u.lostHpPct?`잃은 ${+(u.lostHpPct*100).toFixed(1)}%`:''].filter(Boolean).join(' '));
     for(const k of (SKILLS[n]||[])){const id='#'+k.nm,sl2=`${sn} '${k.nm}'`;
       if(k.fx==='shred'&&k.v){if(add(k.m?'mbrk':'brk',id,sl2,k.v)){if(k.m)r.mbrkSk+=k.v;else r.brkSk+=k.v;}}
       else if(k.fx==='slow'&&k.mul<1){if(add('slow',id,sl2,`${Math.round((1-k.mul)*100)}%`))r.slow*=k.mul;}
@@ -3939,6 +3939,7 @@ function fieldFx(){const M=(G&&G.mod)||{},r={brk:0,brkSk:0,mbrk:0,mbrkSk:0,amp:0
 function brkTick(){try{const el=document.getElementById('brkLine');if(!el||!G)return;
   const f=fieldFx(),bits=[];
   if(f.brkT)bits.push(`방어력 깎기 <b>${f.brkT}</b>`);
+  if(f.mbrkT)bits.push(`저항 깎기 <b>${f.mbrkT}</b>`);
   if(f.bf.as>1.0001)bits.push(`공속 <b>+${Math.round((f.bf.as-1)*100)}%</b>`);
   if(bits.length<3&&f.slowPct)bits.push(`이감 <b>${f.slowPct}%</b>`);
   const html=`<span class="bfT">버프·디버프</span><span class="bfS">${bits.length?bits.slice(0,3).join(' · '):'눌러서 효과 합계 보기'}</span><span class="go">›</span>`;
@@ -3958,6 +3959,7 @@ function renderBuffs(){const el=document.getElementById('buffsBody');if(!el||!G)
   const skB=f.brkSk?`맞힐 때 ${f.brk}점 + 스킬 발동 때 ${f.brkSk}점`:'',skM=f.mbrkSk?`맞힐 때 ${f.mbrk}점 + 스킬 발동 때 ${f.mbrkSk}점`:'';
   let h=`<h3 class="bfH">적에게 거는 효과<em>디버프</em></h3>`
     +row('brk','방어력 깎기',`<b>${f.brkT}</b>점 <i>/ 최대 ${BRK_CAP}</i>`,skB)
+    +row('mbrk','저항 깎기',`<b>${f.mbrkT}</b>점 <i>/ 최대 ${MBRK_CAP}</i>`,'')
     +row('amp','받는 피해 증가',`<b>+${f.ampPct}%</b> <i>/ 최대 ${Math.round(AMP_CAP*100)}%</i>`,'')
     +row('slow','이동속도 감소(이감)',`<b>${f.slowPct}%</b> <i>/ 최대 ${Math.round(SLOW_CAP*100)}%</i>`,'다른 부대끼리 곱해져요 · 보스는 절반만')
     +row('stun','기절',`<b>${f.stun.length}</b>곳`,'보스는 절반 · 풀린 직후 잠깐 면역')
@@ -3975,13 +3977,13 @@ function renderBuffs(){const el=document.getElementById('buffsBody');if(!el||!G)
   if(el._sig!==h){el.innerHTML=h;el._sig=h;}}
 function openBuffs(){if(!G)return;const el=document.getElementById('buffs');if(!el)return;bfOpen={};const b=document.getElementById('buffsBody');if(b)b._sig=null;renderBuffs();el.classList.remove('hidden');}
 function closeBuffs(){const el=document.getElementById('buffs');if(el)el.classList.add('hidden');}
-// S35 좀비 눌러 보기: 방어력·맷집(깎인 뒤)·속도가 얼마나 빨라졌는지 한 줄로
+// S35 좀비 눌러 보기: 방어력·마법 저항(깎인 뒤)·속도가 얼마나 빨라졌는지 한 줄로
 function zTapAt(x,y){let best=null,bd=1e9;for(const e of (G.enemies||[])){const d=Math.hypot(e.x-x,e.y-y);if(d<(e.r||10)+16&&d<bd){bd=d;best=e;}}return best;}
 function zInfo(e){const z=ZTYPE[e.type],base=e.mission?0.4:(z?z.spd:e.spd)||1,sp=Math.round((e.spd/base-1)*100);
   const nm=e.mission?e.name:(z?z.name:'좀비'),a=numArm(e.armor),m=numArm(e.mres),ea=Math.round(effArm(e)),em=Math.round(effMres(e));
   const tr=e.mission?` · 특성: ${e.mission.trait}${e.revived?' (부활함)':''}`:e.scream?' · 괴성(4초마다 주변 좀비 광분) — 기절시키면 못 지름':'';
   const fz=e.frenzyT>0?' · <b style="color:#ff7b72">광분 중</b>(빨라짐, 감속은 그대로 먹힘)':'';
-  return `<b>${nm}</b>${tr}${fz} — 방어력 <b>${a}</b>${ea!==a?`→${ea}`:''} · 맷집 <b>${m}</b>${em!==m?`→${em}`:''} · 총격대 피해 ×${armorMul(ea).toFixed(2)} · 포격대 ×${armorMul(em).toFixed(2)} · 속도 ${sp>=0?'+':''}${sp}%`;}
+  return `<b>${nm}</b>${tr}${fz} — 방어력 <b>${a}</b>${ea!==a?`→${ea}`:''} · 마법 저항 <b>${m}</b>${em!==m?`→${em}`:''} · 총격대 피해 ×${armorMul(ea).toFixed(2)} · 포격대 ×${armorMul(em).toFixed(2)} · 속도 ${sp>=0?'+':''}${sp}%`;}
 function zTapDraw(c){const t=G&&G.zTap;if(!t)return;const e=t.e;if(!e||!(e.hp>0)||G.t-t.t>2500){G.zTap=null;return;}
   c.save();c.strokeStyle='#f2cc60';c.lineWidth=2;c.setLineDash([4,3]);c.beginPath();c.arc(e.x,e.y,(e.r||10)+7,0,Math.PI*2);c.stroke();c.restore();}
 function renderPreview(){
@@ -4005,7 +4007,7 @@ function renderPreview(){
 // S35 다음 웨이브 방어력 최대치·속도 (깎기가 얼마나 필요한지 가늠)
 function prevArmor(){try{const w=G.nextQueueW||1;let a=0,m=0;for(const t of G.nextQueue){a=Math.max(a,zArmor(t,w,'a'));m=Math.max(m,zArmor(t,w,'m'));}
   const sp=Math.round(((0.9+w*(G.dcfg.spdW||0.011))*(G.dcfg.spd||1)/0.9-1)*100);
-  return `<br>방어력 최대 <b>${a}</b> · 맷집 최대 <b>${m}</b> · 속도 +${sp}%`+((G.dcfg.lap||0)>0?` · 한 바퀴마다 체력 ${Math.round(G.dcfg.lap*100)}% 회복`:'')+` <span style="color:var(--mute)">(좀비를 누르면 자세히)</span>`;}catch(_){return '';}}
+  return `<br>방어력 최대 <b>${a}</b> · 마법 저항 최대 <b>${m}</b> · 속도 +${sp}%`+((G.dcfg.lap||0)>0?` · 한 바퀴마다 체력 ${Math.round(G.dcfg.lap*100)}% 회복`:'')+` <span style="color:var(--mute)">(좀비를 누르면 자세히)</span>`;}catch(_){return '';}}
 function spawnZombie(type,opt){
   const z=ZTYPE[type],w=G.wave;
   const base=22+Math.pow(w,1.72)*2.3;
@@ -4111,7 +4113,7 @@ function update(dt){
       const dotUp=u.dot?{dps:u.dot.dps*upDmg,dur:u.dot.dur,ps:u.dot.ps}:null; // 지속피해도 강화 반영
       G.shots.push({x:t.x,y:t.y,tx:target.x,ty:target.y,target,owner:t,dmg,dt:u.dt,
         splash:u.splash,slow:u.slow,slowDur:u.slowDur,dot:dotUp,bossBonus:u.bossBonus,execute:u.execute,
-        stun:u.stunEvery?((t.pvT==null||G.t-t.pvT>=u.stunEvery)?(t.pvT=G.t,u.stun):0):u.stunP?(skRand()<u.stunP?u.stun:0):u.stun,shred:u.shred,armBrk:u.armBrk,mBrk:u.mBrk,maxHpPct:u.maxHpPct,curHpPct:u.curHpPct,
+        stun:u.stunEvery?((t.pvT==null||G.t-t.pvT>=u.stunEvery)?(t.pvT=G.t,u.stun):0):u.stunP?(skRand()<u.stunP?u.stun:0):u.stun,shred:u.shred,armBrk:u.armBrk,mBrk:u.mBrk,maxHpPct:u.maxHpPct,curHpPct:u.curHpPct,lostHpPct:u.lostHpPct,
         color:RARITY[u.t].color,life:1,transport});SFX.shoot();
       skillsOnAttack(t,u,target,dmg,transport);} // S31 등급 스킬
   }
@@ -4200,7 +4202,7 @@ function applyBrk(e,key,v,dur){if(!(v>0))return;const w=e.brk||(e.brk={}),o=w[ke
 function brkOf(e){let a=0;const w=e.brk;if(w)for(const k in w){const o=w[k];if(o.until>G.t)a+=o.v;}if(!(a>0))return 0;if(G.mod)a+=techBrkExtra(a,G.mod.brkMul,G.mod.brkAdd);return Math.min(BRK_CAP,a);}
 // S34→S35 방어력 깎기(점수): 방어력 깎기와 같은 규칙 — 같은 출처는 센 것 하나, 다른 출처끼리 더함, 합계 최대 MBRK_CAP(=풀깎 223)
 // 방어력 깎기는 총격대 피해만, 방어력 깎기는 포격대 피해만 늘림 (저격대 피해는 둘 다 영향 없음)
-function applyMbrk(e,key,v,dur){return applyBrk(e,key,v,dur); /* 13차: 원래 방어력 깎기 */
+function applyMbrk(e,key,v,dur){
 if(!(v>0))return;const w=e.mbrk||(e.mbrk={}),o=w[key],until=G.t+(dur||3000)+((G.mod&&G.mod.mbrkDur)||0);
   if(!o||o.until<=G.t||v>o.v)w[key]={v,until};else if(v===o.v)o.until=Math.max(o.until,until);}
 function mbrkOf(e){let a=0;const w=e.mbrk;if(w)for(const k in w){const o=w[k];if(o.until>G.t)a+=o.v;}if(!(a>0))return 0;if(G.mod)a+=techBrkExtra(a,G.mod.mbrkMul,G.mod.mbrkAdd);return Math.min(MBRK_CAP,a);}
@@ -4236,8 +4238,9 @@ function dealDamage(e,s){
   if(e.stunT>0)dmg*=SYN.stun;dmg=kcHit(e,s,dmg);dmg=genHit(e,s,dmg);dmg=marHit(e,s,dmg);                    // 시너지① 기절한 적
   if(s.splash&&e.slowT>0)dmg*=SYN.slowAoe;       // 시너지② 느려진 적 + 광역
   let pct=0;
-  if(s.maxHpPct)pct+=e.maxhp*s.maxHpPct;         // 최대체력 비례 추가딜
-  if(s.curHpPct)pct+=e.hp*s.curHpPct*(e.dotT>0?SYN.burnCur:1); // 현재체력 비례 (시너지④ 불타는 적)
+  if(s.maxHpPct)pct+=e.maxhp*s.maxHpPct;
+  if(s.curHpPct)pct+=e.hp*s.curHpPct*(e.dotT>0?SYN.burnCur:1)*(s.dt==='magic'&&e.hp>e.maxhp*.7?1.3:1);
+  if(s.lostHpPct)pct+=(e.maxhp-e.hp)*s.lostHpPct*(e.hp<e.maxhp*.3?1.3:1);
   if(pct)dmg+=bossPct(e,pct);
   // 방패병: 보호막이 피해 우선 흡수
   if(e.shield>0){const ab=Math.min(e.shield,dmg);e.shield-=ab;dmg-=ab;
@@ -4269,7 +4272,7 @@ function applyStun(e,ms){if(!(ms>0)||e.stunImm)return; /* stunImm: 파멸의 타
 // 감속(applySlow)은 위 S32 역할 규칙에 있음
 // S35: 등급 강등·보스 +15% 약화는 없어지고 모두 점수형 깎기로 통일 (예전 이름은 호환용으로 남김)
 function applyShred(e,v,key){applyBrk(e,key||'약화',v||10,4000);}
-function applyMshred(e,v,key){applyMbrk(e,key||'맷집 약화',v||10,4000);}
+function applyMshred(e,v,key){applyMbrk(e,key||'저항 약화',v||10,4000);}
 function skRand(){if(!G)return Math.random();if(!G.skRng)G.skRng=mkRng(((G.seed||1)^0x9e3779b9)>>>0);return G.skRng();}
 function skFx(f){if(G.fx.length<80)G.fx.push(f);}
 function skName(t,nm){ // 스킬 이름 띄우기: 전체 0.6초·유닛당 2.5초에 1번만
@@ -4362,7 +4365,7 @@ function skillText(s){
   else if(s.fx==='bomb')what=`${s.nuke?'전술핵 — ':''}${skAreaWord(s.r)} 폭발 · ${kk(s.k)} 피해${s.ms?` · ${s.ms/1000}초 기절`:''}`;
   else if(s.fx==='barrage')what=`${s.hits}발 연속 낙하 · 모두 합쳐 ${kk(s.k*s.hits)} 피해`;
   else if(s.fx==='slow')what=`${skAreaWord(s.r)} 좀비 ${Math.round((1-s.mul)*100)}% 느리게 ${s.dur/1000}초${s.k?` + ${kk(s.k)} 피해`:''}`;
-  else if(s.fx==='shred'&&s.m)what=`${skAreaWord(s.r)} 좀비 맷집 −${s.v} (4초)${s.k?` + ${kk(s.k)} 피해`:''} · 보스에도 똑같이`;
+  else if(s.fx==='shred'&&s.m)what=`${skAreaWord(s.r)} 좀비 마법 저항 −${s.v} (4초)${s.k?` + ${kk(s.k)} 피해`:''} · 보스에도 똑같이`;
   else if(s.fx==='shred')what=`${skAreaWord(s.r)} 좀비 방어력 −${s.v} (4초)${s.k?` + ${kk(s.k)} 피해`:''} · 보스에도 똑같이`;
   else if(s.fx==='mark')what=`${skAreaWord(s.r)} 좀비에 표식 · 받는 피해 +${Math.round(s.v*100)}% ${s.dur/1000}초${s.k?` + ${kk(s.k)} 피해`:''}`;
   else if(s.fx==='pct')what=`${skAreaWord(s.r)} 폭발 · ${kk(s.k)} + 최대체력 ${+(s.mp*100).toFixed(1)}% 피해 (보스는 절반)`;
@@ -4378,8 +4381,8 @@ function skillText(s){
   return `${when} · ${what}`;}
 // 패배 원인 진단 — 붕괴 시점 트랙 위 좀비 구성으로 "무엇을 더 챙겼어야 했는지" 알려줌
 // A3: 왜 졌나 — 판에 가장 많이 남은 좀비
-const LOSS_TIP={'강시':'아주 단단해요 — 방어력 깎기 유닛이나 포격대 화력으로 상대하세요','철갑귀':'단단하고 맷집도 좋아요 — 저격대 유닛이 잘 들어요',
-  '방패병':'총격대 피해를 막아요 — 포격대나 방어력 깎기로 상대하세요','치유체':'맷집이 좋고 주변을 치료해요 — 총격대 화력이나 저격대로',
+const LOSS_TIP={'강시':'아주 단단해요 — 방어력 깎기 유닛이나 포격대 화력으로 상대하세요','철갑귀':'단단하고 마법 저항도 높아요 — 저격대 유닛이 잘 들어요',
+  '방패병':'총격대 피해를 막아요 — 포격대나 방어력 깎기로 상대하세요','치유체':'마법 저항이 높고 주변을 치료해요 — 총격대 화력이나 저격대로',
   '분열체':'죽으면 둘로 나뉘어요 — 광역 유닛이 좋아요','광란':'아주 빨라요 — 감속 유닛으로 붙잡으세요','괴성꾼':'주변 좀비를 빠르게 만들어요 — 기절로 끊으세요',
   '좀비':'수가 많아요 — 광역·강화 유닛으로 한꺼번에'};
 function lossWhy(){const es=(G&&G.enemies)||[];if(!es.length)return '';const m={},bs={};
@@ -4396,7 +4399,7 @@ function defeatDiag(){
   let tip;
   if(boss>=1&&boss>=n*0.15)tip='보스가 남았어요 — <b style="color:#f2cc60">저격대</b> 유닛·강화가 해답';
   else if(heavy>n*0.4)tip='단단한 적(강시 등)이 많았어요 — <b style="color:#f0955e">방어력 깎기</b> 유닛을 모으거나 <b style="color:#79c0ff">포격대</b> 화력을 늘리세요';
-  else if(high>n*0.4)tip='맷집 좋은 적이 많았어요 — <b style="color:#ff9f6e">총격대</b> 화력이나 <b style="color:#f2cc60">저격대</b>를 늘리세요';
+  else if(high>n*0.4)tip='마법 저항 높은 적이 많았어요 — <b style="color:#ff9f6e">총격대</b> 화력이나 <b style="color:#f2cc60">저격대</b>를 늘리세요';
   else tip='화력을 더 올려 보세요 — 소환·조합·강화를 더 부지런히!';
   return `<br><span style="font-size:12px;color:#d29922">붕괴 원인: ${tip}</span>`;
 }
@@ -5490,9 +5493,9 @@ function vRoleBadge(role){if(VROLE[role])return VROLE[role];const R=(typeof ROLE
       case '기절':P([1,-4.5,-2.4,.6,.2,.6,-1,4.5,2.6,-.8,0,-.8]);g.closePath();g.fill();break;
       case '감속':for(let i=0;i<3;i++){const a=i*Math.PI/3;g.beginPath();g.moveTo(Math.cos(a)*4.2,Math.sin(a)*4.2);g.lineTo(-Math.cos(a)*4.2,-Math.sin(a)*4.2);g.stroke();}break;
       case '방어력 깎기':P([-3.4,-3.6,3.4,-3.6,3.4,.2,0,4.4,-3.4,.2]);g.closePath();g.fill();g.strokeStyle='#0d0e0a';g.lineWidth=1.2;P([.8,-3.8,-.6,-.6,1,.8,-.4,4]);g.stroke();break;
-      case '_옛맷집':g.lineWidth=1.1;P([-3.4,-3.6,3.4,-3.6,3.4,.2,0,4.4,-3.4,.2]);g.closePath();g.stroke();g.beginPath();g.moveTo(0,-2.6);g.lineTo(.7,-.6);g.lineTo(2.4,0);g.lineTo(.7,.6);g.lineTo(0,2.6);g.lineTo(-.7,.6);g.lineTo(-2.4,0);g.lineTo(-.7,-.6);g.closePath();g.fill();break;
+      case '저항 깎기':g.lineWidth=1.1;P([-3.4,-3.6,3.4,-3.6,3.4,.2,0,4.4,-3.4,.2]);g.closePath();g.stroke();g.beginPath();g.moveTo(0,-2.6);g.lineTo(.7,-.6);g.lineTo(2.4,0);g.lineTo(.7,.6);g.lineTo(0,2.6);g.lineTo(-.7,.6);g.lineTo(-2.4,0);g.lineTo(-.7,-.6);g.closePath();g.fill();break;
       case '증폭':g.beginPath();g.arc(0,0,3.2,0,TAU);g.stroke();P([0,-4.8,0,-1.6]);g.stroke();P([0,4.8,0,1.6]);g.stroke();P([-4.8,0,-1.6,0]);g.stroke();P([4.8,0,1.6,0]);g.stroke();break;
-      case '최대%':case '현재%':g.beginPath();g.moveTo(0,4);g.bezierCurveTo(-5.5,0,-3.4,-4.8,0,-2);g.bezierCurveTo(3.4,-4.8,5.5,0,0,4);g.closePath();
+      case '최대%':case '현재%':case '잃은%':g.beginPath();g.moveTo(0,4);g.bezierCurveTo(-5.5,0,-3.4,-4.8,0,-2);g.bezierCurveTo(3.4,-4.8,5.5,0,0,4);g.closePath();
         if(role==='최대%')g.fill();else{g.lineWidth=1.1;g.stroke();g.save();g.clip();g.fillRect(-5,-5,5,10);g.restore();}break;
       case '처형':g.lineWidth=1.8;P([-3.2,-3.2,3.2,3.2]);g.stroke();P([3.2,-3.2,-3.2,3.2]);g.stroke();break;
       case '보스':P([-4,3,-4,-2,-2,.2,0,-3.6,2,.2,4,-2,4,3]);g.closePath();g.fill();break;
@@ -6224,10 +6227,10 @@ const DECKS=[
    good:'보스전·미션이 짧아지고 상성 걱정이 없음(저격대)',bad:'광역이 약해 물량 웨이브(분열체·광란)에 밀릴 수 있음 → 울산급 호위함·천무 같은 광역 유닛 1~2기 곁들이기'},
   // S36 총격대 덱: 방어력 깎기(흑표·드론봇·천산)으로 강시·방패병·철갑귀의 방어력을 깎아 총격대 화력을 살림
   {name:'기갑 돌파조',icon:'',color:'#ff9f6e',core:['이순신급 구축함','무인잠수정대','천왕봉급 상륙함'],role:'총격대 화력 + 방어력 깎기로 강시·방패병을 뚫는 조합',
-   good:'방어력 깎기가 겹겹이 쌓여 단단한 적도 녹고, 감속·기절로 광분한 좀비도 붙잡음',bad:'맷집 높은 적(치유체·심연의 군주)은 총격대로 상대 → 깎기 유닛이 빠지면 강시가 버팀 → 방어력 깎기 유닛을 잠가두기'},
+   good:'방어력 깎기가 겹겹이 쌓여 단단한 적도 녹고, 감속·기절로 광분한 좀비도 붙잡음',bad:'마법 저항 높은 적(치유체·심연의 군주)은 총격대로 상대 → 깎기 유닛이 빠지면 강시가 버팀 → 방어력 깎기 유닛을 잠가두기'},
   // S36 포격대 덱: 방어력 깎기(천무·아파치)으로 포격대 화력을 살림 — 강시·방패병은 원래 포격대에 약함
   {name:'포격 집중조',icon:'',color:'#79c0ff',core:['윤영하급 고속함','MH-60R 시호크','안창호급 잠수함'],role:'광역 포격대 포격으로 물량과 강시를 한꺼번에 정리',
-   good:'후반 물량 웨이브와 강시·방패병에 가장 강함',bad:'치유체·철갑귀처럼 맷집 높은 적은 포격이 잘 안 들어감 → 저격대 유닛을 1~2개 섞어두기'},
+   good:'후반 물량 웨이브와 강시·방패병에 가장 강함',bad:'치유체·철갑귀처럼 마법 저항 높은 적은 포격이 잘 안 들어감 → 저격대 유닛을 1~2개 섞어두기'},
   // S35 저격대 + 강화: 저격대는 깎기가 필요 없는 대신 기본 화력이 낮음 → 강화(버프)를 1.5배로 받아 제값
   {name:'강화 지원조',icon:'',color:'#7ee787',core:['해군특임대','홍상어 호위함','소양급 군수지원함'],role:'저격대 화력을 강화(버프) 유닛으로 끌어올리는 조합 — 방어력 깎기 없이도 모든 난이도 대응',
    good:'어떤 방어력이든 그대로 들어가고, 강화 효과를 1.5배로 받음',bad:'강화 유닛이 빠지면 화력이 평범 → 무인탐색정·소양급 군수지원함 등 강화 유닛을 곁에 두기'},
@@ -6238,6 +6241,8 @@ const ROLES={
   '기절':{c:'#f2cc60',d:'잠깐 멈춰 세워요 (보스는 절반, 풀린 직후 잠깐 면역)'},
   '감속':{c:'#79c0ff',d:`걸음을 느리게 — 같은 기술끼리는 안 겹치고 합쳐도 최대 ${Math.round(SLOW_CAP*100)}%`},
   '방어력 깎기':{c:'#f0955e',d:`방어력 깎기 — 좀비 방어력 점수를 빼서 총격대 피해 증가. 다른 유닛끼리 더해지고 최대 ${BRK_CAP}(풀깎)`},
+  '저항 깎기':{c:'#79c0ff',d:`저항 깎기 — 좀비 마법 저항 점수를 빼서 포격대 피해 증가. 다른 유닛끼리 더해지고 최대 ${MBRK_CAP}`},
+  '잃은%':{c:'#9ecbff',d:'잃은 체력 비례 피해 — 좀비가 많이 다쳤을수록 더 아파요'},
   '증폭':{c:'#d2a8ff',d:`표적 지정 — 받는 피해 증가, 합쳐도 최대 ${Math.round(AMP_CAP*100)}%`},
   '최대%':{c:'#ff7b72',d:'최대 체력 비례 피해 — 튼튼한 적에게 강함 (보스는 절반·초당 한도)'},
   '현재%':{c:'#ffa198',d:'남은 체력 비례 피해 — 체력 많을 때 강함'},
@@ -6269,16 +6274,16 @@ function renderRoleCov(){
     +`<br><span class="miss">${ROLE_RULE}</span>`;
 }
 // ===== S33 빠진 역할 알림 — 쉬움·보통에서만(어려움↑·무한은 절대 안 뜸). 한 번에 하나, 같은 역할은 2웨이브 넘게 쉬고, 한 판에 3번까지 =====
-const ROLE_SHORT={'지속 강화':'불·독 피해 늘리기','기절':'잠깐 멈춰 세우기','감속':'걸음 느리게','방어력 깎기':'방어력 낮추기','증폭':'받는 피해 늘리기','최대%':'최대 체력 비례 피해',
+const ROLE_SHORT={'지속 강화':'불·독 피해 늘리기','기절':'잠깐 멈춰 세우기','감속':'걸음 느리게','방어력 깎기':'방어력 낮추기','저항 깎기':'마법 저항 낮추기','잃은%':'잃은 체력 비례','증폭':'받는 피해 늘리기','최대%':'최대 체력 비례 피해',
   '현재%':'남은 체력 비례 피해','처형':'빈사 적 바로 처치','보스':'보스에게 추가 피해','광역':'여러 마리 한꺼번에',
   '강화':'옆 아군 힘 올리기','경제':'골드 벌기','지속':'불·독 지속 피해'};
-const HINT_ORDER=['광역','감속','기절','강화','방어력 깎기','처형','지속','증폭','최대%','현재%','경제','보스'];
+const HINT_ORDER=['광역','감속','기절','강화','방어력 깎기','저항 깎기','처형','지속','증폭','최대%','현재%','잃은%','경제','보스'];
 // S34 덱 공격 속성 판단: 총격대가 많으면 방어력 깎기, 포격대가 많으면 방어력 깎기, 저격대가 많으면 둘 다 필요 없음
-const BRK_TIP='총격대 덱 → 방어력 깎기, 포격대·저격대 덱은 필요 없는 대신 강화(버프) 유닛과 짝';
+const BRK_TIP='총격대 덱 → 방어력 깎기, 포격대 덱 → 저항 깎기, 저격대 덱 → 강화(버프) 유닛과 짝';
 function teamDt(){const c={phys:0,magic:0,pierce:0};const add=t=>{const u=t&&U[t.name];if(!u||u.junk||u.cd>=9999)return;c[u.dt]=(c[u.dt]||0)+1;};
   try{SLOTS.forEach(s=>add(s.tower));resList().forEach(add);}catch(_){}
   return c.magic>c.phys&&c.magic>=c.pierce?'magic':c.pierce>c.phys&&c.pierce>c.magic?'pierce':'phys';}
-function brkRole(){const d=teamDt();return d==='phys'?'방어력 깎기':null; /* 13차: 원래 포격대면 방어력 깎기 */}
+function brkRole(){const d=teamDt();return d==='phys'?'방어력 깎기':d==='magic'?RP2_MBRK:null;}
 const HINT_GAP=20000,HINT_SHOW=15000,HINT_MAX=3;
 function hintJosa(w){const c=(w||'').charCodeAt(w.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'가';}
 function hintOn(){return !!(G&&!G.over&&!G.endless&&(G.diff==='쉬움'||G.diff==='보통'));}
@@ -6299,7 +6304,7 @@ function roleHint(trigger){try{
   if(G.hintT!=null&&G.t-G.hintT<HINT_GAP)return null;
   const tm=teamRoleSet(),th=hintThreats(),br=brkRole();
   if(th['방어력 깎기']){delete th['방어력 깎기'];if(br)th[br]=1;} // 단단한 적: 우리 덱 속성에 맞는 깎기만
-  const isB=r=>r==='방어력 깎기';
+  const isB=r=>r===RP2_BRK||r===RP2_MBRK;
   const ok=r=>(!isB(r)||r===br)&&!tm.any[r]&&(G.hintCnt[r]||0)<HINT_MAX&&!(G.hintSeen[r]!=null&&G.wave-G.hintSeen[r]<3)&&hintUnits(r).length;
   let role=['보스',br].find(r=>r&&th[r]&&ok(r)),threat=!!role;
   if(!role&&teamDt()==='pierce'&&G.wave>=3&&ok('강화')){role='강화';threat=true;} // S35 저격대 덱 → 강화 유닛
@@ -6307,7 +6312,7 @@ function roleHint(trigger){try{
   if(!role&&(tm.n>=4||G.wave>=2)&&!(G.hintT!=null&&G.t-G.hintT<HINT_GAP*3))role=HINT_ORDER.find(ok);
   if(!role)return null;
   const us=hintUnits(role).map(n=>`[${RARITY[U[n].t].name}] ${shortName(n)}`);
-  const why=threat?(role==='보스'?'곧 보스가 와요! ':role==='방어력 깎기'?"단단한 적이 와요 — 총격대 위주 덱은 '방어력 깎기'와 잘 맞아요! ":role==='강화'?"저격대 위주 덱은 '강화'(버프) 유닛과 함께일 때 가장 세요! ":'곧 단단한 적이 와요! '):'';
+  const why=threat?(role==='보스'?'곧 보스가 와요! ':role==='방어력 깎기'?"단단한 적이 와요 — 총격대 위주 덱은 '방어력 깎기'와 잘 맞아요! ":role===RP2_MBRK?"단단한 적이 와요 — 포격대 위주 덱은 '저항 깎기'와 잘 맞아요! ":role==='강화'?"저격대 위주 덱은 '강화'(버프) 유닛과 함께일 때 가장 세요! ":'곧 단단한 적이 와요! '):'';
   const msg=`${why}지금 우리 편에 <b>'${role}'</b>(${ROLE_SHORT[role]||''})${hintJosa(role)} 없어요 — <u>${us.join(' · ')}</u> 계열을 노려보세요`;
   G.hintSeen[role]=G.wave;G.hintCnt[role]=(G.hintCnt[role]||0)+1;G.hintT=G.t;
   G.hint={role,msg,t:G.t};G.hintLog.push({role,wave:G.wave,trigger,t:G.t});
@@ -6324,7 +6329,7 @@ function hintOpen(){try{const h=G&&G.hint;if(!h)return;openBook();bookRole=null;
 function unitTags(u){const fx=[];if(u.splash)fx.push('광역');if(u.slow)fx.push(`둔화${Math.round((1-u.slow)*100)}%`);if(u.dot)fx.push(u.dot.ps?'독':'지속피해');
   if(u.bossBonus)fx.push('보스특화');if(u.buff)fx.push('버프');if(u.debuff)fx.push('표적지정');
   if(u.execute)fx.push('처형');if(u.rampage)fx.push('성장');if(u.supply)fx.push('보급');if(u.gold)fx.push('골드');
-  if(u.stun)fx.push(u.stunP?`기절${Math.round(u.stunP*100)}%확률`:'스턴');if(u.armBrk)fx.push(`방어력 깎기−${u.armBrk}`);if(u.maxHpPct)fx.push('최대체력딜');if(u.curHpPct)fx.push('현재체력딜');if(!fx.length&&isBasicTier(u))fx.push('기본 공격만');return fx;}
+  if(u.stun)fx.push(u.stunP?`기절${Math.round(u.stunP*100)}%확률`:'스턴');if(u.armBrk)fx.push(`방어력 깎기−${u.armBrk}`);if(u.mBrk)fx.push(`저항 깎기−${u.mBrk}`);if(u.maxHpPct)fx.push('최대체력딜');if(u.curHpPct)fx.push('현재체력딜');if(u.lostHpPct)fx.push('잃은체력딜');if(!fx.length&&isBasicTier(u))fx.push('기본 공격만');return fx;}
 // S36: 이병·일병·상병은 특수능력 없음 — 능력은 병장부터
 function isBasicTier(u){return !!u&&(u.t==='common'||u.t==='uncommon'||u.t==='special');}
 function renderCraft(){
@@ -6406,18 +6411,18 @@ function openBook(){if(G&&G.paused){log('기술 카드를 먼저 골라 주세�
 function closeBook(){document.getElementById('book').classList.add('hidden');}
 function bookToggle(name){bookGo(name);}
 // ===== 28차: 도감 좀비 탭 (보여 주기만 함 — 능력치는 ZTYPE·MISSIONS 값을 그대로 읽음) =====
-const ZDEX=[["normal","좀비","좀비","n","1웨이브부터","가장 흔한 좀비예요. 특별한 능력은 없지만 숫자가 많아요.","아무 유형이나 잘 들어요. 폭발형으로 몰려 있을 때 한꺼번에 잡으면 편해요."],["runner","광란","광란","n","2웨이브부터","체력은 절반인데 두 배 가까이 빨라요.","느려지게 하는 부대를 길모퉁이에 두고 연사형으로 빨리 정리하세요."],["tank","강시","강시","n","5웨이브부터","느리지만 체력이 많고 방어력이 높아 총알이 잘 안 들어요.","폭발형이 잘 들어요. 맷집이 거의 없어서 한 방씩 크게 깎여요."],["screamer","괴성꾼","괴성꾼","n","6웨이브부터","4초마다 소리를 질러 주변 좀비를 3초 동안 더 빠르게 만들어요.","기절시키면 소리를 못 질러요. 보이면 먼저 잡으세요."],["splitter","분열체","분열체","n","8웨이브부터","쓰러지면 작은 좀비 2마리로 갈라져요.","폭발형이나 지속피해형으로 갈라진 좀비까지 함께 잡으세요."],["armored","철갑귀","철갑귀","n","9웨이브부터","방어력과 맷집이 둘 다 높아 연사형도 폭발형도 잘 안 들어요.","관통형이 잘 들어요. 방어력을 깎는 부대를 함께 쓰면 더 빨라요."],["shielded","방패병","방패병","n","11웨이브부터","체력의 절반만큼 보호막이 있어서 보호막부터 깎아야 해요.","폭발형이 잘 들어요. 연사형 총알은 방패에 많이 막혀요."],["healer","치유체","치유체","n","14웨이브부터","가까이 있는 좀비들의 체력을 계속 채워 줘요.","가장 먼저 잡으세요. 연사형이 잘 들고 폭발형은 덜 들어요."],["boss","보스","보스","b","5웨이브마다","다른 좀비 떼를 이끌고 나와요. 기절과 느려짐이 절반만 통해요.","관통형을 중심으로, 방어력을 깎는 부대와 함께 쓰세요."],["final","변종 군주","변종 군주","b","30웨이브 마지막","마지막 웨이브의 우두머리예요. 체력이 보스의 세 배가 넘고, 강시와 광란을 데리고 나와요.","관통형 큰 화력을 모으고 방어력을 깎으세요. 스킬은 이때를 위해 아껴 두면 좋아요."],["m0","거대 골렘 좀비","거대 골렘","m","미션 1","특별한 능력이 없는 첫 미션 보스예요.","아무 유형이나 괜찮아요. 미션을 연습해 보기 좋아요."],["m1","부패 거인","부패 거인","m","미션 2","느려지게 하기가 다른 보스보다도 절반만 통해요.","느리게 만들기보다 연사형과 관통형으로 세게 때리세요."],["m2","강철 골렘","강철 골렘","m","미션 3","방어력이 가장 높아 연사형 총알이 거의 튕겨요.","관통형과 폭발형이 잘 뚫어요."],["m3","역병 군주","역병 군주","m","미션 4","주변 좀비들의 체력을 계속 채워 줘요.","폭발형과 지속피해형으로 주변 좀비부터 정리하세요."],["m4","파멸의 타이탄","타이탄","m","미션 5","기절이 아예 안 통해요.","관통형과 폭발형의 큰 화력으로 밀어붙이세요."],["m5","심연의 군주","심연","m","미션 6","맷집이 가장 좋아서 폭발형 피해를 크게 줄여요.","연사형과 관통형이 잘 들어요."],["m6","종말의 화신","종말의 화신","m","미션 7","한 번 쓰러져도 체력 30%로 다시 일어나요.","다시 일어날 것을 생각해 지속피해형으로 끝까지 깎으세요."]];
+const ZDEX=[["normal","좀비","좀비","n","1웨이브부터","가장 흔한 좀비예요. 특별한 능력은 없지만 숫자가 많아요.","아무 유형이나 잘 들어요. 폭발형으로 몰려 있을 때 한꺼번에 잡으면 편해요."],["runner","광란","광란","n","2웨이브부터","체력은 절반인데 두 배 가까이 빨라요.","느려지게 하는 부대를 길모퉁이에 두고 연사형으로 빨리 정리하세요."],["tank","강시","강시","n","5웨이브부터","느리지만 체력이 많고 방어력이 높아 총알이 잘 안 들어요.","폭발형이 잘 들어요. 마법 저항이 거의 없어서 한 방씩 크게 깎여요."],["screamer","괴성꾼","괴성꾼","n","6웨이브부터","4초마다 소리를 질러 주변 좀비를 3초 동안 더 빠르게 만들어요.","기절시키면 소리를 못 질러요. 보이면 먼저 잡으세요."],["splitter","분열체","분열체","n","8웨이브부터","쓰러지면 작은 좀비 2마리로 갈라져요.","폭발형이나 지속피해형으로 갈라진 좀비까지 함께 잡으세요."],["armored","철갑귀","철갑귀","n","9웨이브부터","방어력과 마법 저항이 둘 다 높아 연사형도 폭발형도 잘 안 들어요.","관통형이 잘 들어요. 방어력을 깎는 부대를 함께 쓰면 더 빨라요."],["shielded","방패병","방패병","n","11웨이브부터","체력의 절반만큼 보호막이 있어서 보호막부터 깎아야 해요.","폭발형이 잘 들어요. 연사형 총알은 방패에 많이 막혀요."],["healer","치유체","치유체","n","14웨이브부터","가까이 있는 좀비들의 체력을 계속 채워 줘요.","가장 먼저 잡으세요. 연사형이 잘 들고 폭발형은 덜 들어요."],["boss","보스","보스","b","5웨이브마다","다른 좀비 떼를 이끌고 나와요. 기절과 느려짐이 절반만 통해요.","관통형을 중심으로, 방어력을 깎는 부대와 함께 쓰세요."],["final","변종 군주","변종 군주","b","30웨이브 마지막","마지막 웨이브의 우두머리예요. 체력이 보스의 세 배가 넘고, 강시와 광란을 데리고 나와요.","관통형 큰 화력을 모으고 방어력을 깎으세요. 스킬은 이때를 위해 아껴 두면 좋아요."],["m0","거대 골렘 좀비","거대 골렘","m","미션 1","특별한 능력이 없는 첫 미션 보스예요.","아무 유형이나 괜찮아요. 미션을 연습해 보기 좋아요."],["m1","부패 거인","부패 거인","m","미션 2","느려지게 하기가 다른 보스보다도 절반만 통해요.","느리게 만들기보다 연사형과 관통형으로 세게 때리세요."],["m2","강철 골렘","강철 골렘","m","미션 3","방어력이 가장 높아 연사형 총알이 거의 튕겨요.","관통형과 폭발형이 잘 뚫어요."],["m3","역병 군주","역병 군주","m","미션 4","주변 좀비들의 체력을 계속 채워 줘요.","폭발형과 지속피해형으로 주변 좀비부터 정리하세요."],["m4","파멸의 타이탄","타이탄","m","미션 5","기절이 아예 안 통해요.","관통형과 폭발형의 큰 화력으로 밀어붙이세요."],["m5","심연의 군주","심연","m","미션 6","마법 저항이 가장 높아서 폭발형 피해를 크게 줄여요.","연사형과 관통형이 잘 들어요."],["m6","종말의 화신","종말의 화신","m","미션 7","한 번 쓰러져도 체력 30%로 다시 일어나요.","다시 일어날 것을 생각해 지속피해형으로 끝까지 깎으세요."]];
 const ZDEXG=[["n","길에서 만나는 좀비","웨이브가 올라갈수록 새로운 좀비가 섞여 나와요."],["b","웨이브 보스","보스는 기절과 느려짐이 절반만 통해요."],["m","미션 보스","직접 불러내는 보스예요. 정해진 웨이브 안에 못 잡으면 그 판은 져요. 어려움과 지옥에서는 체력이 훨씬 높아요."]];
 let bookTab='u';
 function setBookTab(k){bookTab=k==='z'?'z':'u';bookPath=[];bookOpenUnit=null;renderBook();const b=document.getElementById('bookInner');if(b)b.scrollTop=0;}
 function bookTabs(){return `<div class="bkTabs"><button class="${bookTab==='u'?'on':''}" onclick="setBookTab('u')">부대</button><button class="${bookTab==='z'?'on':''}" onclick="setBookTab('z')">좀비</button></div>`;}
 function zdLv(v){return v<=.3?'낮음':v<=.6?'보통':v<1?'높음':'매우 높음';}
-function zdexHTML(){let h='<p class="bkNote"><b>방어력</b>이 높으면 연사형이, <b>맷집</b>이 높으면 폭발형이 덜 들어요. 관통형은 둘 다 잘 뚫어요.</p>';
+function zdexHTML(){let h='<p class="bkNote"><b>방어력</b>이 높으면 연사형이, <b>마법 저항</b>이 높으면 폭발형이 덜 들어요. 관통형은 둘 다 잘 뚫어요.</p>';
   for(const [g,gn,gd] of ZDEXG){h+=`<h3 class="zdH">${gn}<small>${gd}</small></h3><div class="zdG">`;
     for(const [k,n,f,gg,w,tr,vs] of ZDEX){if(gg!==g)continue;const m=k[0]==='m'?MISSIONS[+k.slice(1)]:null,z=m?null:ZTYPE[k],im=SKIN.z[k];
       const ar=m?(m.armX||1):z.armP,mr=m?(m.mresX||1):z.mresP;
       h+=`<div class="zdC">${im?`<img src="${im.src}" alt="">`:'<i></i>'}<div><b class="zdN">${n}</b><span class="zdW">${w}</span>`
-        +`<p class="zdS">${m?`체력 <b>보통 좀비의 ${m.hpMul}배</b> · 제한 <b>${m.limit}웨이브</b>`:`체력 <b>${z.hp}배</b> · 빠르기 <b>${z.spd}</b>`} · 방어력 <b>${zdLv(ar)}</b> · 맷집 <b>${zdLv(mr)}</b></p>`
+        +`<p class="zdS">${m?`체력 <b>보통 좀비의 ${m.hpMul}배</b> · 제한 <b>${m.limit}웨이브</b>`:`체력 <b>${z.hp}배</b> · 빠르기 <b>${z.spd}</b>`} · 방어력 <b>${zdLv(ar)}</b> · 마법 저항 <b>${zdLv(mr)}</b></p>`
         +`<p>${tr}</p><p class="zdV">${vs}</p>${m?`<p class="zdR">잡으면 ${m.rw}</p>`:''}</div></div>`;}
     h+='</div>';}
   return h;}
@@ -6514,7 +6519,7 @@ function a3Img(n,cl){const s=a3Ico(n);return s?'<img class="'+(cl||'')+'" alt=""
 const A3DS={phys:'소총·기관총·장갑차',magic:'박격포·자주포·미사일',pierce:'대전차·저격·특수부대'};
 const A3EX={phys:['소총단정','기관총단정','인천급 호위함'],magic:['유탄단정','함포정','울산급 호위함'],pierce:['로켓단정','저격단정','홍상어 호위함']};
 function a3UpgHtml(){const mine=a3Mine(),TO=TIER_ORDER;let s='';
-  const h='<p class="a3Note">강화하면 그 묶음 유닛 모두가 세져요.'+(X32.crack?' 총격은 방어력에, 포격은 맷집에 막히고 저격은 둘 다 무시해요.':' 그림은 지금 가진 유닛이에요.')+'</p><div class="a3Ug">'+['phys','magic','pierce'].map(dt=>{
+  const h='<p class="a3Note">강화하면 그 묶음 유닛 모두가 세져요.'+(X32.crack?' 총격은 방어력에, 포격은 마법 저항에 막히고 저격은 둘 다 무시해요.':' 그림은 지금 가진 유닛이에요.')+'</p><div class="a3Ug">'+['phys','magic','pierce'].map(dt=>{
     const ns=Object.keys(mine).filter(n=>U[n]&&U[n].dt===dt).sort((a,b)=>(TO.indexOf(U[b].t)-TO.indexOf(U[a].t))||(mine[b]-mine[a]));
     const lv=G.upg[dt]||0,c=upgCost(lv),ok=G.gold>=c;s+=dt+lv+ok+ns.join(',')+'|';
     const ex=ns.length?ns.slice(0,4):A3EX[dt].filter(n=>U[n]);
@@ -6562,9 +6567,10 @@ function unitCardFill(){try{const el=document.getElementById('unitCard');if(!el)
 // --- 11차: 깎기·저격 한 줄 설명 / 도감 '쓰이는 곳' ---
 function a3ExTxt(n){const u=U[n];if(!u)return [];const o=[];
   if(u.armBrk)o.push(['방어력 깎기','좀비 방어력을 낮춰 총격대가 더 세게 때려요']);
+  if(u.mBrk)o.push(['저항 깎기','좀비 마법 저항을 낮춰 포격대가 더 세게 때려요']);
   if(u.dot&&u.dot.ps)o.push(['독','맞을수록 쌓여요(최대 5겹)']);else if(u.dot)o.push(['불','가장 센 불 1개만 붙어요 — 독보다 세지만 안 겹쳐요']);
-  if(u.dt==='pierce')o.push(['저격대','방어력·맷집을 무시하고 그대로 때려요 — 단단한 좀비에 강해요']);
-  if(u.dt==='magic')o.push(['포격대','방어력은 그대로 뚫지만 좀비 맷집에 막혀요']);
+  if(u.dt==='pierce')o.push(['저격대','방어력·마법 저항을 무시하고 그대로 때려요 — 단단한 좀비에 강해요']);
+  if(u.dt==='magic')o.push(['포격대','방어력은 그대로 뚫지만 좀비 마법 저항에 막혀요']);
   return o;}
 function a3ExHtml(n,cls){const o=a3ExTxt(n);return o.length?'<div class="'+cls+'">'+o.map(x=>'<p><b>'+x[0]+'</b> '+x[1]+'</p>').join('')+'</div>':'';}
 function a3UsedHtml(cur,inv,TN){const TO=TIER_ORDER;
@@ -6778,19 +6784,22 @@ renderOdds();showStart();requestAnimationFrame(loop);
 // ===== 역할안 v2 화면 도우미 — ① 역할 이름표·지속효과 한 줄 ② 덱 역할 게이지 ③ 같이 쓰면 좋은 유닛 =====
 // 시뮬(가짜 화면)에서는 아무것도 안 그림: document.body 가 없으면 바로 끝
 // 13차: 방어력 깎기 줄 없앰 → 5줄 (기절·감속·방어력 깎기·강화·지속)
-const RP2_G=[['stun','기절'],['slow','감속'],['brk',RP2_BRK],['buff','강화'],['dot','지속']];
-const RP2_GK={stun:'stun',slow:'slow',brk:'brk',buff:'buff',dot:'dot',dotAmp:'dot'};
+const RP2_G=[['stun','기절'],['slow','감속'],['brk',RP2_BRK],['mbrk',RP2_MBRK],['buff','강화'],['dot','지속']];
+const RP2_GK={stun:'stun',slow:'slow',brk:'brk',mbrk:'mbrk',buff:'buff',dot:'dot',dotAmp:'dot'};
 function rpOk(){return typeof document!=='undefined'&&!!document.body&&typeof document.querySelector==='function';}
 function rpP(x){return Math.round(x*100);}
 function rpS(ms){return +(ms/1000).toFixed(1);}
 function rpDt(k){try{return (DT_NAME&&DT_NAME[k])||k;}catch(_){return k;}}
 function rpKindOf(u){if(!u)return '';if(u.rpKind)return u.rpKind;
-  return u.stun?'stun':u.slow?'slow':u.armBrk?'brk':u.buff?'buff':u.debuff?'amp':u.dot?'dot':u.execute?'exec':(u.bossBonus||0)>1?'boss':u.maxHpPct?'maxpct':'';}
+  return u.stun?'stun':u.slow?'slow':u.armBrk?'brk':u.mBrk?'mbrk':u.buff?'buff':u.debuff?'amp':u.dot?'dot':u.execute?'exec':(u.bossBonus||0)>1?'boss':u.maxHpPct?'maxpct':'';}
 // 지속효과 한 줄 (처음 보는 사람도 읽히게)
-function rpPassiveText(n){const u=U[n];if(!u)return '';const k=rpKindOf(u);
+function rpPctText(u){const f=x=>+(x*100).toFixed(1);return [u.curHpPct?`남은 체력의 ${f(u.curHpPct)}%`:'',u.lostHpPct?`잃은 체력의 ${f(u.lostHpPct)}%`:'',u.maxHpPct?`최대 체력의 ${f(u.maxHpPct)}%`:''].filter(Boolean).map(t=>'공격마다 '+t+' 추가 피해').join(' · ');}
+function rpPassiveText(n){const u=U[n];if(!u)return '';const a=rpPassive0(n),b=rpPctText(u);return rpKindOf(u)==='maxpct'?b:[a,b].filter(Boolean).join(' · ');}
+function rpPassive0(n){const u=U[n];if(!u)return '';const k=rpKindOf(u);
   if(k==='stun')return u.stunEvery?`${rpS(u.stunEvery)}초마다 다음 공격이 ${rpS(u.stun)}초 기절${(u.splash||0)>0?' (맞은 좀비 모두)':''}`:`공격마다 ${rpS(u.stun)}초 기절`;
   if(k==='slow')return `맞은 좀비 ${rpP(1-u.slow)}% 느리게 (${rpS(u.slowDur||1000)}초)`;
   if(k==='brk')return `맞은 좀비 방어력 −${u.armBrk} → ${rpDt('phys')} 피해 증가`;
+  if(k==='mbrk')return `맞은 좀비 마법 저항 −${u.mBrk} → ${rpDt('magic')} 피해 증가`;
   if(k==='buff'){const a=[];if(u.buff.dmg>1)a.push(`공격력 +${rpP(u.buff.dmg-1)}%`);if(u.buff.as>1)a.push(`공격속도 +${rpP(u.buff.as-1)}%`);return `사거리 안 아군 ${a.join(' · ')}`;}
   if(k==='amp')return `사거리 안 좀비가 받는 피해 +${rpP(u.debuff-1)}%`;
   if(k==='dot')return u.dot.ps?`독: 맞을수록 쌓여요(최대 5겹) · 겹당 초당 ${u.dot.dps} 피해 ${rpS(u.dot.dur)}초`:`맞은 좀비에 불 · 초당 ${u.dot.dps} 피해 ${rpS(u.dot.dur)}초 (가장 센 불 1개만)`;
@@ -6809,13 +6818,13 @@ function rpLine(n,cls){const t=rpPassiveText(n);if(!t)return '';const f=rpForms(
 // 그 유닛이 덱에 주는 역할(지속효과 1, 스킬로만 생기면 0.5)
 function rpBurns(n){const u=U[n];if(!u)return false;if(u.dot)return true;try{return (SKILLS[n]||[]).some(s=>s.fx==='burn'||s.fx==='poison'||s.fx==='field');}catch(_){return false;}}
 function rpEff(n){const u=U[n],o={};if(!u||u.junk)return o;
-  if(u.stun)o.stun=1;if(u.slow)o.slow=1;if(u.armBrk)o.brk=1;if(u.buff)o.buff=1;if(u.dot)o.dot=1;
-  try{for(const s of (SKILLS[n]||[])){const k=s.fx==='stun'?'stun':s.fx==='slow'?'slow':s.fx==='shred'?'brk':(s.fx==='burn'||s.fx==='poison'||s.fx==='field')?'dot':(s.fx==='mine'||(s.fx==='bomb'&&s.ms))?'stun':s.fx==='rally'?'buff':null;if(k&&!o[k])o[k]=0.5;}}catch(_){}
+  if(u.stun)o.stun=1;if(u.slow)o.slow=1;if(u.armBrk)o.brk=1;if(u.mBrk)o.mbrk=1;if(u.buff)o.buff=1;if(u.dot)o.dot=1;
+  try{for(const s of (SKILLS[n]||[])){const k=s.fx==='stun'?'stun':s.fx==='slow'?'slow':s.fx==='shred'?(s.m?'mbrk':'brk'):(s.fx==='burn'||s.fx==='poison'||s.fx==='field')?'dot':(s.fx==='mine'||(s.fx==='bomb'&&s.ms))?'stun':s.fx==='rally'?'buff':null;if(k&&!o[k])o[k]=0.5;}}catch(_){}
   return o;}
 function rpBoard(){const names={};try{for(const s of SLOTS){const b=s.tower;if(b&&U[b.name])names[b.name]=(names[b.name]||0)+1;}}catch(_){}return names;}
-function rpDeck(){const nm=rpBoard(),sum={stun:0,slow:0,brk:0,buff:0,dot:0},dt={phys:0,magic:0,pierce:0};
+function rpDeck(){const nm=rpBoard(),sum={stun:0,slow:0,brk:0,mbrk:0,buff:0,dot:0},dt={phys:0,magic:0,pierce:0};
   for(const n in nm){const e=rpEff(n);for(const k in e)sum[k]+=e[k];const u=U[n];if(u&&!u.junk&&u.cd<9999)dt[u.dt]=(dt[u.dt]||0)+nm[n];}
-  const need={stun:1,slow:1,brk:dt.phys>0,buff:1,dot:1};return {nm,sum,need,dt};}
+  const need={stun:1,slow:1,brk:dt.phys>0,mbrk:dt.magic>0,buff:1,dot:1};return {nm,sum,need,dt};}
 function rpGap(){const d=rpDeck();return RP2_G.map(g=>g[0]).filter(k=>d.need[k]&&d.sum[k]<=0);}
 function rpTi(n){try{const r=typeof rankOf==='function'?rankOf(n):U[n].t,i=TIER_ORDER.indexOf(r);return i>=0?i:tIdx(r);}catch(_){return 0;}}
 // 같이 쓰면 좋은 유닛 1~3개 (이유 한 줄씩)
@@ -6827,6 +6836,7 @@ function rpReco(n,max){const u=U[n];if(!u)return [];max=max||3;const k0=rpKindOf
     const k=v.rpKind;let sc=0,why='';const pair=(s,w)=>{if(s>sc){sc=s;why=w;}};
     if(u.dt==='pierce'&&k==='buff')pair(3,`${rpDt('pierce')}는 강화를 더 크게 받아요`);
     if(u.dt==='phys'&&k==='brk')pair(3,`방어력을 깎아 ${rpDt('phys')} 피해가 늘어요`);
+    if(u.dt==='magic'&&k==='mbrk')pair(3,`마법 저항을 깎아 ${rpDt('magic')} 피해가 늘어요`);
     if(rpBurns(n)&&k==='dotAmp')pair(3.3,`이 유닛의 불·독 피해 +${rpP(v.dotAmp)}%`);
     if(k0==='dotAmp'&&rpBurns(c))pair(3.3,'불·독을 붙여 줘야 지속 강화가 힘을 내요');
     if(k0==='buff'&&v.dt==='pierce'&&k!=='buff')pair(2.6,`${rpDt('pierce')}라 강화를 더 크게 받아요`);
@@ -6834,6 +6844,7 @@ function rpReco(n,max){const u=U[n];if(!u)return [];max=max||3;const k0=rpKindOf
     if(k0==='stun'&&(k==='exec'||k==='boss'||k==='maxpct'))pair(2.2,`멈춘 좀비에게 피해 +${rpP(SY.stun-1)}%`);
     if(k0==='exec'&&k==='brk')pair(2.4,`깎인 좀비는 처형 기준 +${rpP(SY.brkExec)}%`);
     if(k0==='brk'&&v.dt==='phys'&&k!=='brk')pair(2.3,`깎은 방어력만큼 ${rpDt('phys')} 피해가 커져요`);
+    if(k0==='mbrk'&&v.dt==='magic'&&k!=='mbrk')pair(2.3,`깎은 저항만큼 ${rpDt('magic')} 피해가 커져요`);
     const gk=RP2_GK[k];if(gk&&gap.includes(gk)){const nm=(RP2_G.find(g=>g[0]===gk)||[])[1];if(sc<1.6){sc=1.6;why=`지금 덱에 ${nm} 없음`;}else sc+=0.6;}
     if(!sc)continue;
     if(bd[c])sc-=0.8;sc-=0.25*Math.abs(rpTi(c)-rpTi(n));
@@ -6926,7 +6937,7 @@ function rpMissList(k){const L=[];for(const n in U){const u=U[n];if(!u||u.junk)c
   L.sort((a,b)=>a.ti-b.ti||b.v-a.v||(a.n<b.n?-1:1));return L;}
 function rpMissWhy(n,k,v){const u=U[n];
   if(v>=1&&rpKindOf(u)===k){const t=rpPassiveText(n);if(t)return t;}
-  if(v>=1){if(k==='stun')return '맞은 좀비를 잠깐 멈춰요';if(k==='slow')return '맞은 좀비를 느리게 해요';if(k==='brk')return `맞은 좀비 방어력 −${u.armBrk}`;
+  if(v>=1){if(k==='stun')return '맞은 좀비를 잠깐 멈춰요';if(k==='slow')return '맞은 좀비를 느리게 해요';if(k==='brk')return `맞은 좀비 방어력 −${u.armBrk}`;if(k==='mbrk')return `맞은 좀비 마법 저항 −${u.mBrk}`;
     if(k==='buff')return '주변 우리 편을 강하게 해요';if(k==='dot')return u.dot&&u.dot.ps?'독: 맞을수록 쌓여요(최대 5겹)':'맞은 좀비에 불';}
   const f=rpForms(n);return '스킬로 채워요'+(f.length?' · '+f.join(' · '):'');}
 function rpMiss(k){try{rpCss();let el=document.getElementById('rpMiss');if(el)el.remove();
@@ -7042,6 +7053,7 @@ body:has(#unitCard:not(.hidden)) #bdHud{visibility:hidden;}
 // --- ③ 버프·디버프 표 ---
 const RP3_GL={
   brk:'<path class="gl" d="M12 3.5l6.5 2.6v4.6c0 4.3-2.8 7.6-6.5 9.4-3.7-1.8-6.5-5.1-6.5-9.4V6.1z"/><path class="gl" d="M12.6 7.5l-2.4 4h3.3l-2.2 4.6"/>',
+  mbrk:'<path class="gl" d="M12 3.5l6.5 2.6v4.6c0 4.3-2.8 7.6-6.5 9.4-3.7-1.8-6.5-5.1-6.5-9.4V6.1z"/><path class="gl" d="M12.6 7.5l-2.4 4h3.3l-2.2 4.6"/>',
   amp:'<circle class="gl" cx="12" cy="12" r="6"/><circle class="gl f" cx="12" cy="12" r="2.2"/><path class="gl" d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
   slow:'<path class="gl" d="M7 4h10M7 20h10M8 4c0 5 8 6 8 16M16 4c0 5-8 6-8 16"/>',
   stun:'<path class="gl f" d="M13.5 2.5L5.5 13.5h5.2l-1.4 8 8.2-11.3h-5.2z"/>',
@@ -7058,7 +7070,7 @@ function rp3Row(k,c,name,val,p,n){return '<div class="bdR" style="--c:'+c+'"><sp
 let RP3_RALLY=0;
 function rp3RallyMax(){if(RP3_RALLY)return RP3_RALLY;let m=0;try{for(const n in SKILLS)for(const s of (SKILLS[n]||[]))if(s&&s.fx==='rally'&&s.dur>m)m=s.dur;}catch(_){}RP3_RALLY=m||4000;return RP3_RALLY;}
 function rp3HudData(){const f=fieldFx(),L=k=>((f.src&&f.src[k])||[]).length,D=[],B=[];
-  if(f.brkT>0)D.push(['brk','#ff6b5e','방어력 깎기','−'+f.brkT,f.brkT/BRK_CAP,L('brk')]);
+  if(f.brkT>0)D.push(['brk','#ff6b5e','방어력 깎기','−'+f.brkT,f.brkT/BRK_CAP,L('brk')]);if(f.mbrkT>0)D.push(['mbrk','#79c0ff','저항 깎기','−'+f.mbrkT,f.mbrkT/MBRK_CAP,L('mbrk')]);
   if(f.ampPct>0)D.push(['amp','#ff8f6b','받는 피해','+'+f.ampPct+'<small>%</small>',f.ampPct/(AMP_CAP*100),L('amp')]);
   if(f.slowPct>0)D.push(['slow','#ff9f80','감속',f.slowPct+'<small>%</small>',f.slowPct/(SLOW_CAP*100),L('slow')]);
   if(f.stun&&f.stun.length)D.push(['stun','#ffb36b','기절',f.stun.length+'<small>곳</small>',Math.min(1,f.stun.length/3),f.stun.length]);
@@ -7571,4 +7583,6 @@ function marText(n){
       return r;};OK.push('dr');}catch(_){}
   try{if(typeof window!=='undefined')window.__s25=function(){return {s:S25,ok:OK};};}catch(_){}
 })();
+
+;(function(){/* 41차: 포격대 체력 비례 피해 [현재, 최대, 잃은] */const P={"장보고급 잠수함": [0.02, 0, 0], "윤영하급 고속함": [0.025, 0, 0], "안창호급 잠수함": [0.05, 0, 0], "방공함전대": [0.01, 0, 0], "광개토급 구축함": [0, 0.004, 0], "MH-60R 시호크": [0, 0.004, 0], "충남급 호위함": [0, 0.005, 0], "세종대왕급 이지스함": [0, 0.015, 0], "해룡 유도탄함": [0, 0, 0.02], "해성 유도탄함": [0, 0, 0.035], "전략잠수함": [0, 0, 0.1], "무인수상정전대": [0, 0, 0.012], "이지스기동함대": [0, 0, 0.035]};for(const n in P){const u=U[n];if(!u)continue;const p=P[n];if(p[0])u.curHpPct=p[0];if(p[1])u.maxHpPct=p[1];if(p[2])u.lostHpPct=p[2];}})();
 </script></html>
