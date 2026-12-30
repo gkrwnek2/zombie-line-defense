@@ -1692,6 +1692,7 @@
     <div class="pzSet">
       <label class="pzRow"><span>효과음</span><input type="range" id="pzSfx" min="0" max="100" step="5" value="100" oninput="a3SetSfx(this.value)" onchange="a3SfxTry()"><em id="pzSfxV">100</em></label>
       <div class="pzRow"><span>진동</span><button type="button" id="pzVib" class="pzTg" onclick="a3SetVib()">켜짐</button><em id="pzVibN"></em></div>
+      <div class="pzRow"><span>자동 진행</span><button type="button" id="pzAuto" class="pzTg" onclick="a3SetAuto()">켜짐</button><em>빈 시간 건너뛰기</em></div>
       <div class="pzRow"><span>기본 배속</span><div id="pzSpd" class="pzChips"></div><em>다음 판부터</em></div>
     </div>
     <p class="pzKey">키보드 ESC로도 열고 닫아요</p>
@@ -2609,7 +2610,7 @@ try{if(X32.crack)document.getElementById('xCrkTip').classList.remove('hidden');}
 const SUMMON_COST=10, MAX_WAVE=30, START_GOLD=50, WAVE_REWARD=40;
 const WISP_TP=2;
 const NVI={"소총단정":"소총 단정","기관총단정":"기관총 단정","로켓단정":"로켓 단정","대공단정":"대공 단정","유탄단정":"유탄 단정","통신정":"통신정","의무정":"의무정","보급바지선":"보급 바지선","기뢰제거정":"기뢰 제거정","수중탐색로봇":"수중 탐색로봇","경계부표":"경계 부표","정비예인정":"정비 예인정","저격단정":"저격 단정","고속단정":"고속단정","항만경비정":"고속정","함포정":"함포정","대공포정":"대공포정","무인수상정":"무인 수상정","화염분사정":"화염 분사정","유도탄정":"유도탄정","정찰카약":"정찰 카약","제독정":"제독정","병원선":"의무정","소해정":"기뢰 제거정","통신중계정":"통신정","소형잠수정":"소형 잠수정","고속유탄정":"유탄 단정","무반동포정":"로켓 단정","해안수색조":"정찰 카약","중기관총정":"기관총 단정","솔개 공기부양정":"공기부양정","KAAV 상륙장갑차":"상륙장갑차","76mm 함포정":"함포정","참수리 고속정":"고속정","골키퍼방공정":"대공포정","해궁방공정":"대공 단정","무인정찰정":"무인 수상정","링스헬기":"해상작전헬기","화염공격정":"화염 분사정","제독지원정":"제독정","UDT침투조":"특수전 침투조","마린온":"무장헬기","함포지원정":"함포정","팔랑크스방공정":"대공포정","비룡 유도로켓정":"유도탄정","UH-60 해상헬기":"해상작전헬기","상륙로켓함":"유도탄고속함","포항급 초계함":"초계함","인천급 호위함":"호위함","울산급 호위함":"호위함","대구급 호위함":"호위함","광개토급 구축함":"구축함","와일드캣 헬기":"무장헬기","해군특수전전단":"특수전 침투조","장보고급 잠수함":"잠수함","무인탐색정":"무인잠수정 편대","복합방공정":"대공포정","손원일급 잠수함":"잠수함","근접방어함":"초계함","양양급 소해함":"소해함","청상어 어뢰정":"소형 잠수정","천지급 군수지원함":"군수지원함","전술통신함":"전자전함","해룡 유도탄함":"유도탄고속함","이순신급 구축함":"구축함","윤영하급 고속함":"유도탄고속함","MH-60R 시호크":"해상작전헬기","해군특임대":"특수전 침투조","안창호급 잠수함":"잠수함","소양급 군수지원함":"군수지원함","무인잠수정대":"무인잠수정 편대","유도탄기동전대":"유도탄고속함","천왕봉급 상륙함":"대형 상륙함","홍상어 호위함":"호위함","충남급 호위함":"호위함","127mm 함포함":"구축함","P-3C 해상초계기":"해상초계기","해성 유도탄함":"유도탄고속함","동해급 초계함":"초계함","전략잠수함":"잠수함","레이저함":"레이저 함정","무인전력전단":"무인잠수정 편대","세종대왕급 이지스함":"이지스 구축함","해상헬기편대":"무장헬기","무인수상정전대":"무인 수상정","해상항공전단":"해상작전헬기","호위함전대":"호위함","방공함전대":"이지스 구축함","기동함대":"구축함","상륙기동전단":"대형 상륙함","해상정찰비행대":"해상초계기","무인함대":"무인잠수정 편대","해군작전사령부":"기함","이지스기동함대":"이지스 구축함","해군참모총장":"기함","섬광 침투조":"특수전 침투조","연막 차장정":"제독정","어뢰 매복정":"소형 잠수정","해상 지휘소":"기함","81mm 박격포정":"함포정","해군정보단":"전자전함","심해-Ω":"잠수함","코드네임 심해":"잠수함","심해정찰대":"소형 잠수정","전자전함대":"전자전함","스텔스 잠수조":"특수전 침투조","자폭무인정팀":"무인 수상정","함대사령부":"항공모함","특수전통합사령부":"특수전 침투조","잠수함사령부":"잠수함","국군통수권":"항공모함"};
-function a3U3(n){return '../../../assets/'+(n==='핵폐기물'?'units2/'+encodeURIComponent(n):'navy/u/'+encodeURIComponent(NVI[n]||'소총 단정'))+'.webp';} // 37차: 국군 그림
+function a3U3(n){return '../../../assets/'+(n==='핵폐기물'?'units3/'+encodeURIComponent(n):'navy/u/'+encodeURIComponent(NVI[n]||'소총 단정'))+'.webp';} // 37차: 국군 그림
 const WAVE_INTERVAL=30000, WAVE_PREP=20000, SPEEDS=[1,1.25,1.5]; // 37차: 1·1.25배 무료, 1.5배 유료(출시 전이라 잠금 표시만)
 
 // ===== 사운드 (WebAudio 코드 생성 — 외부 파일 0, 버튼으로 토글) =====
@@ -3297,6 +3298,7 @@ function hmOpen(k){HM_SH=HM_SH===k?'':k;showStart();}
 function hmSay(t){const s=document.querySelector('#hm .hSay');if(!s)return;s.textContent=t;s.classList.add('on');clearTimeout(HM_T);HM_T=setTimeout(()=>s.classList.remove('on'),1600);}
 function hmPick(d){chosenDiff=d;m3Load(d);HM_SH='';showOps();}
 function hmVib(){a3SetVib();showStart();}
+function hmAuto(){a3SetAuto();showStart();}
 function showStart(){
   const ov=document.getElementById('overlay');ov.classList.remove('hidden');ov.classList.add('lobbyOn','hmOn');
   const sv=rsPeek(),n=recCount(),nt=hmNight(),M=metaLoad(),im='../../../assets/home/';
@@ -3304,7 +3306,7 @@ function showStart(){
   const can=a3CanVib();
   ov.innerHTML=`<div id="hm" class="${nt?'night':''}">
     <div class="hPan">
-      <button class="md one" onclick="hmOpen('lv')"><img src="${im}one.webp" alt=""><span><b>싱글</b><small>혼자서 30웨이브 막기</small></span></button>
+      <button class="md one" onclick="hmOpen('lv')"><img src="${im}onek.webp" alt=""><span><b>싱글</b><small>혼자서 30웨이브 막기</small></span></button>
       <button class="md two" onclick="hmSay('팀전은 준비 중이에요')"><img src="${im}two.webp" alt=""><span><b>팀전</b><small>함께 막기<br>준비 중</small></span></button>
       <button class="md vs" onclick="hmSay('대전은 준비 중이에요')"><img src="${im}vs.webp" alt=""><span><b>대전</b><small>겨루기<br>준비 중</small></span></button>
     </div>
@@ -3314,6 +3316,7 @@ function showStart(){
     <div class="hSh${HM_SH==='lv'?' on':''}"><div class="hRow"><span>${sv?'새로 시작하면 저장된 판은 지워져요':'난이도를 고르세요'}</span><span style="display:flex"><button onclick="metaToggle()">영구 기술 사용<u>${M.on?'켬':'끔'}</u></button><button onclick="hmOpen('')">닫기</button></span></div><div class="hLv" id="diffGrid">${lv}</div></div>
     <div class="hSh${HM_SH==='set'?' on':''}"><div class="hRow"><span>설정</span><button onclick="hmOpen('')">닫기</button></div>
       <div class="hRow"><span>효과음</span><input type="range" min="0" max="100" step="5" value="${+A3S.sfx||0}" aria-label="효과음 크기" oninput="a3SetSfx(this.value)" onchange="a3SfxTry()"></div>
+      <div class="hRow"><span>자동 진행 <small>좀비가 없으면 바로 다음 웨이브</small></span><button onclick="hmAuto()"><u>${A3S.auto?'켜짐':'꺼짐'}</u></button></div>
       <div class="hRow"><span>화면 밝기</span><button onclick="hmLook()"><u>${nt?'야간':'주간'}</u></button></div>
       <div class="hRow"><span>진동</span>${can?`<button onclick="hmVib()"><u>${A3S.vib?'켜짐':'꺼짐'}</u></button>`:'<span>이 기기는 진동이 없어요</span>'}</div>
       <div class="hRow"><span>바뀐 내용</span><a href="../../패치노트/" target="_blank" rel="noopener"><u>보기</u></a></div></div>
@@ -4056,7 +4059,7 @@ function buffAmpOf(t,M){M=M||(G&&G.mod)||{};const u=t&&U[t.name];return (M.buffA
 function update(dt){
   G.t+=dt;pasTick();genTick();marTick();if(G.xSlowT>G.t)xSlowTick(dt);
   // 자동 웨이브 카운트다운
-  if(!G.over&&(G.wave<MAX_WAVE||G.endless)){G.nextWaveT-=dt;if(G.nextWaveT<=0)nextWave();}
+  if(!G.over&&(G.wave<MAX_WAVE||G.endless)){G.nextWaveT-=dt;if(A3S.auto&&!G.endless&&G.wave>0&&G.nextWaveT>3000&&!G.enemies.length&&!G.queue.length)G.nextWaveT=3000;if(G.nextWaveT<=0)nextWave();}
   else if(!G.over&&G.activeMission&&G.enemies.some(e=>e.mission)){G.nextWaveT-=dt;if(G.nextWaveT<=0&&G.wave>=G.activeMission.deadlineWave){missionFail();return;}} // 30웨이브: 마지막 웨이브 시간이 끝나면 판정
   if(G.queue.length>0){G.spawnT-=dt;if(G.spawnT<=0){const qw=G.queueW.shift()||G.wave;const ne=spawnZombie(G.queue.shift());if(ne)ne.wave=qw;G.spawnT=CB_SPAWN;}}
   const transport=SLOTS.filter(s=>s.tower&&U[s.tower.name].gold).reduce((a,s)=>a+U[s.tower.name].gold,0);
@@ -6453,7 +6456,7 @@ const A3W_T={craft:'조합',upg:'강화',sell:'판매',skill:'스킬',ticket:'�
 const LAND_UI=true;
 // ===== A3 4차 (patch_a3.js 13절이 넣음 · 화면만 — 수치·전투 계산은 그대로) =====
 // --- 설정(소리·진동·기본 배속) : 이 기기에만 저장 ---
-var A3S={sfx:100,bgm:100,vib:true,spd:1};
+var A3S={sfx:100,bgm:100,vib:true,spd:1,auto:true};
 try{const o=JSON.parse(localStorage.getItem('zldn_a3set')||'null');if(o&&typeof o==='object')for(const k in A3S)if(o[k]!=null)A3S[k]=o[k];}catch(_){}
 try{if(!(+A3S.sfx>0))sfxOn=false;}catch(_){}
 function a3SaveSet(){try{localStorage.setItem('zldn_a3set',JSON.stringify(A3S));}catch(_){}}
@@ -6469,6 +6472,7 @@ function a3Pause(on){try{if(on&&(!G||!G.started||G.over))return;A3P=!!on;A3PZ=''
 function a3PzFill(){try{const $=id=>document.getElementById(id);
   const s=$('pzSfx');if(s)s.value=String(+A3S.sfx||0);const sv=$('pzSfxV');if(sv)sv.textContent=String(+A3S.sfx||0);
   const v=$('pzVib'),can=a3CanVib();if(v){v.textContent=!can?'없음':A3S.vib?'켜짐':'꺼짐';v.disabled=!can;if(v.classList)v.classList.toggle('on',can&&!!A3S.vib);}
+  const au=$('pzAuto');if(au){au.textContent=A3S.auto?'켜짐':'꺼짐';au.classList.toggle('on',!!A3S.auto);}
   const vn=$('pzVibN');if(vn)vn.textContent=can?'':'이 기기는 진동이 없어요';
   const sp=$('pzSpd');if(sp)sp.innerHTML=SPEEDS.map(x=>'<button type="button" class="'+(x===a3Spd0()?'on':'')+(spdOpen(x)?'':' lock')+'" onclick="a3SetSpd('+x+')">'+x+'배'+(spdOpen(x)?'':' <small>유료</small>')+'</button>').join('');
   for(const k of ['re','ex']){const b=$(k==='re'?'pzRe':'pzEx');if(b&&b.classList)b.classList.toggle('ask',A3PZ===k);}
@@ -6477,6 +6481,7 @@ function a3SetSfx(v){try{A3S.sfx=Math.max(0,Math.min(100,Math.round(+v||0)));sfx
   try{localStorage.setItem('zldn_sfx',sfxOn?'1':'0');}catch(_){}a3SaveSet();initAudio();a3Out();
   const sv=document.getElementById('pzSfxV');if(sv)sv.textContent=String(A3S.sfx);}catch(_){}}
 function a3SfxTry(){try{if(sfxOn)tone(660,.07,'square',.05);}catch(_){}}
+function a3SetAuto(){A3S.auto=!A3S.auto;a3SaveSet();a3PzFill();}
 function a3SetVib(){try{if(!a3CanVib())return;A3S.vib=!A3S.vib;a3SaveSet();if(A3S.vib)vib(40);a3PzFill();}catch(_){}}
 function a3SetSpd(x){try{if(SPEEDS.indexOf(+x)<0)return;if(!spdOpen(+x)){const m=document.getElementById('pzMsg');if(m)m.textContent='1.5배는 유료 기능이에요. 정식 출시 때 열려요.';return;}if(G)G.speed=+x;A3S.spd=+x;a3SaveSet();a3PzFill();}catch(_){}}
 function a3PzAsk(k){try{if(A3PZ!==k){A3PZ=k;a3PzFill();return;}

@@ -1692,6 +1692,7 @@
     <div class="pzSet">
       <label class="pzRow"><span>효과음</span><input type="range" id="pzSfx" min="0" max="100" step="5" value="100" oninput="a3SetSfx(this.value)" onchange="a3SfxTry()"><em id="pzSfxV">100</em></label>
       <div class="pzRow"><span>진동</span><button type="button" id="pzVib" class="pzTg" onclick="a3SetVib()">켜짐</button><em id="pzVibN"></em></div>
+      <div class="pzRow"><span>자동 진행</span><button type="button" id="pzAuto" class="pzTg" onclick="a3SetAuto()">켜짐</button><em>빈 시간 건너뛰기</em></div>
       <div class="pzRow"><span>기본 배속</span><div id="pzSpd" class="pzChips"></div><em>다음 판부터</em></div>
     </div>
     <p class="pzKey">키보드 ESC로도 열고 닫아요</p>
@@ -2608,7 +2609,7 @@ function xoJosa(s){const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172&
 try{if(X32.crack)document.getElementById('xCrkTip').classList.remove('hidden');}catch(_){}
 const SUMMON_COST=10, MAX_WAVE=30, START_GOLD=50, WAVE_REWARD=40;
 const WISP_TP=2;
-function a3U3(n){return '../../assets/'+(n==='핵폐기물'?'units2/':'units3/')+encodeURIComponent(n==='특전여단'?'특전사 대원':n)+'.webp';} // 37차: 국군 그림
+function a3U3(n){return '../../assets/'+'units3/'+encodeURIComponent(n==='특전여단'?'특전사 대원':n)+'.webp';} // 37차: 국군 그림
 const WAVE_INTERVAL=30000, WAVE_PREP=20000, SPEEDS=[1,1.25,1.5]; // 37차: 1·1.25배 무료, 1.5배 유료(출시 전이라 잠금 표시만)
 
 // ===== 사운드 (WebAudio 코드 생성 — 외부 파일 0, 버튼으로 토글) =====
@@ -3295,6 +3296,7 @@ function hmOpen(k){HM_SH=HM_SH===k?'':k;showStart();}
 function hmSay(t){const s=document.querySelector('#hm .hSay');if(!s)return;s.textContent=t;s.classList.add('on');clearTimeout(HM_T);HM_T=setTimeout(()=>s.classList.remove('on'),1600);}
 function hmPick(d){chosenDiff=d;m3Load(d);HM_SH='';showOps();}
 function hmVib(){a3SetVib();showStart();}
+function hmAuto(){a3SetAuto();showStart();}
 function showStart(){
   const ov=document.getElementById('overlay');ov.classList.remove('hidden');ov.classList.add('lobbyOn','hmOn');
   const sv=rsPeek(),n=recCount(),nt=hmNight(),M=metaLoad(),im='../../assets/home/';
@@ -3302,7 +3304,7 @@ function showStart(){
   const can=a3CanVib();
   ov.innerHTML=`<div id="hm" class="${nt?'night':''}">
     <div class="hPan">
-      <button class="md one" onclick="hmOpen('lv')"><img src="${im}one.webp" alt=""><span><b>싱글</b><small>혼자서 30웨이브 막기</small></span></button>
+      <button class="md one" onclick="hmOpen('lv')"><img src="${im}onek.webp" alt=""><span><b>싱글</b><small>혼자서 30웨이브 막기</small></span></button>
       <button class="md two" onclick="hmSay('팀전은 준비 중이에요')"><img src="${im}two.webp" alt=""><span><b>팀전</b><small>함께 막기<br>준비 중</small></span></button>
       <button class="md vs" onclick="hmSay('대전은 준비 중이에요')"><img src="${im}vs.webp" alt=""><span><b>대전</b><small>겨루기<br>준비 중</small></span></button>
     </div>
@@ -3312,6 +3314,7 @@ function showStart(){
     <div class="hSh${HM_SH==='lv'?' on':''}"><div class="hRow"><span>${sv?'새로 시작하면 저장된 판은 지워져요':'난이도를 고르세요'}</span><span style="display:flex"><button onclick="metaToggle()">영구 기술 사용<u>${M.on?'켬':'끔'}</u></button><button onclick="hmOpen('')">닫기</button></span></div><div class="hLv" id="diffGrid">${lv}</div></div>
     <div class="hSh${HM_SH==='set'?' on':''}"><div class="hRow"><span>설정</span><button onclick="hmOpen('')">닫기</button></div>
       <div class="hRow"><span>효과음</span><input type="range" min="0" max="100" step="5" value="${+A3S.sfx||0}" aria-label="효과음 크기" oninput="a3SetSfx(this.value)" onchange="a3SfxTry()"></div>
+      <div class="hRow"><span>자동 진행 <small>좀비가 없으면 바로 다음 웨이브</small></span><button onclick="hmAuto()"><u>${A3S.auto?'켜짐':'꺼짐'}</u></button></div>
       <div class="hRow"><span>화면 밝기</span><button onclick="hmLook()"><u>${nt?'야간':'주간'}</u></button></div>
       <div class="hRow"><span>진동</span>${can?`<button onclick="hmVib()"><u>${A3S.vib?'켜짐':'꺼짐'}</u></button>`:'<span>이 기기는 진동이 없어요</span>'}</div>
       <div class="hRow"><span>바뀐 내용</span><a href="../패치노트/" target="_blank" rel="noopener"><u>보기</u></a></div></div>
@@ -4054,7 +4057,7 @@ function buffAmpOf(t,M){M=M||(G&&G.mod)||{};const u=t&&U[t.name];return (M.buffA
 function update(dt){
   G.t+=dt;pasTick();genTick();marTick();if(G.xSlowT>G.t)xSlowTick(dt);
   // 자동 웨이브 카운트다운
-  if(!G.over&&(G.wave<MAX_WAVE||G.endless)){G.nextWaveT-=dt;if(G.nextWaveT<=0)nextWave();}
+  if(!G.over&&(G.wave<MAX_WAVE||G.endless)){G.nextWaveT-=dt;if(A3S.auto&&!G.endless&&G.wave>0&&G.nextWaveT>3000&&!G.enemies.length&&!G.queue.length)G.nextWaveT=3000;if(G.nextWaveT<=0)nextWave();}
   else if(!G.over&&G.activeMission&&G.enemies.some(e=>e.mission)){G.nextWaveT-=dt;if(G.nextWaveT<=0&&G.wave>=G.activeMission.deadlineWave){missionFail();return;}} // 30웨이브: 마지막 웨이브 시간이 끝나면 판정
   if(G.queue.length>0){G.spawnT-=dt;if(G.spawnT<=0){const qw=G.queueW.shift()||G.wave;const ne=spawnZombie(G.queue.shift());if(ne)ne.wave=qw;G.spawnT=CB_SPAWN;}}
   const transport=SLOTS.filter(s=>s.tower&&U[s.tower.name].gold).reduce((a,s)=>a+U[s.tower.name].gold,0);
@@ -6450,7 +6453,7 @@ const A3W_T={craft:'조합',upg:'강화',sell:'판매',skill:'스킬',ticket:'�
 const LAND_UI=true;
 // ===== A3 4차 (patch_a3.js 13절이 넣음 · 화면만 — 수치·전투 계산은 그대로) =====
 // --- 설정(소리·진동·기본 배속) : 이 기기에만 저장 ---
-var A3S={sfx:100,bgm:100,vib:true,spd:1};
+var A3S={sfx:100,bgm:100,vib:true,spd:1,auto:true};
 try{const o=JSON.parse(localStorage.getItem('zld4_a3set')||'null');if(o&&typeof o==='object')for(const k in A3S)if(o[k]!=null)A3S[k]=o[k];}catch(_){}
 try{if(!(+A3S.sfx>0))sfxOn=false;}catch(_){}
 function a3SaveSet(){try{localStorage.setItem('zld4_a3set',JSON.stringify(A3S));}catch(_){}}
@@ -6466,6 +6469,7 @@ function a3Pause(on){try{if(on&&(!G||!G.started||G.over))return;A3P=!!on;A3PZ=''
 function a3PzFill(){try{const $=id=>document.getElementById(id);
   const s=$('pzSfx');if(s)s.value=String(+A3S.sfx||0);const sv=$('pzSfxV');if(sv)sv.textContent=String(+A3S.sfx||0);
   const v=$('pzVib'),can=a3CanVib();if(v){v.textContent=!can?'없음':A3S.vib?'켜짐':'꺼짐';v.disabled=!can;if(v.classList)v.classList.toggle('on',can&&!!A3S.vib);}
+  const au=$('pzAuto');if(au){au.textContent=A3S.auto?'켜짐':'꺼짐';au.classList.toggle('on',!!A3S.auto);}
   const vn=$('pzVibN');if(vn)vn.textContent=can?'':'이 기기는 진동이 없어요';
   const sp=$('pzSpd');if(sp)sp.innerHTML=SPEEDS.map(x=>'<button type="button" class="'+(x===a3Spd0()?'on':'')+(spdOpen(x)?'':' lock')+'" onclick="a3SetSpd('+x+')">'+x+'배'+(spdOpen(x)?'':' <small>유료</small>')+'</button>').join('');
   for(const k of ['re','ex']){const b=$(k==='re'?'pzRe':'pzEx');if(b&&b.classList)b.classList.toggle('ask',A3PZ===k);}
@@ -6474,6 +6478,7 @@ function a3SetSfx(v){try{A3S.sfx=Math.max(0,Math.min(100,Math.round(+v||0)));sfx
   try{localStorage.setItem('zld4_sfx',sfxOn?'1':'0');}catch(_){}a3SaveSet();initAudio();a3Out();
   const sv=document.getElementById('pzSfxV');if(sv)sv.textContent=String(A3S.sfx);}catch(_){}}
 function a3SfxTry(){try{if(sfxOn)tone(660,.07,'square',.05);}catch(_){}}
+function a3SetAuto(){A3S.auto=!A3S.auto;a3SaveSet();a3PzFill();}
 function a3SetVib(){try{if(!a3CanVib())return;A3S.vib=!A3S.vib;a3SaveSet();if(A3S.vib)vib(40);a3PzFill();}catch(_){}}
 function a3SetSpd(x){try{if(SPEEDS.indexOf(+x)<0)return;if(!spdOpen(+x)){const m=document.getElementById('pzMsg');if(m)m.textContent='1.5배는 유료 기능이에요. 정식 출시 때 열려요.';return;}if(G)G.speed=+x;A3S.spd=+x;a3SaveSet();a3PzFill();}catch(_){}}
 function a3PzAsk(k){try{if(A3PZ!==k){A3PZ=k;a3PzFill();return;}
