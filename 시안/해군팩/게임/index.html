@@ -163,7 +163,7 @@
   @media (max-height:420px){.ucSkL .skT:not(.kh):not(.km):not(.kp):not(.kn),.ucSkR .skT:not(.kh):not(.km):not(.kp):not(.kn){display:none}.ucSkL .skT,.ucSkR .skT{font-size:10px!important;padding:1px 3px!important;margin-left:3px!important}}
 .skT{font-style:normal;font-weight:700;font-size:11px;line-height:1;padding:2px 4px;margin-left:5px;border:1px solid #8b8f7c;border-radius:2px;color:#c9ccb8;white-space:nowrap}.skT.kh{color:#ff9f6e;border-color:#ff9f6e}.skT.km{color:#79c0ff;border-color:#79c0ff}.skT.kp{color:#f2cc60;border-color:#f2cc60}
 .skList .skRow b{color:#e3ec8c;font-weight:700;margin-right:6px;}
-  .skList .skRow span{color:#c9d1d9;}
+  .skList .skRow span{color:#c9d1d9;}.skC{font-style:normal;margin:0 2px 0 4px}.skW{display:block;font-size:11px;line-height:1.4;color:#a3ac9c}.skW .skT{margin-left:6px}
   .craft .info{flex:1; min-width:0; line-height:1.4;} .craft .rcp{color:var(--dim); font-size:12px;}
   .craft button{flex:0 0 auto; min-width:78px; min-height:44px; padding:8px 12px; font-size:15px; font-family:var(--f-head); font-weight:800; letter-spacing:.5px; background:linear-gradient(180deg,#8367ad,#624b86);}
   #book,#mission,#nav,#rec,#lab,#buffs{position:absolute; inset:0; background:rgba(15,17,11,.96); border-radius:3px; padding:16px; overflow-y:auto; z-index:20;}
@@ -658,7 +658,15 @@
   #comboBtn{ top:38%; } #comboBtn.on{ background:#3a2f12; border-left-color:#f2b840; color:#f2d48a; }
   #fullBtn{ top:52%; border-left-color:#d8743a !important; color:#ffc9a6 !important; animation:a3blink 1.6s ease-in-out infinite; }
   @keyframes a3blink{ 50%{ background:rgba(70,30,12,.9); } }
-  #comboPop{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(330px,88%); max-height:86%; overflow-y:auto; pointer-events:auto;
+  body.aoOn #unitCard,body.aoOn #barSummon{visibility:hidden}
+#aoPop{position:absolute;left:0;right:0;bottom:0;z-index:30;pointer-events:auto;background:#171b11;border-top:3px solid #e2b64b;padding:8px 44px 10px;color:#f3ecd8}
+#aoPop.hidden{display:none}
+.aoH{display:flex;align-items:center;gap:12px;margin-bottom:4px}.aoH>b{font:800 18px var(--f-head)}.aoH>span{flex:1;font:500 12.5px var(--f-body);color:#c9c1a8}
+#aoPop button{height:44px;border:0;border-radius:3px;background:#2a3020;color:#e9e2cd;font:700 13px var(--f-body);padding:0 12px;cursor:pointer;white-space:nowrap}
+#aoPop button.on{background:#e2b64b;color:#1b1708}
+.aoRow{display:flex;align-items:center;gap:10px;padding:3px 0;border-top:1px solid #333a26}.aoRow>b{width:56px;font:800 14px var(--f-body)}.aoRow .aoB{width:122px}
+.aoSeg{display:flex;flex:1;gap:2px}.aoSeg button{flex:1}
+#comboPop{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(330px,88%); max-height:86%; overflow-y:auto; pointer-events:auto;
     background:rgba(14,15,10,.96); border-top:3px solid #f2b840; padding:10px 12px 8px; color:#dfe3d0; font:500 12px var(--f-body); text-align:left; box-shadow:0 10px 30px rgba(0,0,0,.5); }
   #comboPop h4{ margin:0 0 6px; font:800 15px var(--f-head); color:#f2d48a; }
   #comboPop h4 small{ font:500 11px var(--f-body); color:var(--dim); margin-left:6px; }
@@ -1292,8 +1300,8 @@
     text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   #unitCard .ucSkR{ padding:6px 0 7px; border-top:1px solid rgba(255,255,255,.12); }
   #unitCard .ucSkR:first-child{ border-top:0; padding-top:2px; }
-  #unitCard .ucSkR b{ display:block; font:900 14px/1.3 "SUIT Variable","SUIT",sans-serif; color:#f2d27a; }
-  #unitCard .ucSkR span{ display:block; font-size:12px; line-height:1.45; color:#d3d9cd; }
+  #unitCard .ucSkR b{ display:inline; margin-right:5px; font:900 14px/1.3 "SUIT Variable","SUIT",sans-serif; color:#f2d27a; }
+  #unitCard .ucSkR span{ display:inline; font-size:12px; line-height:1.45; color:#d3d9cd; }
   #a3SellQ{ position:fixed; inset:0; z-index:130; display:flex; align-items:center; justify-content:center; padding:12px; box-sizing:border-box; background:rgba(4,6,4,.5); }
   #a3SellQ .sqBox{ width:min(400px, 100%); background:#10140f; color:#eef2e8; border-top:3px solid #f2c14e; border-radius:0 0 12px 12px; padding:16px 18px 0; box-sizing:border-box;
     font-family:"Pretendard Variable","Pretendard",sans-serif; box-shadow:0 10px 40px rgba(0,0,0,.55); }
@@ -1488,6 +1496,7 @@
 }
 .xOps .xmO summary{gap:12px}.xOps .xmO summary b,.xOps .xmO summary span{white-space:nowrap}
 </style>
+<style>.spAb{margin:6px 2px 10px;font-size:14px;line-height:1.55}.spAb .cl{font-style:normal;margin:0 6px}</style>
 </head>
 <body>
 <div id="wrap">
@@ -1500,7 +1509,7 @@
       <button type="button" id="a3Spd" onclick="toggleSpeed()" aria-label="게임 속도">1배</button>
       <button type="button" id="a3PzB" onclick="a3Pause(true)" aria-label="일시정지와 설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
     </div>
-    <nav class="a3Side a3R" aria-label="오른쪽 메뉴"><button type="button" id="a3CrB" class="a3Ic" onclick="a3Win('craft')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg><span>조합</span><i id="a3CrN" class="a3Bd hidden"></i></button><button type="button" id="a3SkB" class="a3Ic" onclick="a3Win('skill')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg><span>스킬</span><i id="xoN" class="a3Bd hidden"></i></button><button type="button" id="a3BkB" class="a3Ic" onclick="a3Win(null);openBook()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19"/><path d="M9 8h6"/></svg><span>도감</span></button></nav>
+    <nav class="a3Side a3R" aria-label="오른쪽 메뉴"><button type="button" id="a3CrB" class="a3Ic" onclick="a3Win('craft')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg><span>조합</span><i id="a3CrN" class="a3Bd hidden"></i></button><button type="button" id="a3SkB" class="a3Ic" onclick="a3Win('skill')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg><span>스킬</span><i id="xoN" class="a3Bd hidden"></i></button><button type="button" id="a3BkB" class="a3Ic" onclick="a3Win(null);openBook()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19"/><path d="M9 8h6"/></svg><span>도감</span></button><button type="button" id="aoBtn" class="a3Ic" onclick="aoOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9"></path><path d="M4 12h7"></path><path d="M4 18h5"></path><path d="M17 5v14"></path><path d="M13.5 15.5L17 19l3.5-3.5"></path></svg><span>순서</span></button></nav>
   </header>
   <div id="stage">
     <canvas id="cv" width="760" height="580"></canvas>
@@ -1520,6 +1529,7 @@
     </div>
     <div id="a3Dock"><button type="button" id="comboBtn" onclick="comboToggle()">조합<b>모드</b></button><button type="button" id="fullBtn" class="hidden" onclick="fullHelp()">칸 꽉 참<b>정리하기</b></button>
       <div id="comboPop" class="hidden"></div></div>
+    <div id="aoPop" class="hidden"><div class="aoH"><b>공격 순서</b><span>고르지 않은 줄은 원래대로 쏩니다</span><button type="button" onclick="aoReset()">처음 상태로</button><button type="button" onclick="aoOpen(false)">닫기</button></div><div id="aoRows"></div></div>
     <div id="overlay"></div>
     <div id="book" class="hidden">
       <div id="bookInner">
@@ -1901,6 +1911,9 @@ const U={
   '해군정보단':{t:'hidden',dt:'pierce',dmg:4000,range:280,cd:700,bossBonus:5,execute:0.25,curHpPct:0.08,stun:600,short:'정보부',role:'현재%',roles:['처형','보스']},
   '심해-Ω':{t:'hidden',dt:'magic',dmg:9000,range:360,cd:1600,splash:120,bossBonus:3,maxHpPct:0.1,stun:1000,short:'현무Ω',role:'최대%',roles:['기절','보스']},
   '코드네임 심해':{t:'hidden',dt:'magic',dmg:4800,range:320,cd:1300,splash:80,mBrk:35,maxHpPct:0.05,stun:600,short:'유령',role:'방어력 깎기',roles:['최대%','광역']},
+  '돌아오지 않은 고속정':{t:'hidden',dt:'phys',dmg:2400,range:240,cd:1000,splash:70,short:'귀환전차',role:'기절',roles:['감속','광역']},
+  '최후의 저지선':{t:'hidden',dt:'magic',dmg:1700,range:250,cd:1200,splash:70,short:'방어선',role:'광역',roles:['최대%','광역']},
+  '표류한 보급선':{t:'hidden',dt:'pierce',dmg:700,range:260,cd:700,short:'보급대',role:'증폭',roles:['강화']},
   // ===== S34 원수 secret (4) — 장군 둘을 합쳐서 만들어요. 부사관과 장교 사이 힘 =====
   '심해정찰대':{t:'secret',dt:'phys',dmg:320,range:190,cd:360,debuff:1.2,armBrk:20,short:'특정대',role:'증폭',roles:['방어력 깎기']},
   '전자전함대':{t:'secret',dt:'magic',dmg:380,range:200,cd:520,splash:64,slow:0.75,mBrk:30,short:'전자전',role:'방어력 깎기',roles:['감속']},
@@ -2059,6 +2072,9 @@ const SKILLS_BY={
   // 특명 (5개)
   '국군통수권':['전군 비상령','합동 화력 집중','다연장 로켓 세례','충격파 탄두Ⅲ','전군 표적 지정'],
   '해군정보단':['암살 저격','제거 명령','섬광 교란Ⅱ','첩보 지원','표적 지정Ⅱ'],
+  '돌아오지 않은 고속정':['전차포 일제사격','정시 집중타격'],
+  '최후의 저지선':['포병 집중사격','합동 화력 집중'],
+  '표류한 보급선':['사기진작','정시 집중타격'],
   '코드네임 심해':['전술핵 투하','약점 폭로','그림자 저격','방사능 낙진','충격파 탄두Ⅲ'],
   // 원수 (3개)
   '심해정찰대':['침투 표적 지정','그림자 소탕','야간 정찰'],
@@ -2084,7 +2100,7 @@ const SKILLS_BY={
   '이지스기동함대':['현무 궤도 포격','관통 탄두Ⅲ','충격파 탄두Ⅲ','약점 폭로'],
 };
 // ===== 역할안 R1 (2026-10-17 승인) — 유닛마다 주 역할 하나 · 0 = 그 효과 없앰 =====
-const ROLE_PLAN_R1={"해군특임대":{"r":"stun","set":{"dmg":180,"splash":30,"stun":900,"bossBonus":1.5,"execute":0},"sk":[["저격 일격","강습 섬광탄"]]},"천왕봉급 상륙함":{"r":"stun","set":{"dmg":230,"splash":70,"stun":500}},"무인잠수정대":{"r":"slow","set":{"dmg":170,"splash":50,"slow":0.6,"slowDur":1500,"armBrk":0}},"127mm 함포함":{"r":"slow","set":{"dmg":150,"splash":65,"slow":0.7,"dot":{"dps":80,"dur":2500}},"sk":[["파편 탄막","연막 제압"]]},"이순신급 구축함":{"r":"brk","set":{"dmg":340,"splash":55,"armBrk":50,"bossBonus":0}},"홍상어 호위함":{"r":"brk","set":{"dmg":420,"armBrk":70,"maxHpPct":0.015,"bossBonus":1.3},"sk":[["관통 탄두","장갑 파쇄"]]},"충남급 호위함":{"r":"mbrk","set":{"dmg":210,"splash":70,"mBrk":55}},"MH-60R 시호크":{"r":"mbrk","set":{"dmg":150,"splash":30,"mBrk":65,"curHpPct":0},"sk":[["약점 저격","전자기 교란"]]},"소양급 군수지원함":{"r":"sup","set":{"dmg":100,"buff":{"dmg":1.3,"as":1.3}}},"P-3C 해상초계기":{"r":"sup","set":{"dmg":100,"range":280,"buff":0}},"윤영하급 고속함":{"r":"aoe","set":{"dmg":270,"splash":110,"maxHpPct":0.02,"mBrk":0}},"유도탄기동전대":{"r":"aoe","set":{"dmg":320,"splash":55,"stun":0,"bossBonus":0},"sk":[["탄도탄 정밀타격","자탄 살포"]]},"해성 유도탄함":{"r":"aoe","set":{"dmg":650,"splash":95,"maxHpPct":0.02,"bossBonus":0}},"안창호급 잠수함":{"r":"boss","set":{"dmg":1150,"splash":0,"bossBonus":2},"sk":[["충격파 탄두","탄도탄 정밀타격"]]},"동해급 초계함":{"r":"boss","set":{"dmg":400,"bossBonus":1.8,"curHpPct":0.04}},"레이저함":{"r":"stun","set":{"dmg":320,"stun":700,"dot":{"dps":60,"dur":2000},"bossBonus":0},"sk":[["레이저 소각","섬광 교란Ⅱ"]]},"무인전력전단":{"r":"slow","set":{"dmg":260,"splash":60,"slow":0.5,"slowDur":2000,"stun":0,"armBrk":0},"sk":[["드론 전술 연동","연막 제압"]]},"해상헬기편대":{"r":"brk","set":{"dmg":380,"armBrk":75}},"세종대왕급 이지스함":{"r":"mbrk","set":{"dmg":1300,"curHpPct":0.03,"mBrk":70},"sk":[["충격파 탄두","약점 폭로"]]},"무인수상정전대":{"r":"sup","set":{"dmg":340,"buff":{"dmg":1.15,"as":1.15},"debuff":1.1,"armBrk":25,"mBrk":25,"slow":0.85,"stun":0,"maxHpPct":0},"sk":[["편대 집중 폭격","드론 전술 연동"]]},"호위함전대":{"r":"aoe","set":{"dmg":980,"splash":130,"stun":0,"mBrk":0},"sk":[["충격파 탄두Ⅱ","다연장 로켓 세례"]]},"방공함전대":{"r":"aoe","set":{"dmg":380,"cd":400,"splash":60,"curHpPct":0,"slow":0},"sk":[["약점 저격Ⅱ","파편 탄막"]]},"전략잠수함":{"r":"boss","set":{"dmg":3000,"splash":80,"stun":0,"bossBonus":2},"sk":[["충격파 탄두Ⅱ","탄도탄 정밀타격Ⅱ"]]},"해상항공전단":{"r":"boss","set":{"dmg":720,"bossBonus":2.2,"curHpPct":0.05}},"상륙기동전단":{"r":"stun","set":{"dmg":1200,"splash":60,"stun":1000,"bossBonus":1.5,"execute":0},"sk":[["저격 일격","섬광 교란Ⅱ"]]},"화생방방호사령부":{"r":"slow","set":{"dmg":800,"slow":0.5,"slowDur":2500,"dot":{"dps":500,"dur":3000}}},"기동함대":{"r":"brk","set":{"dmg":900,"armBrk":100,"buff":0,"stun":0},"sk":[["기갑 독려","철갑탄 일제사격"],["기갑 돌파","철갑 연사"]]},"무인함대":{"r":"mbrk","set":{"dmg":1300,"mBrk":100,"slow":0,"stun":0,"maxHpPct":0},"sk":[["전파 교란Ⅲ","전자기 교란"]]},"해군작전사령부":{"r":"sup","set":{"dmg":800,"buff":{"dmg":1.45,"as":1.35},"armBrk":0},"sk":[["장갑 파쇄Ⅱ","기갑 독려"]]},"해상정찰비행대":{"r":"sup","set":{"dmg":900,"debuff":1.2,"armBrk":30,"mBrk":30,"slow":0.85}},"이지스기동함대":{"r":"boss","set":{"dmg":2600,"splash":70,"bossBonus":2,"mBrk":0,"stun":0},"sk":[["충격파 탄두Ⅲ","탄도탄 정밀타격Ⅲ"]]},"국군통수권":{"r":"sup","keep":1},"해군정보단":{"r":"boss","keep":1},"심해-Ω":{"r":"aoe","keep":1},"코드네임 심해":{"r":"mbrk","keep":1}};
+const ROLE_PLAN_R1={"해군특임대":{"r":"stun","set":{"dmg":180,"splash":30,"stun":900,"bossBonus":1.5,"execute":0},"sk":[["저격 일격","강습 섬광탄"]]},"천왕봉급 상륙함":{"r":"stun","set":{"dmg":230,"splash":70,"stun":500}},"무인잠수정대":{"r":"slow","set":{"dmg":170,"splash":50,"slow":0.6,"slowDur":1500,"armBrk":0}},"127mm 함포함":{"r":"slow","set":{"dmg":150,"splash":65,"slow":0.7,"dot":{"dps":80,"dur":2500}},"sk":[["파편 탄막","연막 제압"]]},"이순신급 구축함":{"r":"brk","set":{"dmg":340,"splash":55,"armBrk":50,"bossBonus":0}},"홍상어 호위함":{"r":"brk","set":{"dmg":420,"armBrk":70,"maxHpPct":0.015,"bossBonus":1.3},"sk":[["관통 탄두","장갑 파쇄"]]},"충남급 호위함":{"r":"mbrk","set":{"dmg":210,"splash":70,"mBrk":55}},"MH-60R 시호크":{"r":"mbrk","set":{"dmg":150,"splash":30,"mBrk":65,"curHpPct":0},"sk":[["약점 저격","전자기 교란"]]},"소양급 군수지원함":{"r":"sup","set":{"dmg":100,"buff":{"dmg":1.3,"as":1.3}}},"P-3C 해상초계기":{"r":"sup","set":{"dmg":100,"range":280,"buff":0}},"윤영하급 고속함":{"r":"aoe","set":{"dmg":270,"splash":110,"maxHpPct":0.02,"mBrk":0}},"유도탄기동전대":{"r":"aoe","set":{"dmg":320,"splash":55,"stun":0,"bossBonus":0},"sk":[["탄도탄 정밀타격","자탄 살포"]]},"해성 유도탄함":{"r":"aoe","set":{"dmg":650,"splash":95,"maxHpPct":0.02,"bossBonus":0}},"안창호급 잠수함":{"r":"boss","set":{"dmg":1150,"splash":0,"bossBonus":2},"sk":[["충격파 탄두","탄도탄 정밀타격"]]},"동해급 초계함":{"r":"boss","set":{"dmg":400,"bossBonus":1.8,"curHpPct":0.04}},"레이저함":{"r":"stun","set":{"dmg":320,"stun":700,"dot":{"dps":60,"dur":2000},"bossBonus":0},"sk":[["레이저 소각","섬광 교란Ⅱ"]]},"무인전력전단":{"r":"slow","set":{"dmg":260,"splash":60,"slow":0.5,"slowDur":2000,"stun":0,"armBrk":0},"sk":[["드론 전술 연동","연막 제압"]]},"해상헬기편대":{"r":"brk","set":{"dmg":380,"armBrk":75}},"세종대왕급 이지스함":{"r":"mbrk","set":{"dmg":1300,"curHpPct":0.03,"mBrk":70},"sk":[["충격파 탄두","약점 폭로"]]},"무인수상정전대":{"r":"sup","set":{"dmg":340,"buff":{"dmg":1.15,"as":1.15},"debuff":1.1,"armBrk":25,"mBrk":25,"slow":0.85,"stun":0,"maxHpPct":0},"sk":[["편대 집중 폭격","드론 전술 연동"]]},"호위함전대":{"r":"aoe","set":{"dmg":980,"splash":130,"stun":0,"mBrk":0},"sk":[["충격파 탄두Ⅱ","다연장 로켓 세례"]]},"방공함전대":{"r":"aoe","set":{"dmg":380,"cd":400,"splash":60,"curHpPct":0,"slow":0},"sk":[["약점 저격Ⅱ","파편 탄막"]]},"전략잠수함":{"r":"boss","set":{"dmg":3000,"splash":80,"stun":0,"bossBonus":2},"sk":[["충격파 탄두Ⅱ","탄도탄 정밀타격Ⅱ"]]},"해상항공전단":{"r":"boss","set":{"dmg":720,"bossBonus":2.2,"curHpPct":0.05}},"상륙기동전단":{"r":"stun","set":{"dmg":1200,"splash":60,"stun":1000,"bossBonus":1.5,"execute":0},"sk":[["저격 일격","섬광 교란Ⅱ"]]},"화생방방호사령부":{"r":"slow","set":{"dmg":800,"slow":0.5,"slowDur":2500,"dot":{"dps":500,"dur":3000}}},"기동함대":{"r":"brk","set":{"dmg":900,"armBrk":100,"buff":0,"stun":0},"sk":[["기갑 독려","철갑탄 일제사격"],["기갑 돌파","철갑 연사"]]},"무인함대":{"r":"mbrk","set":{"dmg":1300,"mBrk":100,"slow":0,"stun":0,"maxHpPct":0},"sk":[["전파 교란Ⅲ","전자기 교란"]]},"해군작전사령부":{"r":"sup","set":{"dmg":800,"buff":{"dmg":1.45,"as":1.35},"armBrk":0},"sk":[["장갑 파쇄Ⅱ","기갑 독려"]]},"해상정찰비행대":{"r":"sup","set":{"dmg":900,"debuff":1.2,"armBrk":30,"mBrk":30,"slow":0.85}},"이지스기동함대":{"r":"boss","set":{"dmg":2600,"splash":70,"bossBonus":2,"mBrk":0,"stun":0},"sk":[["충격파 탄두Ⅲ","탄도탄 정밀타격Ⅲ"]]},"국군통수권":{"r":"sup","keep":1},"해군정보단":{"r":"boss","keep":1},"심해-Ω":{"r":"aoe","keep":1},"코드네임 심해":{"r":"mbrk","keep":1},"돌아오지 않은 고속정":{"r":"slow","keep":1},"최후의 저지선":{"r":"aoe","keep":1},"표류한 보급선":{"r":"sup","keep":1}};
 const ROLE_NAME_R1={stun:'기절',slow:'감속',brk:'방어력 깎기',mbrk:'저항 깎기',sup:'강화',aoe:'광역',boss:'보스'};
 function rpRoles(u){const s=[];if(u.stun)s.push('기절');if(u.slow)s.push('감속');if(u.armBrk)s.push('방어력 깎기');
   if(u.debuff)s.push('증폭');if(u.buff)s.push('강화');if((u.bossBonus||0)>=1.5)s.push('보스');if(u.maxHpPct)s.push('최대%');if(u.curHpPct)s.push('현재%');if(u.lostHpPct)s.push('잃은%');
@@ -2100,7 +2116,7 @@ function rpRoles(u){const s=[];if(u.stun)s.push('기절');if(u.slow)s.push('감�
   if(miss.length&&typeof console!=='undefined')console.warn('역할안: 못 바꾼 기술',miss.join(', '));})();
 // ===== 역할안 v2 (2026-10-17) — 부사관·장교·장군·특명·원수: 지속효과 1개 + 공격 스킬 2개 =====
 // 지운 효과·줄어든 스킬만큼 공격력을 올려 전체 힘은 그대로(정확한 값은 시뮬에서 다시 맞춤)
-const ROLE_PLAN_V2={"이순신급 구축함":{"p":"brk","v":50,"sk":["전차포 일제사격","정밀 유도 일격"]},"윤영하급 고속함":{"p":"slow","v":{"mul":0.8,"dur":1500},"sk":["다연장 로켓 세례","관통 탄두"]},"MH-60R 시호크":{"p":"mbrk","v":65,"sk":["헬파이어 일제사격","연쇄 유도탄"]},"해군특임대":{"p":"stun","v":{"every":3000,"ms":500},"sk":["저격 일격","소탕 작전"]},"안창호급 잠수함":{"p":"boss","v":2,"sk":["탄도탄 정밀타격Ⅱ","포병 집중사격"]},"소양급 군수지원함":{"p":"buff","v":{"dmg":1.3,"as":1.15},"sk":["전차포 일제사격","약점 저격"]},"무인잠수정대":{"p":"slow","v":{"mul":0.6,"dur":1500},"sk":["자폭 드론 투하","드론 연쇄 돌입"]},"유도탄기동전대":{"p":"maxpct","v":0.015,"sk":["미사일 일제사격","관통 탄두Ⅱ"]},"천왕봉급 상륙함":{"p":"stun","v":{"every":3000,"ms":400},"sk":["천산 포격","정밀 유도 일격"]},"홍상어 호위함":{"p":"brk","v":60,"sk":["약점 저격Ⅱ","파편 탄막"]},"충남급 호위함":{"p":"mbrk","v":55,"sk":["포병 집중사격","자탄 살포"]},"127mm 함포함":{"p":"dot","v":{"dps":20,"dur":3500,"ps":1},"sk":["독가스 포탄","포병 일제사격"]},"P-3C 해상초계기":{"p":"buff","v":{"dmg":1,"as":1.3},"sk":["정밀 폭격 유도","약점 저격"]},"해성 유도탄함":{"p":"dotAmp","v":0.25,"sk":["소이 로켓 세례","탄도탄 정밀타격"]},"동해급 초계함":{"p":"boss","v":1.8,"sk":["약점 저격Ⅱ","전차포 일제사격"]},"전략잠수함":{"p":"boss","v":2.2,"sk":["탄도탄 정밀타격Ⅱ","자탄 살포"]},"레이저함":{"p":"stun","v":{"every":3000,"ms":500},"sk":["연쇄 레이저","레이저 소각"]},"무인전력전단":{"p":"slow","v":{"mul":0.5,"dur":2000},"sk":["자폭 드론 편대","드론 연쇄 돌입"]},"세종대왕급 이지스함":{"p":"mbrk","v":70,"sk":["집속탄 세례","약점 저격Ⅱ"]},"해상헬기편대":{"p":"brk","v":75,"sk":["공대지 로켓 세례","저격 일격"]},"무인수상정전대":{"p":"buff","v":{"dmg":1.1,"as":1.25},"sk":["연쇄 유도탄","편대 집중 폭격"]},"해상항공전단":{"p":"exec","v":0.15,"sk":["암살 저격","헬파이어 일제사격"]},"호위함전대":{"p":"dot","v":{"dps":260,"dur":3000},"sk":["다연장 로켓 세례","포병 일제사격"]},"방공함전대":{"p":"amp","v":1.15,"sk":["파편 탄막","미사일 일제사격"]},"기동함대":{"p":"brk","v":100,"sk":["집속탄 세례","정시 포격"]},"상륙기동전단":{"p":"stun","v":{"every":2500,"ms":700},"sk":["소탕 작전Ⅱ","저격 일격"]},"해상정찰비행대":{"p":"slow","v":{"mul":0.65,"dur":2000},"sk":["정밀 폭격 유도","드론 연쇄 돌입"]},"무인함대":{"p":"mbrk","v":100,"sk":["자폭 드론 군집","드론 포위망"]},"해군작전사령부":{"p":"buff","v":{"dmg":1.45,"as":1.35},"sk":["합동 화력 집중","정시 집중타격"]},"이지스기동함대":{"p":"dotAmp","v":0.4,"sk":["궤도 소이탄","탄도탄 정밀타격Ⅲ"]},"국군통수권":{"p":"buff","v":{"dmg":1.25,"as":1.25},"sk":["다연장 로켓 세례","합동 화력 집중"]},"해군정보단":{"p":"exec","v":0.2,"sk":["암살 저격","제거 명령"]},"심해-Ω":{"p":"stun","v":{"every":3000,"ms":1000},"sk":["현무 궤도 포격","탄도탄 정밀타격Ⅲ"]},"코드네임 심해":{"p":"dot","v":{"dps":240,"dur":5000,"ps":1},"sk":["전술핵 투하","방사능 낙진"]},"심해정찰대":{"p":"amp","v":1.2,"sk":["그림자 소탕","저격 일격"]},"전자전함대":{"p":"slow","v":{"mul":0.75,"dur":1500},"sk":["전격 연쇄","전자기 펄스"]},"스텔스 잠수조":{"p":"maxpct","v":0.03,"sk":["은밀 저격","관통 탄두Ⅱ"]},"자폭무인정팀":{"p":"dotAmp","v":0.25,"sk":["자폭 드론 군집","열압력 폭격"]},"섬광 침투조":{"p":"stun","keep":1},"연막 차장정":{"p":"slow","keep":1,"drop":["dot"]},"어뢰 매복정":{"p":"brk","keep":1},"해상 지휘소":{"p":"buff","keep":1},"81mm 박격포정":{"p":"mbrk","keep":1}};
+const ROLE_PLAN_V2={"이순신급 구축함":{"p":"brk","v":50,"sk":["전차포 일제사격","정밀 유도 일격"]},"윤영하급 고속함":{"p":"slow","v":{"mul":0.8,"dur":1500},"sk":["다연장 로켓 세례","관통 탄두"]},"MH-60R 시호크":{"p":"mbrk","v":65,"sk":["헬파이어 일제사격","연쇄 유도탄"]},"해군특임대":{"p":"stun","v":{"every":3000,"ms":500},"sk":["저격 일격","소탕 작전"]},"안창호급 잠수함":{"p":"boss","v":2,"sk":["탄도탄 정밀타격Ⅱ","포병 집중사격"]},"소양급 군수지원함":{"p":"buff","v":{"dmg":1.3,"as":1.15},"sk":["전차포 일제사격","약점 저격"]},"무인잠수정대":{"p":"slow","v":{"mul":0.6,"dur":1500},"sk":["자폭 드론 투하","드론 연쇄 돌입"]},"유도탄기동전대":{"p":"maxpct","v":0.015,"sk":["미사일 일제사격","관통 탄두Ⅱ"]},"천왕봉급 상륙함":{"p":"stun","v":{"every":3000,"ms":400},"sk":["천산 포격","정밀 유도 일격"]},"홍상어 호위함":{"p":"brk","v":60,"sk":["약점 저격Ⅱ","파편 탄막"]},"충남급 호위함":{"p":"mbrk","v":55,"sk":["포병 집중사격","자탄 살포"]},"127mm 함포함":{"p":"dot","v":{"dps":20,"dur":3500,"ps":1},"sk":["독가스 포탄","포병 일제사격"]},"P-3C 해상초계기":{"p":"buff","v":{"dmg":1,"as":1.3},"sk":["정밀 폭격 유도","약점 저격"]},"해성 유도탄함":{"p":"dotAmp","v":0.25,"sk":["소이 로켓 세례","탄도탄 정밀타격"]},"동해급 초계함":{"p":"boss","v":1.8,"sk":["약점 저격Ⅱ","전차포 일제사격"]},"전략잠수함":{"p":"boss","v":2.2,"sk":["탄도탄 정밀타격Ⅱ","자탄 살포"]},"레이저함":{"p":"stun","v":{"every":3000,"ms":500},"sk":["연쇄 레이저","레이저 소각"]},"무인전력전단":{"p":"slow","v":{"mul":0.5,"dur":2000},"sk":["자폭 드론 편대","드론 연쇄 돌입"]},"세종대왕급 이지스함":{"p":"mbrk","v":70,"sk":["집속탄 세례","약점 저격Ⅱ"]},"해상헬기편대":{"p":"brk","v":75,"sk":["공대지 로켓 세례","저격 일격"]},"무인수상정전대":{"p":"buff","v":{"dmg":1.1,"as":1.25},"sk":["연쇄 유도탄","편대 집중 폭격"]},"해상항공전단":{"p":"exec","v":0.15,"sk":["암살 저격","헬파이어 일제사격"]},"호위함전대":{"p":"dot","v":{"dps":260,"dur":3000},"sk":["다연장 로켓 세례","포병 일제사격"]},"방공함전대":{"p":"amp","v":1.15,"sk":["파편 탄막","미사일 일제사격"]},"기동함대":{"p":"brk","v":100,"sk":["집속탄 세례","정시 포격"]},"상륙기동전단":{"p":"stun","v":{"every":2500,"ms":700},"sk":["소탕 작전Ⅱ","저격 일격"]},"해상정찰비행대":{"p":"slow","v":{"mul":0.65,"dur":2000},"sk":["정밀 폭격 유도","드론 연쇄 돌입"]},"무인함대":{"p":"mbrk","v":100,"sk":["자폭 드론 군집","드론 포위망"]},"해군작전사령부":{"p":"buff","v":{"dmg":1.45,"as":1.35},"sk":["합동 화력 집중","정시 집중타격"]},"이지스기동함대":{"p":"dotAmp","v":0.4,"sk":["궤도 소이탄","탄도탄 정밀타격Ⅲ"]},"국군통수권":{"p":"buff","v":{"dmg":1.25,"as":1.25},"sk":["다연장 로켓 세례","합동 화력 집중"]},"해군정보단":{"p":"exec","v":0.2,"sk":["암살 저격","제거 명령"]},"심해-Ω":{"p":"stun","v":{"every":3000,"ms":1000},"sk":["현무 궤도 포격","탄도탄 정밀타격Ⅲ"]},"코드네임 심해":{"p":"dot","v":{"dps":240,"dur":5000,"ps":1},"sk":["전술핵 투하","방사능 낙진"]},"돌아오지 않은 고속정":{"p":"slow","v":{"mul":0.7,"dur":1500},"sk":["전차포 일제사격","정시 집중타격"]},"최후의 저지선":{"p":"maxpct","v":0.03,"sk":["포병 집중사격","합동 화력 집중"]},"표류한 보급선":{"p":"amp","v":1.15,"sk":["사기진작","정시 집중타격"]},"심해정찰대":{"p":"amp","v":1.2,"sk":["그림자 소탕","저격 일격"]},"전자전함대":{"p":"slow","v":{"mul":0.75,"dur":1500},"sk":["전격 연쇄","전자기 펄스"]},"스텔스 잠수조":{"p":"maxpct","v":0.03,"sk":["은밀 저격","관통 탄두Ⅱ"]},"자폭무인정팀":{"p":"dotAmp","v":0.25,"sk":["자폭 드론 군집","열압력 폭격"]},"섬광 침투조":{"p":"stun","keep":1},"연막 차장정":{"p":"slow","keep":1,"drop":["dot"]},"어뢰 매복정":{"p":"brk","keep":1},"해상 지휘소":{"p":"buff","keep":1},"81mm 박격포정":{"p":"mbrk","keep":1}};
 const RP2_COMP={"w":{"stun":0.08,"slow":0.05,"armBrk":0.05,"mBrk":0.05,"buff":0.08,"debuff":0.06,"dot":0.05,"execute":0.05,"bossBonus":0.04,"maxHpPct":0.06,"curHpPct":0.05},"stunEvery":0.04,"perSkill":0.04,"cap":0.35};
 const RP2_BRK="방어력 깎기",RP2_MBRK="저항 깎기";
 Object.assign(SKD,{"연쇄 유도탄":["count",8,"chain",{"jumps":4,"k":0.7,"r":90}],"드론 연쇄 돌입":["count",10,"chain",{"jumps":5,"k":0.6,"r":80}],"연쇄 레이저":["count",6,"chain",{"jumps":4,"k":0.6,"r":90}],"전격 연쇄":["count",6,"chain",{"jumps":5,"k":0.6,"r":100}],"전자기 펄스":["count",10,"bomb",{"r":90,"k":1}],"정시 포격":["time",6,"bomb",{"r":100,"k":2}],"정시 집중타격":["time",5,"snipe",{"k":3,"bp":true}],"궤도 소이탄":["count",8,"burn",{"r":110,"k":0.5,"dur":3000}],"독가스 포탄":["count",12,"poison",{"r":60,"k":0.17,"dur":4500,"n":2}]});
@@ -2185,6 +2201,7 @@ Object.assign(U['국군통수권'],{dmg:2100,range:300,buff:{dmg:1.15,as:1.2}});
 Object.assign(U['해군정보단'],{dmg:1050,range:260,execute:0.15});
 Object.assign(U['심해-Ω'],{dmg:2400,range:320,stun:600,stunEvery:3000});
 Object.assign(U['코드네임 심해'],{dmg:1900,dot:{dps:200,dur:5000,ps:1}});
+Object.assign(U['돌아오지 않은 고속정'],{dmg:2400});Object.assign(U['최후의 저지선'],{dmg:1700});Object.assign(U['표류한 보급선'],{dmg:700}); // 42차 비밀 부대 3종
 // 16차: 연구소 4종 = 새 등급 '특임'(lab) → 부사관과 장교 사이 (초당 피해 약 700~1000) · 스킬 2
 Object.assign(U['심해정찰대'],{t:'lab',dmg:360,range:200,splash:0,debuff:1.2});
 Object.assign(U['전자전함대'],{t:'lab',dmg:420,range:210,splash:64,slow:0.7,slowDur:1500});
@@ -2310,6 +2327,9 @@ Object.assign(SKILLS_BY,{
   // 특명(장교급) — 스킬 2개
   '국군통수권':['합동 화력 집중','전군 비상령'],
   '해군정보단':['암살 저격','교란 공작'],
+  '돌아오지 않은 고속정':['전차포 일제사격','정시 집중타격'],
+  '최후의 저지선':['포병 집중사격','합동 화력 집중'],
+  '표류한 보급선':['사기진작','정시 집중타격'],
   '코드네임 심해':['방사능 낙진','독가스 살포Ⅱ','유령 핵투하'], // 17차: 특별 스킬 1개 추가(특명 중 유일하게 3개)
   '심해-Ω':['현무 궤도 포격','충격파 탄두Ω'],
   // 특임(우라늄 연구소) — 스킬 2개 (16차 4 → 2)
@@ -2376,6 +2396,9 @@ const RECIPE={
   '심해-Ω':['상륙기동전단','무인함대','해상정찰비행대'],
   // S34 숨은 비밀 조합: 부사관 1 + 우라늄 도박 실패물 2
   '코드네임 심해':['유도탄기동전대','핵폐기물','핵폐기물'],
+  '돌아오지 않은 고속정':['이순신급 구축함','동해급 초계함','포항급 초계함'],
+  '최후의 저지선':['127mm 함포함','천왕봉급 상륙함','청상어 어뢰정'],
+  '표류한 보급선':['소양급 군수지원함','천지급 군수지원함','천지급 군수지원함'],
 };
 // ===== 역할안 R1 — 가성비 특명 조합식 · 두 번째 길(RECIPE2) =====
 Object.assign(RECIPE,{"섬광 침투조":["유탄단정","유탄단정","유탄단정"],"연막 차장정":["제독정","제독정","화염분사정"],"어뢰 매복정":["유도탄정","유도탄정","무반동포정"],"해상 지휘소":["통신중계정","통신중계정","통신중계정"],"81mm 박격포정":["함포정","함포정","함포정"]});
@@ -2612,7 +2635,7 @@ function xoJosa(s){const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172&
 try{if(X32.crack)document.getElementById('xCrkTip').classList.remove('hidden');}catch(_){}
 const SUMMON_COST=10, MAX_WAVE=30, START_GOLD=50, WAVE_REWARD=40;
 const WISP_TP=2;
-const NVI={"소총단정":"소총 단정","기관총단정":"기관총 단정","로켓단정":"로켓 단정","대공단정":"대공 단정","유탄단정":"유탄 단정","통신정":"통신정","의무정":"의무정","보급바지선":"보급 바지선","기뢰제거정":"기뢰 제거정","수중탐색로봇":"수중 탐색로봇","경계부표":"경계 부표","정비예인정":"정비 예인정","저격단정":"저격 단정","고속단정":"고속단정","항만경비정":"v2_항만경비정","함포정":"함포정","대공포정":"대공포정","무인수상정":"무인 수상정","화염분사정":"화염 분사정","유도탄정":"유도탄정","정찰카약":"정찰 카약","제독정":"제독정","병원선":"v2_병원선","소해정":"v2_소해정","통신중계정":"v2_통신중계정","소형잠수정":"소형 잠수정","고속유탄정":"v2_고속유탄정","무반동포정":"v2_무반동포정","해안수색조":"v2_해안수색조","중기관총정":"v2_중기관총정","솔개 공기부양정":"공기부양정","KAAV 상륙장갑차":"상륙장갑차","76mm 함포정":"v2_76mm 함포정","참수리 고속정":"고속정","골키퍼방공정":"v2_골키퍼방공정","해궁방공정":"v2_해궁방공정","무인정찰정":"v2_무인정찰정","링스헬기":"v2_링스헬기","화염공격정":"v2_화염공격정","제독지원정":"v2_제독지원정","UDT침투조":"특수전 침투조","마린온":"v2_마린온","함포지원정":"v2_함포지원정","팔랑크스방공정":"v2_팔랑크스방공정","비룡 유도로켓정":"v2_비룡 유도로켓정","UH-60 해상헬기":"v2_UH-60 해상헬기","상륙로켓함":"v2_상륙로켓함","포항급 초계함":"초계함","인천급 호위함":"v2_인천급 호위함","울산급 호위함":"v2_울산급 호위함","대구급 호위함":"v2_대구급 호위함","광개토급 구축함":"v2_광개토급 구축함","와일드캣 헬기":"무장헬기","해군특수전전단":"v2_해군특수전전단","장보고급 잠수함":"잠수함","무인탐색정":"v2_무인탐색정","복합방공정":"v2_복합방공정","손원일급 잠수함":"v2_손원일급 잠수함","근접방어함":"v2_근접방어함","양양급 소해함":"소해함","청상어 어뢰정":"v2_청상어 어뢰정","천지급 군수지원함":"군수지원함","전술통신함":"v2_전술통신함","해룡 유도탄함":"v2_해룡 유도탄함","이순신급 구축함":"v2_이순신급 구축함","윤영하급 고속함":"유도탄고속함","MH-60R 시호크":"해상작전헬기","해군특임대":"v2_해군특임대","안창호급 잠수함":"v2_안창호급 잠수함","소양급 군수지원함":"v2_소양급 군수지원함","무인잠수정대":"v2_무인잠수정대","유도탄기동전대":"v2_유도탄기동전대","천왕봉급 상륙함":"대형 상륙함","홍상어 호위함":"v2_홍상어 호위함","충남급 호위함":"v2_충남급 호위함","127mm 함포함":"v2_127mm 함포함","P-3C 해상초계기":"해상초계기","해성 유도탄함":"v2_해성 유도탄함","동해급 초계함":"v2_동해급 초계함","전략잠수함":"v2_전략잠수함","레이저함":"레이저 함정","무인전력전단":"v2_무인전력전단","세종대왕급 이지스함":"이지스 구축함","해상헬기편대":"v2_해상헬기편대","무인수상정전대":"v2_무인수상정전대","해상항공전단":"v2_해상항공전단","호위함전대":"v2_호위함전대","방공함전대":"v2_방공함전대","기동함대":"v2_기동함대","상륙기동전단":"v2_상륙기동전단","해상정찰비행대":"v2_해상정찰비행대","무인함대":"v2_무인함대","해군작전사령부":"기함","이지스기동함대":"v2_이지스기동함대","해군참모총장":"v2_해군참모총장","섬광 침투조":"v2_섬광 침투조","연막 차장정":"v2_연막 차장정","어뢰 매복정":"v2_어뢰 매복정","해상 지휘소":"v2_해상 지휘소","81mm 박격포정":"v2_81mm 박격포정","해군정보단":"v2_해군정보단","심해-Ω":"v2_심해-Ω","코드네임 심해":"v2_코드네임 심해","심해정찰대":"v2_심해정찰대","전자전함대":"전자전함","스텔스 잠수조":"v2_스텔스 잠수조","자폭무인정팀":"v2_자폭무인정팀","함대사령부":"v2_함대사령부","특수전통합사령부":"v2_특수전통합사령부","잠수함사령부":"v2_잠수함사령부","국군통수권":"v2_국군통수권"};
+const NVI={"소총단정":"소총 단정","기관총단정":"기관총 단정","로켓단정":"로켓 단정","대공단정":"대공 단정","유탄단정":"유탄 단정","통신정":"통신정","의무정":"의무정","보급바지선":"보급 바지선","기뢰제거정":"기뢰 제거정","수중탐색로봇":"수중 탐색로봇","경계부표":"경계 부표","정비예인정":"정비 예인정","저격단정":"저격 단정","고속단정":"고속단정","항만경비정":"v2_항만경비정","함포정":"함포정","대공포정":"대공포정","무인수상정":"무인 수상정","화염분사정":"화염 분사정","유도탄정":"유도탄정","정찰카약":"정찰 카약","제독정":"제독정","병원선":"v2_병원선","소해정":"v2_소해정","통신중계정":"v2_통신중계정","소형잠수정":"소형 잠수정","고속유탄정":"v2_고속유탄정","무반동포정":"v2_무반동포정","해안수색조":"v2_해안수색조","중기관총정":"v2_중기관총정","솔개 공기부양정":"공기부양정","KAAV 상륙장갑차":"상륙장갑차","76mm 함포정":"v2_76mm 함포정","참수리 고속정":"고속정","골키퍼방공정":"v2_골키퍼방공정","해궁방공정":"v2_해궁방공정","무인정찰정":"v2_무인정찰정","링스헬기":"v2_링스헬기","화염공격정":"v2_화염공격정","제독지원정":"v2_제독지원정","UDT침투조":"특수전 침투조","마린온":"v2_마린온","함포지원정":"v2_함포지원정","팔랑크스방공정":"v2_팔랑크스방공정","비룡 유도로켓정":"v2_비룡 유도로켓정","UH-60 해상헬기":"v2_UH-60 해상헬기","상륙로켓함":"v2_상륙로켓함","포항급 초계함":"초계함","인천급 호위함":"v2_인천급 호위함","울산급 호위함":"v2_울산급 호위함","대구급 호위함":"v2_대구급 호위함","광개토급 구축함":"v2_광개토급 구축함","와일드캣 헬기":"무장헬기","해군특수전전단":"v2_해군특수전전단","장보고급 잠수함":"잠수함","무인탐색정":"v2_무인탐색정","복합방공정":"v2_복합방공정","손원일급 잠수함":"v2_손원일급 잠수함","근접방어함":"v2_근접방어함","양양급 소해함":"소해함","청상어 어뢰정":"v2_청상어 어뢰정","천지급 군수지원함":"군수지원함","전술통신함":"v2_전술통신함","해룡 유도탄함":"v2_해룡 유도탄함","이순신급 구축함":"v2_이순신급 구축함","윤영하급 고속함":"유도탄고속함","MH-60R 시호크":"해상작전헬기","해군특임대":"v2_해군특임대","안창호급 잠수함":"v2_안창호급 잠수함","소양급 군수지원함":"v2_소양급 군수지원함","무인잠수정대":"v2_무인잠수정대","유도탄기동전대":"v2_유도탄기동전대","천왕봉급 상륙함":"대형 상륙함","홍상어 호위함":"v2_홍상어 호위함","충남급 호위함":"v2_충남급 호위함","127mm 함포함":"v2_127mm 함포함","P-3C 해상초계기":"해상초계기","해성 유도탄함":"v2_해성 유도탄함","동해급 초계함":"v2_동해급 초계함","전략잠수함":"v2_전략잠수함","레이저함":"레이저 함정","무인전력전단":"v2_무인전력전단","세종대왕급 이지스함":"이지스 구축함","해상헬기편대":"v2_해상헬기편대","무인수상정전대":"v2_무인수상정전대","해상항공전단":"v2_해상항공전단","호위함전대":"v2_호위함전대","방공함전대":"v2_방공함전대","기동함대":"v2_기동함대","상륙기동전단":"v2_상륙기동전단","해상정찰비행대":"v2_해상정찰비행대","무인함대":"v2_무인함대","해군작전사령부":"기함","이지스기동함대":"v2_이지스기동함대","해군참모총장":"v2_해군참모총장","섬광 침투조":"v2_섬광 침투조","연막 차장정":"v2_연막 차장정","어뢰 매복정":"v2_어뢰 매복정","해상 지휘소":"v2_해상 지휘소","81mm 박격포정":"v2_81mm 박격포정","해군정보단":"v2_해군정보단","심해-Ω":"v2_심해-Ω","코드네임 심해":"v2_코드네임 심해","심해정찰대":"v2_심해정찰대","전자전함대":"전자전함","스텔스 잠수조":"v2_스텔스 잠수조","자폭무인정팀":"v2_자폭무인정팀","함대사령부":"v2_함대사령부","특수전통합사령부":"v2_특수전통합사령부","잠수함사령부":"v2_잠수함사령부","국군통수권":"v2_국군통수권","돌아오지 않은 고속정":"돌아오지 않은 고속정","최후의 저지선":"최후의 저지선","표류한 보급선":"표류한 보급선"};
 function a3U3(n){return '../../../assets/'+(n==='핵폐기물'?'units3/'+encodeURIComponent(n):'navy/u/'+encodeURIComponent(NVI[n]||'소총 단정'))+'.webp';} // 37차: 국군 그림
 const WAVE_INTERVAL=30000, WAVE_PREP=20000, SPEEDS=[1,1.25,1.5]; // 37차: 1·1.25배 무료, 1.5배 유료(출시 전이라 잠금 표시만)
 
@@ -3162,7 +3185,7 @@ function newGame(diff){const d=DIFF[diff];return{diff,dcfg:d,gold:START_GOLD,wav
 // 이병 환산 가치
 function cval(n){if(!RECIPE[n])return 1;return RECIPE[n].reduce((a,x)=>a+cval(x),0);}
 
-const NVS={"소총단정":"소총정","기관총단정":"기총정","로켓단정":"로켓정","대공단정":"대공정","유탄단정":"유탄정","통신정":"통신정","의무정":"의무정","보급바지선":"바지선","기뢰제거정":"기뢰제거","수중탐색로봇":"탐색로봇","경계부표":"경계부표","정비예인정":"예인정","저격단정":"저격정","고속단정":"고속단정","항만경비정":"경비정","함포정":"함포정","대공포정":"대공포정","무인수상정":"무인정","화염분사정":"화염정","유도탄정":"유도탄정","정찰카약":"카약","제독정":"제독정","병원선":"병원선","소해정":"소해정","통신중계정":"중계정","소형잠수정":"소형잠수","고속유탄정":"고속유탄","무반동포정":"무반동포","해안수색조":"해안수색","중기관총정":"중기총정","솔개 공기부양정":"솔개","KAAV 상륙장갑차":"KAAV","76mm 함포정":"76mm","참수리 고속정":"참수리","골키퍼방공정":"골키퍼","해궁방공정":"해궁","무인정찰정":"무인정찰","링스헬기":"링스","화염공격정":"화염공격","제독지원정":"제독지원","UDT침투조":"UDT","마린온":"마린온","함포지원정":"함포지원","팔랑크스방공정":"팔랑크스","비룡 유도로켓정":"비룡","UH-60 해상헬기":"UH-60","상륙로켓함":"로켓함","포항급 초계함":"포항급","인천급 호위함":"인천급","울산급 호위함":"울산급","대구급 호위함":"대구급","광개토급 구축함":"광개토급","와일드캣 헬기":"와일드캣","해군특수전전단":"특수전단","장보고급 잠수함":"장보고급","무인탐색정":"무인탐색","복합방공정":"복합방공","손원일급 잠수함":"손원일급","근접방어함":"근접방어","양양급 소해함":"양양급","청상어 어뢰정":"청상어","천지급 군수지원함":"천지급","전술통신함":"통신함","해룡 유도탄함":"해룡","이순신급 구축함":"이순신급","윤영하급 고속함":"윤영하급","MH-60R 시호크":"시호크","해군특임대":"특임대","안창호급 잠수함":"안창호급","소양급 군수지원함":"소양급","무인잠수정대":"무인잠수","유도탄기동전대":"유도탄전대","천왕봉급 상륙함":"천왕봉급","홍상어 호위함":"홍상어","충남급 호위함":"충남급","127mm 함포함":"127mm","P-3C 해상초계기":"P-3C","해성 유도탄함":"해성","동해급 초계함":"동해급","전략잠수함":"전략잠수","레이저함":"레이저함","무인전력전단":"무인전단","세종대왕급 이지스함":"세종대왕","해상헬기편대":"헬기편대","무인수상정전대":"수상정전대","해상항공전단":"항공전단","호위함전대":"호위전대","방공함전대":"방공전대","기동함대":"기동함대","상륙기동전단":"상륙전단","해상정찰비행대":"정찰비행대","무인함대":"무인함대","해군작전사령부":"작전사","이지스기동함대":"이지스함대","해군참모총장":"해참총장","섬광 침투조":"섬광조","연막 차장정":"연막정","어뢰 매복정":"어뢰매복","해상 지휘소":"지휘소","81mm 박격포정":"81mm","해군정보단":"정보단","심해-Ω":"심해Ω","코드네임 심해":"코드심해","심해정찰대":"심해정찰","전자전함대":"전자전함","스텔스 잠수조":"잠수조","자폭무인정팀":"자폭정","함대사령부":"함대사","특수전통합사령부":"특수전사","잠수함사령부":"잠수함사","국군통수권":"국군통수권","핵폐기물":"핵폐기물"};for(const k in NVS)if(U[k])U[k].short=NVS[k];
+const NVS={"소총단정":"소총정","기관총단정":"기총정","로켓단정":"로켓정","대공단정":"대공정","유탄단정":"유탄정","통신정":"통신정","의무정":"의무정","보급바지선":"바지선","기뢰제거정":"기뢰제거","수중탐색로봇":"탐색로봇","경계부표":"경계부표","정비예인정":"예인정","저격단정":"저격정","고속단정":"고속단정","항만경비정":"경비정","함포정":"함포정","대공포정":"대공포정","무인수상정":"무인정","화염분사정":"화염정","유도탄정":"유도탄정","정찰카약":"카약","제독정":"제독정","병원선":"병원선","소해정":"소해정","통신중계정":"중계정","소형잠수정":"소형잠수","고속유탄정":"고속유탄","무반동포정":"무반동포","해안수색조":"해안수색","중기관총정":"중기총정","솔개 공기부양정":"솔개","KAAV 상륙장갑차":"KAAV","76mm 함포정":"76mm","참수리 고속정":"참수리","골키퍼방공정":"골키퍼","해궁방공정":"해궁","무인정찰정":"무인정찰","링스헬기":"링스","화염공격정":"화염공격","제독지원정":"제독지원","UDT침투조":"UDT","마린온":"마린온","함포지원정":"함포지원","팔랑크스방공정":"팔랑크스","비룡 유도로켓정":"비룡","UH-60 해상헬기":"UH-60","상륙로켓함":"로켓함","포항급 초계함":"포항급","인천급 호위함":"인천급","울산급 호위함":"울산급","대구급 호위함":"대구급","광개토급 구축함":"광개토급","와일드캣 헬기":"와일드캣","해군특수전전단":"특수전단","장보고급 잠수함":"장보고급","무인탐색정":"무인탐색","복합방공정":"복합방공","손원일급 잠수함":"손원일급","근접방어함":"근접방어","양양급 소해함":"양양급","청상어 어뢰정":"청상어","천지급 군수지원함":"천지급","전술통신함":"통신함","해룡 유도탄함":"해룡","이순신급 구축함":"이순신급","윤영하급 고속함":"윤영하급","MH-60R 시호크":"시호크","해군특임대":"특임대","안창호급 잠수함":"안창호급","소양급 군수지원함":"소양급","무인잠수정대":"무인잠수","유도탄기동전대":"유도탄전대","천왕봉급 상륙함":"천왕봉급","홍상어 호위함":"홍상어","충남급 호위함":"충남급","127mm 함포함":"127mm","P-3C 해상초계기":"P-3C","해성 유도탄함":"해성","동해급 초계함":"동해급","전략잠수함":"전략잠수","레이저함":"레이저함","무인전력전단":"무인전단","세종대왕급 이지스함":"세종대왕","해상헬기편대":"헬기편대","무인수상정전대":"수상정전대","해상항공전단":"항공전단","호위함전대":"호위전대","방공함전대":"방공전대","기동함대":"기동함대","상륙기동전단":"상륙전단","해상정찰비행대":"정찰비행대","무인함대":"무인함대","해군작전사령부":"작전사","이지스기동함대":"이지스함대","해군참모총장":"해참총장","섬광 침투조":"섬광조","연막 차장정":"연막정","어뢰 매복정":"어뢰매복","해상 지휘소":"지휘소","81mm 박격포정":"81mm","해군정보단":"정보단","심해-Ω":"심해Ω","코드네임 심해":"코드심해","심해정찰대":"심해정찰","전자전함대":"전자전함","스텔스 잠수조":"잠수조","자폭무인정팀":"자폭정","함대사령부":"함대사","특수전통합사령부":"특수전사","잠수함사령부":"잠수함사","국군통수권":"국군통수권","돌아오지 않은 고속정":"고속정혼","최후의 저지선":"저지선","표류한 보급선":"보급선","핵폐기물":"핵폐기물"};for(const k in NVS)if(U[k])U[k].short=NVS[k];
 function shortName(n){return U[n].short||n;}
 // ===== UI 개편: 조합 가능 개수 · 휴대폰 아래 버튼줄 =====
 let CRAFT_N=0;
@@ -3362,7 +3385,7 @@ function drawCommon(){
 }
 // 스폰 지점(좌상단 130,95)까지 거리 — 가까울수록 우선 배치
 function spawnDist(s){return Math.hypot(s.x-PATH[0].x,s.y-PATH[0].y);}
-function summon(quiet){const r=summon0(quiet);if(r){if(G.xm)G.xm.n++;if(X32.founder)xfCount(G._sumN);}return r;}
+function summon(quiet){const r=summon0(quiet);if(r){spSum(G._sumN);if(G.xm)G.xm.n++;if(X32.founder)xfCount(G._sumN);}return r;}
 function summon0(quiet){
   if(!G||G.over)return false;
   const free=G.freeSummons>0,cost=summonCost();
@@ -3612,10 +3635,10 @@ function inventory(){const m={};SLOTS.forEach(s=>{if(s.tower&&!s.tower.locked)m[
   for(const t of resList())if(!t.locked)m[t.name]=(m[t.name]||0)+1; // S30: 대기소도 조합 재료
   return m;}
 function needCount(recipe){const m={};recipe.forEach(n=>m[n]=(m[n]||0)+1);return m;}
-function canCraft(result){if(apexPartShort(result))return false;const inv=inventory(),need=needCount(recipeFor(result,inv));
+function canCraft(result){if(SPEC[result]&&(spHid(result)||(G.spMade&&G.spMade[result])))return false;if(apexPartShort(result))return false;const inv=inventory(),need=needCount(recipeFor(result,inv));
   return Object.entries(need).every(([n,c])=>(inv[n]||0)>=c);}
 // 재귀 조합 가능 여부: 보유수량 사본(pool)에서 target을 want개 만들 수 있나 (필요한 만큼만 소비)
-function canCraftDeep(target,want,pool){
+function canCraftDeep(target,want,pool){if(SPEC[target]&&!canCraft(target))return false;
   // 보유분 먼저 사용
   const have=pool[target]||0;
   let use=Math.min(have,want);pool[target]=have-use;
@@ -3688,7 +3711,7 @@ function craftSilent(result){
   if(!G.discovered[result]&&!discKnown(result))G._newDiscovers=(G._newDiscovers||0)+1;
   G.discovered[result]=true;discSave(result);
   if(result===GHOST){if(!ghostStored())log('<b style="color:#ffd23a">비밀 조합 발견!</b> 유도탄기동전대이 핵폐기물을 삼켰다… 코드네임 심해 합류','#ffd23a');ghostSave();}
-  G.crafts++;questProgress('craft',1);
+  G.crafts++;questProgress('craft',1);spCraft(result);
   if(G.goals&&G.goals.includes(result)){G.goals=G.goals.filter(x=>x!==result);log(`목표 달성! <b>${result}</b> 완성`,'#d29922');}
   // 부사관급 이상 조합 = 축하 연출(화면 오버레이) + 팡파레
   if(tIdx(rankOf(result))>=4){
@@ -3716,7 +3739,7 @@ function isSecret(name){return U[name]&&U[name].t==='hidden';}
 function recipeHint(result){
   const ing=RECIPE[result];if(!ing)return '';
   if(!isSecret(result)||secretKnown(result))return ing.map(shortName).join(' + ')+(RECIPE2[result]?' / 또는 '+RECIPE2[result].map(shortName).join(' + '):'')+(U[result]&&U[result].t==='apex'?' + 장군 부품'+(APEX_PART>1?'×'+APEX_PART:''):'');
-  if(result===GHOST)return '??? — 비밀 조합';
+  if(result===GHOST||spHid(result))return '??? — 비밀 조합';
   return shortName(ing[0])+' + ???' + (ing.length>2?' + ???':'');
 }
 function sellSelected(){
@@ -3735,13 +3758,14 @@ function sellPrice(t){const base=t.paid>0?t.paid:(t.paid===0?summonCost()*0.5:su
 // 35차 정예 선발: 실패 없음 — 병장 후보 3명 중 1명(우라늄 2) · 특임 4종 중 1명(우라늄 5) · 장군 부품(3)
 const LAB={rare:{cost:2},secret:{cost:5},part:{cost:3}};
 const SECRET_UNITS=['심해정찰대','전자전함대','스텔스 잠수조','자폭무인정팀'];
+const SPEC={'돌아오지 않은 고속정':1,'최후의 저지선':1,'표류한 보급선':1}; // 42차 비밀 부대: 조건이 맞고 추첨까지 붙은 판에서만 조합식이 열림
 const WASTE='핵폐기물',GHOST='코드네임 심해',PART_NEED=2,GHOST_KEY='zldn_secret_v1',APEX_PART=1; // 9차: 장군 조합 1번에 드는 장군 부품 수
 function apexPartShort(r){return !!(U[r]&&U[r].t==='apex'&&((G&&G.parts)||0)<APEX_PART);}
 function ghostStored(){try{return localStorage.getItem(GHOST_KEY)==='1';}catch(_){return false;}}
 function ghostSave(){try{localStorage.setItem(GHOST_KEY,'1');}catch(_){}}
 function discKnown(r){try{const M=metaLoad();return !!(M.disc&&M.disc[r]);}catch(_){return false;}}
 function discSave(r){try{const M=metaLoad();if(!M.disc)M.disc={};if(!M.disc[r]){M.disc[r]=1;metaSave();}}catch(_){}}
-function secretKnown(r){return !!(G&&G.discovered&&G.discovered[r])||discKnown(r)||(r===GHOST&&ghostStored());}
+function secretKnown(r){if(SPEC[r])return !spHid(r);return !!(G&&G.discovered&&G.discovered[r])||discKnown(r)||(r===GHOST&&ghostStored());}
 const URAN_MAX=6; // S35b 한 판 최대 우라늄(무한 모드 포함)
 function uranGain(n,why,x,y){if(!G)return;n=Math.min(n,URAN_MAX-(G.uranGot||0));if(!(n>0))return;G.uran=(G.uran||0)+n;G.uranGot=(G.uranGot||0)+n;G._uranT=G.t;
   if(x!=null&&G.floats)G.floats.push({x,y:y-30,txt:`우라늄 +${n}`,life:1200,sk:true});
@@ -4050,7 +4074,7 @@ function moveEnemy(e,dt){
 }
 
 let last=0;
-function loop(ts){const dt=Math.min(40,ts-last);last=ts;if(G&&G.started&&!G.over&&!G.paused&&!A3P)update(dt*(G.speed||1));draw();requestAnimationFrame(loop);}
+function loop(ts){requestAnimationFrame(loop);const dt=Math.min(40,ts-last);last=ts;if(G&&G.started&&!G.over&&!G.paused&&!A3P)update(dt*(G.speed||1));draw();}
 const SPD_PAID=1.5;function spdOpen(x){return x<SPD_PAID||globalThis.ZLD_PRO===true;}
 function toggleSpeed(){if(!G)return;const a=SPEEDS.filter(spdOpen),i=a.indexOf(G.speed);G.speed=a[(i+1)%a.length];updateUI();}
 const BUFF_CAP=1.8; // 버프 중첩 상한 — 통신정 도배 스노볼 방지
@@ -4106,15 +4130,15 @@ function update(dt){
       if(u.mode==='strong'){if(e.hp>best){best=e.hp;target=e;}}
       else{if(d<best){best=d;target=e;}}
     }
-    if(target&&t.name===KC_SPOT)target=kcPick(t,u,target);if(target&&t.name===MAR.dec)target=marPick(t,u,target);if(target){const up=G.upg[u.dt]||0,upDmg=1+up*UPG_DMG,upAs=1+up*UPG_AS;
-      t.cool=u.cd/Math.min(AS_CAP,bm.as*upAs*(G.mod.as||1)*(u.dt==='pierce'?(G.mod.asPierce||1):1)*(t.rallyUntil>G.t?(t.rallyMul||1):1)*kcRush(t)*marRush());let dmg=(u.dmg+t.bonus)*bm.dm*upDmg*G.mod.dmg*techDtDmg(u.dt)*(t.rallyUntil>G.t?(t.rallyDm||1):1);
+    if(target)target=aoPick(t,u,target);if(target&&t.name===KC_SPOT)target=kcPick(t,u,target);if(target&&t.name===MAR.dec)target=marPick(t,u,target);if(target){const up=G.upg[u.dt]||0,upDmg=1+up*UPG_DMG,upAs=1+up*UPG_AS;
+      t.cool=u.cd/Math.min(AS_CAP,bm.as*upAs*(G.mod.as||1)*(u.dt==='pierce'?(G.mod.asPierce||1):1)*(t.rallyUntil>G.t?(t.rallyMul||1):1)*kcRush(t)*spRush(t)*marRush());let dmg=(u.dmg+t.bonus)*bm.dm*upDmg*G.mod.dmg*techDtDmg(u.dt)*(t.rallyUntil>G.t?(t.rallyDm||1):1);
       if(G.xfT&&G.xfT[t.name])dmg*=G.xfT[t.name];if(G.xoU>G.t){if(G.xoK==="화력특화")t.cool/=1+.45*XC.orderMul;else dmg*=xoDm(t);} // 창설 부대·작전 명령
       t.angle=Math.atan2(target.y-t.y,target.x-t.x);t.flash=G.t;
       const dotUp=u.dot?{dps:u.dot.dps*upDmg,dur:u.dot.dur,ps:u.dot.ps}:null; // 지속피해도 강화 반영
       G.shots.push({x:t.x,y:t.y,tx:target.x,ty:target.y,target,owner:t,dmg,dt:u.dt,
         splash:u.splash,slow:u.slow,slowDur:u.slowDur,dot:dotUp,bossBonus:u.bossBonus,execute:u.execute,
         stun:u.stunEvery?((t.pvT==null||G.t-t.pvT>=u.stunEvery)?(t.pvT=G.t,u.stun):0):u.stunP?(skRand()<u.stunP?u.stun:0):u.stun,shred:u.shred,armBrk:u.armBrk,mBrk:u.mBrk,maxHpPct:u.maxHpPct,curHpPct:u.curHpPct,lostHpPct:u.lostHpPct,
-        color:RARITY[u.t].color,life:1,transport});SFX.shoot();
+        color:fxCol(u),life:1,transport});SFX.shoot();
       skillsOnAttack(t,u,target,dmg,transport);} // S31 등급 스킬
   }
   for(let i=G.shots.length-1;i>=0;i--){const s=G.shots[i];s.life-=dt/85;
@@ -4122,7 +4146,7 @@ function update(dt){
   for(let i=G.floats.length-1;i>=0;i--){G.floats[i].life-=dt;G.floats[i].y-=dt*(G.floats[i].dmg?0.05:0.03); // 피해 숫자는 600ms 동안 30px 떠오름
     if(G.floats[i].life<=0)G.floats.splice(i,1);}
   for(let i=G.fx.length-1;i>=0;i--){G.fx[i].life-=dt;if(G.fx[i].life<=0)G.fx.splice(i,1);}
-  updateStrikes(dt,transport); // S27 지정 포격 탄착
+  updateStrikes(dt,transport);spTick(dt,transport); // S27 지정 포격 탄착
   updateSkq(dt);cbUpdate(dt); // S31 연속 낙하 스킬
   // 웨이브별 클리어 판정(S25): 이전 웨이브 좀비가 다음 웨이브 중에 정리돼도 보상·항법 카드를 빠짐없이 지급
   while(G.waveDone<G.wave&&!G.over&&!G.paused){
@@ -4132,6 +4156,7 @@ function update(dt){
     const rw=waveReward(),sc=Math.round(w*10*G.mod.score),it=techInterest();
     G.gold+=rw+it;G.score+=sc;G.tp+=1;
     const sup=SLOTS.reduce((a,s)=>a+((s.tower&&U[s.tower.name].supply)||0),0);
+    spSupply();
     if(sup){G.gold+=sup*8;log(`보급 유닛 +${sup*8}골드`,'#7ee787');}
     log(`${w}웨이브 클리어! 보상 +${rw}골드${it?` · 이자 +${it}`:''} · 점수 +${sc} · 특성포인트 +1`,'#2ea043');
     if(w>=MAX_WAVE&&!G.endless){gameWin();break;}
@@ -4291,7 +4316,7 @@ function skillsOnAttack(t,u,target,dmg,transport){const list=SKILLS[t.name];if(!
   return fired;}
 function skillFire(t,u,s,target,dmg,transport){
   G.skStat=G.skStat||{};const st=G.skStat[s.fx]=(G.skStat[s.fx]||{n:0,dmg:0});st.n++;
-  const cx=target.x,cy=target.y,col=RARITY[u.t].color;skName(t,s.nm);skCast(t,u,s,cx,cy);
+  const cx=target.x,cy=target.y,col=fxCol(u);skName(t,s.nm);skCast(t,u,s,cx,cy);
   const hp0=()=>G.enemies.reduce((a,e)=>a+e.hp,0);
   if(s.ms&&s.fx==='bomb'){for(const e of skInArea(u,cx,cy,s.r))applyStun(e,s.ms);} // ROLE_PLAN_V3_CB
   if(s.fx==='chain'){rpChain(t,u,s,target,dmg,transport,st);return;}
@@ -4353,31 +4378,33 @@ function updateSkq(dt){const q=G.skq;if(!q||!q.length)return;
 function skillBadge(n){const k=(SKILLS[n]||[]).length;return k?`<span class="skBadge" title="등급 스킬 ${k}개">스킬 ${k}</span>`:'';}
 /* 40차: 스킬마다 피해 종류 이름표 */
 function skKind(s,n){if(['burn','poison','field'].includes(s.fx))return ['고정 피해','p'];if(['rally','gold'].includes(s.fx)||!(s.k||s.mp||s.cp||s.th))return ['보조','n'];const d=(U[n]||{}).dt;return d==='magic'?['마법 피해','m']:d==='pierce'?['고정 피해','p']:['물리 피해','h'];}
-function skTag(s,n){const k=skKind(s,n);return '<i class="skT">스킬</i><i class="skT k'+k[1]+'">'+k[0]+'</i>';}
+function skTag(s,n){const k=skKind(s,n);return k[1]==='n'?'':'<i class="skT k'+k[1]+'">'+k[0]+'</i>';}
+// 42차: 스킬 글 = "이름 : 설명" + 아랫줄 "언제 · 피해 종류"
+function skBody(s,n){const f=skillText(s),k=f.indexOf(' · ');return '<b>'+s.nm+'<i class="skC">:</i></b><span>'+f.slice(k+3)+'</span><small class="skW">'+f.slice(0,k)+skTag(s,n)+'</small>';}
 function skillListHtml(n){const L=SKILLS[n];if(!L||!L.length)return '';
-  return `<div class="skList"><div class="skHead">등급 스킬 ${L.length}개</div>`+L.map(s=>`<div class="skRow"><b>${s.nm}${skTag(s,n)}</b><span>${skillText(s)}</span></div>`).join('')+'</div>';}
+  return `<div class="skList"><div class="skHead">등급 스킬 ${L.length}개</div>`+L.map(s=>`<div class="skRow">${skBody(s,n)}</div>`).join('')+'</div>';}
 // 설명 문장(쉬운 말) — 선택창·도감에서 사용
 function skAreaWord(r){return r>=100?'넓은 범위':r>=70?'보통 범위':'좁은 범위';}
 function skillText(s){
   const when=s.on==='hit'?`공격할 때 ${Math.round(s.p*100)}% 확률`:s.on==='count'?`${s.n}번 공격마다`:`싸우는 동안 ${s.sec}초마다`;
   const kk=v=>`공격력 ${+v.toFixed(2)}배`;let what='';
-  if(s.fx==='stun')what=`${skAreaWord(s.r)} 좀비 ${s.ms/1000}초 기절${s.k?` + ${kk(s.k)} 피해`:''} (보스는 절반)`;
-  else if(s.fx==='bomb')what=`${s.nuke?'전술핵 — ':''}${skAreaWord(s.r)} 폭발 · ${kk(s.k)} 피해${s.ms?` · ${s.ms/1000}초 기절`:''}`;
-  else if(s.fx==='barrage')what=`${s.hits}발 연속 낙하 · 모두 합쳐 ${kk(s.k*s.hits)} 피해`;
-  else if(s.fx==='slow')what=`${skAreaWord(s.r)} 좀비 ${Math.round((1-s.mul)*100)}% 느리게 ${s.dur/1000}초${s.k?` + ${kk(s.k)} 피해`:''}`;
-  else if(s.fx==='shred'&&s.m)what=`${skAreaWord(s.r)} 좀비 마법 저항 −${s.v} (4초)${s.k?` + ${kk(s.k)} 피해`:''} · 보스에도 똑같이`;
-  else if(s.fx==='shred')what=`${skAreaWord(s.r)} 좀비 방어력 −${s.v} (4초)${s.k?` + ${kk(s.k)} 피해`:''} · 보스에도 똑같이`;
-  else if(s.fx==='mark')what=`${skAreaWord(s.r)} 좀비에 표식 · 받는 피해 +${Math.round(s.v*100)}% ${s.dur/1000}초${s.k?` + ${kk(s.k)} 피해`:''}`;
-  else if(s.fx==='pct')what=`${skAreaWord(s.r)} 폭발 · ${kk(s.k)} + 최대체력 ${+(s.mp*100).toFixed(1)}% 피해 (보스는 절반)`;
-  else if(s.fx==='exec')what=`${skAreaWord(s.r)} 체력 ${Math.round(s.th*100)}% 이하 좀비 즉시 처치 + ${kk(s.k)} 피해 (보스 제외)`;
-  else if(s.fx==='poison')what=`${skAreaWord(s.r)} 독구름 · 독 ${s.pn||1}겹 (겹당 초당 ${kk(s.k)} ${s.dur/1000}초 · 최대 5겹) · 겹칠수록 세지고 보스에게 +50%`;
-  else if(s.fx==='burn')what=`${skAreaWord(s.r)} 불붙이기 · 옆 좀비로 번짐 · ${s.dur/1000}초 동안 모두 합쳐 ${kk(s.k*s.dur/1000)} 피해`;
-  else if(s.fx==='chain')what=`좀비 1마리 맞히고 가까운 좀비로 ${s.jumps}번 튐 · 처음 ${kk(s.k)} 피해 (튈 때마다 20%씩 약해짐)`;
-  else if(s.fx==='field')what=s.kind==='poison'?`${skAreaWord(s.r)} 독가스 장판 ${s.dur/1000}초 · 1초마다 독 1겹 (겹당 초당 ${kk(s.k)}) · 보스에게 +50%`:`${skAreaWord(s.r)} 백린탄 불 장판 ${s.dur/1000}초 · 초당 ${kk(s.k)} 피해 · 옆 좀비로 번짐`;
-  else if(s.fx==='mine')what=`길 위에 지뢰 ${s.per||1}개 설치 (최대 ${s.max}개) · 밟으면 폭발 ${kk(s.k)} 피해 + ${s.ms/1000}초 기절`;
-  else if(s.fx==='gold')what=`골드 +${s.g} (웨이브가 오를수록 더 많이)`;
-  else if(s.fx==='rally')what=`주변 아군 공격속도 +${Math.round((s.mul-1)*100)}%${s.dm>1?` · 공격력 +${Math.round((s.dm-1)*100)}%`:''} ${s.dur/1000}초`;
-  else if(s.fx==='snipe')what=`사거리 안 ${s.bp?'보스 우선, 없으면 ':''}가장 튼튼한 좀비 1마리 정밀타격 · ${kk(s.k)} 피해${s.cp?` + 현재체력 ${Math.round(s.cp*100)}%`:''}${s.mp?` + 최대체력 ${Math.round(s.mp*100)}%`:''}`;
+  if(s.fx==='stun')what=`${skAreaWord(s.r)} 좀비 ${s.ms/1000}초 기절${s.k?`, ${kk(s.k)} 피해`:''}. 보스는 기절 시간이 절반`;
+  else if(s.fx==='bomb')what=`${s.nuke?'전술핵 — ':''}${skAreaWord(s.r)} 폭발, ${kk(s.k)} 피해${s.ms?`와 ${s.ms/1000}초 기절`:''}`;
+  else if(s.fx==='barrage')what=`포탄 ${s.hits}발이 연달아 떨어져 모두 합쳐 ${kk(s.k*s.hits)} 피해`;
+  else if(s.fx==='slow')what=`${skAreaWord(s.r)} 좀비 ${Math.round((1-s.mul)*100)}% 느려짐, ${s.dur/1000}초 동안${s.k?`. ${kk(s.k)} 피해`:''}`;
+  else if(s.fx==='shred'&&s.m)what=`${skAreaWord(s.r)} 좀비 마법 저항을 4초 동안 ${s.v} 깎음${s.k?`. ${kk(s.k)} 피해`:''}`;
+  else if(s.fx==='shred')what=`${skAreaWord(s.r)} 좀비 방어력을 4초 동안 ${s.v} 깎음${s.k?`. ${kk(s.k)} 피해`:''}`;
+  else if(s.fx==='mark')what=`${skAreaWord(s.r)} 좀비가 ${s.dur/1000}초 동안 피해를 ${Math.round(s.v*100)}% 더 받음${s.k?`. ${kk(s.k)} 피해`:''}`;
+  else if(s.fx==='pct')what=`${skAreaWord(s.r)} 폭발, ${kk(s.k)}에 최대 체력의 ${+(s.mp*100).toFixed(1)}%를 더한 피해. 보스는 체력 피해가 절반`;
+  else if(s.fx==='exec')what=`${skAreaWord(s.r)} 좀비에게 ${kk(s.k)} 피해. 체력이 ${Math.round(s.th*100)}% 이하면 바로 처치(보스 제외)`;
+  else if(s.fx==='poison')what=`${skAreaWord(s.r)} 좀비가 독 ${s.pn||1}겹에 걸림. 한 겹마다 ${s.dur/1000}초 동안 1초에 ${kk(s.k)} 피해, 5겹까지 쌓임. 보스에게 50% 더 아픔`;
+  else if(s.fx==='burn')what=`${skAreaWord(s.r)} 좀비에 불이 붙어 ${s.dur/1000}초 동안 모두 ${kk(s.k*s.dur/1000)} 피해. 옆 좀비로 번짐`;
+  else if(s.fx==='chain')what=`좀비 1마리에게 ${kk(s.k)} 피해. 가까운 좀비로 ${s.jumps}번 옮겨 가며 20%씩 약해짐`;
+  else if(s.fx==='field')what=s.kind==='poison'?`${skAreaWord(s.r)} 독가스가 ${s.dur/1000}초 동안 깔림. 1초마다 독이 한 겹씩 쌓이고 한 겹마다 1초에 ${kk(s.k)} 피해. 보스에게 50% 더 아픔`:`${skAreaWord(s.r)} 불길이 ${s.dur/1000}초 동안 남아 1초에 ${kk(s.k)} 피해. 옆 좀비로 번짐`;
+  else if(s.fx==='mine')what=`길 위에 지뢰 ${s.per||1}개 설치, ${s.max}개까지. 밟으면 터져 ${kk(s.k)} 피해와 ${s.ms/1000}초 기절`;
+  else if(s.fx==='gold')what=`골드 ${s.g} 획득. 웨이브가 오를수록 더 많아짐`;
+  else if(s.fx==='rally')what=`주변 아군이 ${s.dur/1000}초 동안 공격 속도 ${Math.round((s.mul-1)*100)}%${s.dm>1?`, 공격력 ${Math.round((s.dm-1)*100)}%`:''} 오름`;
+  else if(s.fx==='snipe')what=`${s.bp?'보스를 먼저 노리고, 없으면 ':''}가장 튼튼한 좀비 1마리에게 ${kk(s.k)}${s.cp?`, 남은 체력의 ${Math.round(s.cp*100)}%`:''}${s.mp?`, 최대 체력의 ${Math.round(s.mp*100)}%`:''}${s.cp||s.mp?'를 더한':''} 피해`;
   return `${when} · ${what}`;}
 // 패배 원인 진단 — 붕괴 시점 트랙 위 좀비 구성으로 "무엇을 더 챙겼어야 했는지" 알려줌
 // A3: 왜 졌나 — 판에 가장 많이 남은 좀비
@@ -4626,7 +4653,7 @@ const SP={
   '안창호급 잠수함':'arty','소양급 군수지원함':'truck','무인잠수정대':'drone','유도탄기동전대':'arty',
   '전략잠수함':'arty','레이저함':'aa','무인전력전단':'drone','세종대왕급 이지스함':'arty','해상헬기편대':'heli',
   '손원일급 잠수함':'arty','근접방어함':'aa','천왕봉급 상륙함':'vehicle','홍상어 호위함':'soldier','무인수상정전대':'drone',
-  '무인함대':'drone','국군통수권':'special','해군정보단':'special','코드네임 심해':'special',
+  '무인함대':'drone','국군통수권':'special','해군정보단':'special','돌아오지 않은 고속정':'special','최후의 저지선':'special','표류한 보급선':'special','코드네임 심해':'special',
   '심해정찰대':'soldier','전자전함대':'comms','스텔스 잠수조':'soldier','자폭무인정팀':'drone',
   '기동함대':'tank','상륙기동전단':'soldier','해상정찰비행대':'drone','심해-Ω':'arty',
   '고속유탄정':'soldier','무반동포정':'soldier','해안수색조':'soldier','중기관총정':'soldier','함포지원정':'vehicle','팔랑크스방공정':'aa','비룡 유도로켓정':'soldier','UH-60 해상헬기':'heli','상륙로켓함':'arty','양양급 소해함':'vehicle','청상어 어뢰정':'vehicle','천지급 군수지원함':'truck','전술통신함':'comms','해룡 유도탄함':'arty','충남급 호위함':'arty','127mm 함포함':'arty','P-3C 해상초계기':'comms','해성 유도탄함':'arty','동해급 초계함':'tank','해상항공전단':'heli','호위함전대':'arty','방공함전대':'aa','해군작전사령부':'special','이지스기동함대':'special'
@@ -5012,7 +5039,7 @@ function draw(){
   cbDrawGround();
   vDrawCorpses();
   for(const e of G.enemies){ctx.save();a3X(e.x,e.y);drawZombie(e);ctx.restore();}
-  cbDrawZTop();kcDraw();genDraw();marDraw();
+  cbDrawZTop();kcDraw();genDraw();marDraw();spDraw();
   vFlushAir();
   for(const s of G.shots)drawShot(s);
   for(const f of G.fx)drawFx(f);skDraw();
@@ -5126,7 +5153,7 @@ const UVAR={'소총단정':['rifle',1,'bul'],'기관총단정':['mg',1,'bul'],'�
   '안창호급 잠수함':['tel',1,'bal'],'소양급 군수지원함':['k10',1,'bul'],'무인잠수정대':['quad',3,'bul'],'유도탄기동전대':['tel',2,'msl'],'전략잠수함':['tel5',1,'bal'],'레이저함':['laser',1,'laser'],
   '무인전력전단':['quad',4,'bul'],'세종대왕급 이지스함':['mlrs',1,'bal'],'해상헬기편대':['lah',2,'rkt'],'천왕봉급 상륙함':['wheeledmsl',1,'msl'],'홍상어 호위함':['atgm',1,'msl'],'무인수상정전대':['uav',3,'msl'],
   '무인함대':['quad',5,'bul'],'국군통수권':['command',1,'orb'],'해군정보단':['intel',1,'rail'],'기동함대':['k2',2,'shell0'],'상륙기동전단':['spec',3,'bul'],'해상정찰비행대':['uav',1,'msl'],'심해-Ω':['tel5',1,'bal'],
-  '심해정찰대':['spec',2,'bul'],'전자전함대':['radio',3,'orb'],'스텔스 잠수조':['intel',2,'rail'],'자폭무인정팀':['quad',3,'rkt'],'코드네임 심해':['intel',1,'bal'],
+  '심해정찰대':['spec',2,'bul'],'전자전함대':['radio',3,'orb'],'스텔스 잠수조':['intel',2,'rail'],'자폭무인정팀':['quad',3,'rkt'],'돌아오지 않은 고속정':['at',2,'rkt'],'최후의 저지선':['quad',3,'rkt'],'표류한 보급선':['gren',2,'lob'],'코드네임 심해':['intel',1,'bal'],
   '고속유탄정':['gren',2,'lob'],'무반동포정':['at',2,'rkt'],'해안수색조':['scout',2,'bul'],'중기관총정':['mg',3,'bul'],'함포지원정':['apc',1,'shell'],'팔랑크스방공정':['vulcan',2,'bul'],'비룡 유도로켓정':['atgm',2,'msl'],'UH-60 해상헬기':['surion',1,'bul'],'상륙로켓함':['mlrs',1,'msl'],'양양급 소해함':['apc',1,'shell0'],'청상어 어뢰정':['wheeledmsl',1,'msl'],'천지급 군수지원함':['k10',1,'bul'],'전술통신함':['radio',2,'orb'],'해룡 유도탄함':['tel',1,'bal'],'충남급 호위함':['k9',2,'shell'],'127mm 함포함':['truckhow',2,'shell'],'P-3C 해상초계기':['samtrk',2,'orb'],'해성 유도탄함':['tel',2,'bal'],'동해급 초계함':['k1',2,'shell0'],'해상항공전단':['apache',2,'msl'],'호위함전대':['mlrs',2,'shell'],'방공함전대':['spaag3',2,'msl'],'해군작전사령부':['command',1,'orb'],'이지스기동함대':['tel5',1,'bal']};
 const VCAT_FALLBACK={soldier:['rifle',1,'bul'],comms:['radio',1,'bul'],medic:['medic',1,'bul'],truck:['truck',1,'bul'],arty:['k9',1,'shell'],aa:['spaag',1,'bul'],
   drone:['quad',1,'bul'],heli:['md500',1,'rkt'],jet:['jet',1,'msl'],vehicle:['apc',1,'bul'],tank:['k1',1,'shell0'],special:['command',1,'orb']};
@@ -5553,7 +5580,7 @@ const MOM={'127mm 함포함':[[-.02,-.42]],'링스헬기':[[-.2,-.25],[.2,-.25]]
   '무반동포정':[[-.16,-.49]],'와일드캣 헬기':[[-.24,-.14],[.24,-.14]],'MH-60R 시호크':[[-.23,-.16],[.23,-.16]],'해상항공전단':[[-.02,-.4],[-.2,-.28],[.17,-.4]],'해상헬기편대':[[.01,-.42],[.18,-.38],[-.16,-.37]],
   'UH-60 해상헬기':[[-.16,-.12],[.16,-.12]],'마린온':[[-.16,-.12],[.16,-.12]],'근접방어함':[[-.17,-.49],[.17,-.49]],'골키퍼방공정':[[-.14,-.49],[.14,-.49]],'복합방공정':[[-.18,-.49],[.18,-.49]],
   '대구급 호위함':[[-.04,-.49],[.05,-.49]],'방공함전대':[[-.28,-.14],[.28,-.14]],'스텔스 잠수조':[[-.17,-.49],[.18,-.11]],'심해정찰대':[[-.22,-.49],[.23,-.48]],'해안수색조':[[-.12,-.49],[.2,-.32]],
-  '호위함전대':[[-.28,-.48],[.28,-.48]],'코드네임 심해':[[.23,-.49]],'연막 차장정':[[.2,-.49],[-.19,-.48]],'섬광 침투조':[[-.29,-.4],[.27,-.31]],'UDT침투조':[[0,-.49],[-.21,-.09],[.21,-.09]],
+  '호위함전대':[[-.28,-.48],[.28,-.48]],'돌아오지 않은 고속정':[[.3,-.3]],'최후의 저지선':[[.2,-.4]],'표류한 보급선':[[.2,-.3]],'코드네임 심해':[[.23,-.49]],'연막 차장정':[[.2,-.49],[-.19,-.48]],'섬광 침투조':[[-.29,-.4],[.27,-.31]],'UDT침투조':[[0,-.49],[-.21,-.09],[.21,-.09]],
   '해군특수전전단':[[0,-.49],[-.2,-.13],[.21,-.13]],'특수전통합사령부':[[0,-.49],[-.17,-.23],[.17,-.23]],'해상정찰비행대':[[0,-.24]],'무인수상정전대':[[0,-.24]],'무인정찰정':[[0,-.3]],'무인함대':[[0,-.35],[-.32,-.1],[.25,-.1]],
   '무인전력전단':[[0,-.32],[-.25,-.24],[.23,-.24]],'무인잠수정대':[[0,-.16],[-.2,-.3],[.13,-.3]],'자폭무인정팀':[[0,-.17],[-.25,-.3],[.25,-.3]],'무인수상정':[[0,-.27]],'수중탐색로봇':[[-.09,-.49]],'기관총단정':[[-.06,-.49]],
   '고속단정':[[.06,-.49]],'해군정보단':[[-.07,-.49]],'비룡 유도로켓정':[[-.07,-.49]],'정비예인정':[[.25,-.46]],'정찰카약':[[-.07,-.49]],'병원선':[[-.13,-.49]],'제독지원정':[[-.18,-.49],[.18,-.49]],'레이저함':[[0,-.1]]};
@@ -5722,7 +5749,7 @@ function skA(k,o){try{if(!G||vCalm())return null;skKeep();const nm=NVO[o.nm]||o.
   if(k==='bomb'||k==='hit'||k==='burn'||k==='mboom'||k==='pct'){const R=e.r*(k==='pct'?.7:1),o=SKV.sc.find(q=>Math.abs(q.x-e.x)<R*.6&&Math.abs(q.y-e.y)<R*.6);if(o){o.t0=Math.max(o.t0,e.t0-900);o.r=Math.max(o.r,R);}else{if(SKV.sc.length>=18)SKV.sc.shift();SKV.sc.push({x:e.x,y:e.y,r:R,t0:e.t0+140,s:e.s});}}return e;}catch(_){return null;}}
 function skCast(t,u,s,x,y){try{const fx=s.fx,o={x,y,x0:t.x,y0:t.y,r:s.r||60,nm:s.nm,nk:!!s.nuke};if(!G||vCalm())return;skKeep();
   if(fx==='rally'||fx==='gold')skA(fx,Object.assign(o,{x:t.x,y:t.y}));else if(fx!=='barrage'&&fx!=='chain'&&fx!=='snipe'&&fx!=='field'&&fx!=='mine')skA(fx,o);
-  const l=SKV.cast.get(t);if(l==null||G.t-l>600){SKV.cast.set(t,G.t);skA('cast',{x:t.x,y:t.y,col:RARITY[u.t].color});}}catch(_){}}
+  const l=SKV.cast.get(t);if(l==null||G.t-l>600){SKV.cast.set(t,G.t);skA('cast',{x:t.x,y:t.y,col:fxCol(u)});}}catch(_){}}
 function skHop(t,s,x0,y0,x,y){if(!G)return;const h=SKV.hop,i=h&&h.t===t&&h.at===G.t&&h.g===G?h.i+1:0;SKV.hop={t,at:G.t,i,g:G};skA('hop',{x,y,x0,y0,nm:s.nm,d:i*70});}
 function skInit(){const R=(w,h,f)=>{const c=mkCv(w,h);f(c.getContext('2d'),w,h);return c;},
   rad=st=>R(64,64,(g,n)=>{const q=g.createRadialGradient(32,32,0,32,32,32);for(const p of st)q.addColorStop(p[0],p[1]);g.fillStyle=q;g.fillRect(0,0,n,n);}),
@@ -5786,7 +5813,7 @@ slow(c,e,a,r,X,Y){if(e.v==='flak'){for(let i=0;i<6;i++){const s=i*55,b=a-s,g=skH
 shred(c,e,a,r,X,Y){const L=Math.hypot(X,Y)||1,g=Math.atan2(-Y,-X);for(let i=0;i<(SKV.lite?3:6);i++){const b=a-i*48;if(b<0)continue;const ox=(skH(e,i)-.5)*r*.7,oy=(skH(e,i+9)-.5)*r*.45,p=b/70;c.globalCompositeOperation='lighter';if(p<1.5){const q=Math.min(1,p),z=Math.max(0,q-.3);skL(c,X+(ox-X)*z,Y-14+(oy-Y+14)*z,X+(ox-X)*q,Y-14+(oy-Y+14)*q,2.2,1.5-p,'#ff9a5a');}
     if(p>=1){const t=(b-70)/170;if(t<1){skB(c,SKS.amber,ox,oy,26*(1-t),1-t);for(let j=0;j<4;j++){const h=g+Math.PI+(skH(e,i*5+j+30)-.5)*1.9,d=26*skEo(t);skL(c,ox+Math.cos(h)*d*.5,oy+Math.sin(h)*d*.5,ox+Math.cos(h)*d,oy+Math.sin(h)*d,1.2,1-t,'#ffc27a');}}}c.globalCompositeOperation='source-over';}
   const f=skP(a,110,80)*(1-skP(a,400,240));if(f>0){c.globalAlpha=f;c.lineCap='round';for(const q of [[4,'rgba(60,14,8,.75)'],[1.8,'#ff8a70']]){c.lineWidth=q[0];c.strokeStyle=q[1];c.beginPath();for(let i=0;i<5;i++){const h=i/5*TAU+.4;let x=0,y=0;c.moveTo(0,0);for(let j=1;j<4;j++){const d=j*r*.13,k=h+(skH(e,i*4+j+60)-.5)*.8;x=Math.cos(k)*d;y=Math.sin(k)*d*.8;c.lineTo(x,y);}}c.stroke();}}},
-mark(c,e,a,r,X,Y){const p=skEo(skP(a,0,260)),f=1-skP(a,640,260),R=r*(.95-.5*p),on=a>260&&a<520?(Math.floor(a/65)%2?1:.45):1,col=a>260?'#ff6a4a':'#e6c2ff';if(e.v==='laser'){c.globalCompositeOperation='lighter';skL(c,X,Y-14,0,0,1.3,f*.8*on,'#ff4a34','#ffd8cc');c.globalCompositeOperation='source-over';}
+mark(c,e,a,r,X,Y){const p=skEo(skP(a,0,260)),f=1-skP(a,640,260),R=r*(.95-.5*p),on=a>260&&a<520?(Math.floor(a/65)%2?1:.45):1,col=a>260?'#ff6a4a':'#ffe0b0';if(e.v==='laser'){c.globalCompositeOperation='lighter';skL(c,X,Y-14,0,0,1.3,f*.8*on,'#ff4a34','#ffd8cc');c.globalCompositeOperation='source-over';}
   c.save();c.rotate((1-p)*1.4);c.lineCap='square';for(const q of [[5,'rgba(20,14,10,.6)'],[2.6,col]]){c.globalAlpha=f*on;c.lineWidth=q[0];c.strokeStyle=q[1];c.beginPath();const l=R*.42;for(const s of [[1,1],[1,-1],[-1,1],[-1,-1]]){c.moveTo(s[0]*R,s[1]*(R-l));c.lineTo(s[0]*R,s[1]*R);c.lineTo(s[0]*(R-l),s[1]*R);}c.stroke();}c.restore();c.globalAlpha=f*on;c.fillStyle=col;c.beginPath();c.arc(0,0,3,0,TAU);c.fill();const w=skP(a,240,300);if(w>0)skR(c,r*skEo(w),2.4*(1-w)+.4,(1-w)*.8,'#ff9a7a');},
 pct(c,e,a,r,X,Y){const g=Math.atan2(-Y,-X)||0,p=a/80;if(p<1.3){const q=Math.min(1,p);c.globalCompositeOperation='lighter';skL(c,X+(-X)*Math.max(0,q-.35),(Y-14)*(1-Math.max(0,q-.35)),X*(1-q),(Y-14)*(1-q),3.4,1.3-p,'#ffa657');c.globalCompositeOperation='source-over';if(p<1)skB(c,SKS.rocket,X*(1-q),(Y-14)*(1-q),34,1,g,11);}
   const b=a-80;if(b<0)return;const t=b/230;if(t<1){c.save();c.rotate(g);c.globalCompositeOperation='lighter';const l=r*1.25*skEo(Math.min(1,t*1.6));for(let i=0;i<5;i++)skB(c,SKS.fire,l*(i+1)/5,Math.sin(i*2.3)*4,r*(.5-.07*i),(1-t)*.95,i,r*(.3-.045*i));skL(c,-10,0,l,0,3.6*(1-t),1-t,'#ffb45a');c.globalCompositeOperation='source-over';c.restore();}skBlast(c,e,b-70,r*.8,{nd:7});},
@@ -6110,7 +6137,7 @@ function renderSelected(){
 function fieldCount(n){let c=0;for(const s of SLOTS)if(s.tower&&s.tower.name===n&&!s.tower.locked)c++;
   for(const t of resList())if(t.name===n&&!t.locked)c++;return c;} // S30: 대기소 포함
 // 이 유닛이 재료로 들어가는 모든 상위 조합 (재료 충족 무관 — 조합식 보여주기용)
-function upgradesFrom(name){return Object.keys(RECIPE).filter(r=>recHas(r,name));}
+function upgradesFrom(name){return Object.keys(RECIPE).filter(r=>recHas(r,name)&&!spHid(r));}
 function renderInv(){
   renderRoleCov();hintTick();
   const el=document.getElementById('invBox');if(!el)return;
@@ -6335,7 +6362,7 @@ function isBasicTier(u){return !!u&&(u.t==='common'||u.t==='uncommon'||u.t==='sp
 function renderCraft(){
   const el=document.getElementById('craftList');
   // 만들 수 있는 것 + 1~2개만 더 모으면 되는 것까지 표시
-  const all=Object.keys(RECIPE).map(r=>({r,...recipeProgress(r)})).filter(o=>o.r!==GHOST||secretKnown(GHOST)||o.ratio>=1); // S34 유령: 모르면 재료가 다 있을 때만
+  const all=Object.keys(RECIPE).map(r=>({r,...recipeProgress(r)})).filter(o=>o.r!==GHOST||secretKnown(GHOST)||o.ratio>=1).filter(o=>!spHid(o.r)&&!(SPEC[o.r]&&G.spMade&&G.spMade[o.r])); // S34 유령: 모르면 재료가 다 있을 때만
   const readyN=all.filter(o=>o.ratio>=1).length;setCraftCount(readyN);
   const items=all
     .filter(o=>o.ratio>=0.5)              // 절반 이상 모은 것만
@@ -6440,7 +6467,7 @@ function comboList(nm){return Object.keys(RECIPE).filter(r=>recHas(r,nm)&&!(isSe
   .sort((a,b)=>(canCraft(b)-canCraft(a))||(TIER_ORDER.indexOf(U[a].t)-TIER_ORDER.indexOf(U[b].t))).slice(0,6);}
 function comboOpen(ci){const p=document.getElementById('comboPop'),c=CELLS[ci];if(!p||!c)return;const nm=cellName(c);if(!nm){comboClose();return;}
   G._cpCi=ci;const inv=inventory(),list=comboList(nm),rc0=RARITY[U[nm].t];
-  let h=`<h4>${shortName(nm)}<small>${rc0.name} · 이 칸 ${cellN(c)}마리</small></h4>`;
+  let h=`<h4>${shortName(nm)}<small>${rc0.name} · 이 칸 ${cellN(c)}기</small></h4>`;
   if(!list.length)h+='<div class="cpRow"><span class="cpN">이 유닛이 들어가는 조합이 없어요 (최상위이거나 비밀 조합)</span></div>';
   for(const r of list){const rc=RARITY[U[r].t],need=needCount(recFor(r,nm)),ok=canCraft(r);
     const ing=Object.entries(need).map(([n,k])=>{const have=inv[n]||0;return `<span style="color:${have>=k?'#b9d48a':'#c98f7a'}">${shortName(n)}${k>1?'×'+k:''}</span>`;}).join(' + ');
@@ -6471,6 +6498,26 @@ const LAND_UI=true;
 var A3S={sfx:100,bgm:100,vib:true,spd:1,auto:true};
 try{const o=JSON.parse(localStorage.getItem('zldn_a3set')||'null');if(o&&typeof o==='object')for(const k in A3S)if(o[k]!=null)A3S[k]=o[k];}catch(_){}
 try{if(!(+A3S.sfx>0))sfxOn=false;}catch(_){}
+/* 42차: 발사 불빛 색(등급색 대신) · 공격 순서 */
+function fxCol(u){return u.dt==='magic'?'#ff9a4a':u.dt==='pierce'?'#d6ecff':'#ffd27a';}
+const AO_KEY='zldn_order_v1',AO_DT=[['phys','총격대'],['magic','포격대'],['pierce','저격대']],AO_M=[['near','가까운 적'],['low','체력 적은 적'],['high','체력 많은 적']];
+let AO={};
+(function(){try{const o=JSON.parse(localStorage.getItem(AO_KEY)||'{}');for(const [k] of AO_DT){const v=o&&o[k];if(v&&typeof v==='object')AO[k]={boss:v.boss===true,m:AO_M.some(x=>x[0]===v.m)?v.m:''};}}catch(_){AO={};}})();
+function aoSave(){try{localStorage.setItem(AO_KEY,JSON.stringify(AO));}catch(_){}}
+/* 아무것도 고르지 않은 병과는 원래 조준(cur)을 그대로 돌려준다 */
+function aoPick(t,u,cur){
+  const o=AO[u.dt];if(!o||(!o.boss&&!o.m))return cur;
+  const m=o.m||(u.mode==='strong'?'high':'near');let r=null,rb=false,rv=0;
+  for(const e of G.enemies){const d=Math.hypot(e.x-t.x,e.y-t.y);if(d>u.range)continue;
+    const b=o.boss&&!!e.boss,v=m==='near'?d:m==='low'?e.hp:-e.hp;
+    if(!r||(b&&!rb)||(b===rb&&v<rv)){r=e;rb=b;rv=v;}}
+  return r||cur;}
+function aoFill(){const el=document.getElementById('aoRows');if(!el)return;
+  el.innerHTML=AO_DT.map(([k,n])=>{const o=AO[k]||{};return `<div class="aoRow"><b>${n}</b><button type="button" class="aoB${o.boss?' on':''}" aria-pressed="${!!o.boss}" onclick="aoBoss('${k}')">보스 먼저 ${o.boss?'켜짐':'꺼짐'}</button><span class="aoSeg">${AO_M.map(([m,l])=>`<button type="button" class="${o.m===m?'on':''}" aria-pressed="${o.m===m}" onclick="aoMode('${k}','${m}')">${l}</button>`).join('')}</span></div>`;}).join('');}
+function aoBoss(k){const o=AO[k]||(AO[k]={boss:false,m:''});o.boss=!o.boss;aoSave();aoFill();}
+function aoMode(k,m){const o=AO[k]||(AO[k]={boss:false,m:''});o.m=o.m===m?'':m;aoSave();aoFill();}
+function aoReset(){AO={};aoSave();aoFill();}
+function aoOpen(v){const el=document.getElementById('aoPop');const on=v===undefined?el.classList.contains('hidden'):v;if(on)aoFill();el.classList.toggle('hidden',!on);document.body.classList.toggle('aoOn',on);}
 function a3SaveSet(){try{localStorage.setItem('zldn_a3set',JSON.stringify(A3S));}catch(_){}}
 function a3Out(){try{if(!AC)return null;if(!AC._a3g){const g=AC.createGain();g.connect(AC.destination);AC._a3g=g;}
   AC._a3g.gain.value=Math.max(0,Math.min(1,(+A3S.sfx||0)/100));return AC._a3g;}catch(_){return null;}}
@@ -6554,7 +6601,7 @@ function unitCardFill(){try{const el=document.getElementById('unitCard');if(!el)
       +'<b>'+shortName(o.r)+'</b><i>:</i>'+ms+(go?'<em>'+(o.ok?'조합':'한 번에')+'</em>':'')+'</button>';};
   const cut=rs.length>5&&a3IsPhone()&&A3UCM!==t,mb=rs.length>5&&a3IsPhone()?'<button type="button" class="ucMore" onclick="a3UcMore()">'+(cut?'더보기 <b>+'+(rs.length-4)+'</b>':'접기')+'</button>':'';
   const nN=t.slot&&t.slot.ci!=null?cellN(CELLS[t.slot.ci]):1,skOn=A3UCS===t;
-  el.innerHTML='<div class="ucL" style="--rc:'+rc.color+'"><div class="ucHd">'+a3Img(t.name,'ucPic')+'<div class="ucNm"><b>'+t.name+'</b><span>'+rkI(rc)+rc.name+' · '+DT_NAME[u.dt]+(up>0?' · 강화 '+up:'')+(nN>1?' · 이 칸 '+nN+'마리':'')+'</span>'+a3TyTag(t.name)+'</div></div>'
+  el.innerHTML='<div class="ucL" style="--rc:'+rc.color+'"><div class="ucHd">'+a3Img(t.name,'ucPic')+'<div class="ucNm"><b>'+t.name+'</b><span>'+rkI(rc)+rc.name+' · '+DT_NAME[u.dt]+(up>0?' · 강화 '+up:'')+(nN>1?' · 이 칸 '+nN+'기':'')+'</span>'+a3TyTag(t.name)+'</div></div>'
     +'<div class="ucSt"><span><small>공격력</small><b>'+dmg+'</b></span><span><small>공속/초</small><b>'+as+'</b></span><span><small>사거리</small><b>'+u.range+'</b></span></div>'+a3ExHtml(t.name,'ucEx')
     +'<div class="ucAc"><button type="button" class="ucSell" onclick="a3SellAsk()" '+(t.locked?'disabled':'')+'>판매 <b>+'+sellPrice(t)+'</b></button>'
     +'<button type="button" class="ucSkB'+(skOn?' on':'')+'" onclick="a3UcSkill()" aria-pressed="'+skOn+'">스킬</button>'
@@ -6597,7 +6644,7 @@ function renderBook(){const body=document.getElementById('bookBody');if(!body)re
   const cur=bookPath[bookPath.length-1];
   if(cur&&U[cur]){const u=U[cur],rc=RARITY[u.t]||{color:'#c8d0c2'};
     html+='<div class="bkNav"><button type="button" class="bkBack" onclick="bookBack()">‹ 뒤로</button><span class="bkPath"><button type="button" onclick="bookGo(null)">전체</button>'
-      +bookPath.map((p,i)=>'<i>›</i>'+(i<bookPath.length-1?'<button type="button" onclick="bookGo(\''+p+'\')">'+(hidden(p)?'???':shortName(p))+'</button>':'<b>'+(hidden(p)?'???':shortName(p))+'</b>')).join('')+'</span></div>';
+      +bookPath.map((p,i)=>'<i>›</i>'+(i<bookPath.length-1?'<button type="button" onclick="bookGo(\''+p+'\')">'+(hidden(p)&&!SPEC[p]?'???':shortName(p))+'</button>':'<b>'+(hidden(p)&&!SPEC[p]?'???':shortName(p))+'</b>')).join('')+'</span></div>';
     if(hidden(cur)){html+=rp3HidDetail(cur,inv,TN);body.innerHTML=html;return;}
     html+='<div class="bkHero" style="--rc:'+rc.color+'">'+a3Img(cur,'bkPic')+'<div><b>'+cur+'</b><span>'+rkI(u.t)+(TN[u.t]||rc.name||'')+(u.rank?' ('+(TN[u.rank]||'')+'급 힘)':'')+' · '+DT_NAME[u.dt]+'</span>'+a3TyTag(cur)+'</div></div>';
     html+=a3ExHtml(cur,'bkEx');
@@ -6639,7 +6686,7 @@ function renderBook(){const body=document.getElementById('bookBody');if(!body)re
 function a3UcSkill(){const t=G&&G.selected&&G.selected.tower;A3UCS=(t&&A3UCS!==t)?t:null;unitCardFill();}
 function a3SkHtml(n){let L=[];try{L=(typeof SKILLS!=='undefined'&&SKILLS[n])||[];}catch(_){L=[];}
   if(!L.length)return '<p class="ucEnd">스킬 없음</p>';
-  return '<div class="ucSkL">'+L.map(s=>'<div class="ucSkR"><b>'+s.nm+skTag(s,n)+'</b><span>'+skillText(s)+'</span></div>').join('')+'</div>';}
+  return '<div class="ucSkL">'+L.map(s=>'<div class="ucSkR">'+skBody(s,n)+'</div>').join('')+'</div>';}
 // --- 판매 확인 창: 판매 버튼을 한 번 더 눌러도 바로 팔리지 않게 화면 가운데에서 한 번 더 묻기 ---
 function a3Jo(w){const c=String(w).charCodeAt(String(w).length-1)-0xAC00;return (c>=0&&c<11172)?(c%28?'을':'를'):'을(를)';}
 function a3SellAsk(){try{const t=G&&G.selected&&G.selected.tower;if(!t||t.locked||!G.started||G.over)return;A3SQ=t;
@@ -6682,7 +6729,7 @@ let A3PC=false,A3CBX=null;
 function a3CellBox(){if(A3CBX)return A3CBX;if(typeof CELLS==='undefined'||!CELLS.length)return null;let t=1e9,l=1e9,r=-1e9;for(const c of CELLS){if(c.y-PAD_Y<t)t=c.y-PAD_Y;if(c.x-PAD_H<l)l=c.x-PAD_H;if(c.x+PAD_H>r)r=c.x+PAD_H;}return A3CBX={t,l,r};}
 function a3X(x,y){if(A3XS!==1){ctx.translate(x,y);ctx.scale(1/A3XS,1);ctx.translate(-x,-y);}}
 try{if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('resize',()=>{vFitT=-1e9;});}catch(_){}
-const A3TYP={"소총단정":"연사형","기관총단정":"연사형","의무정":"연사형","보급바지선":"연사형","수중탐색로봇":"연사형","경계부표":"연사형","정비예인정":"연사형","항만경비정":"연사형","대공포정":"연사형","정찰카약":"연사형","병원선":"연사형","소형잠수정":"연사형","해안수색조":"연사형","중기관총정":"연사형","솔개 공기부양정":"연사형","KAAV 상륙장갑차":"연사형","골키퍼방공정":"연사형","마린온":"연사형","팔랑크스방공정":"연사형","UH-60 해상헬기":"연사형","인천급 호위함":"연사형","대구급 호위함":"연사형","복합방공정":"연사형","근접방어함":"연사형","천지급 군수지원함":"연사형","소양급 군수지원함":"연사형","해상헬기편대":"연사형","로켓단정":"관통형","대공단정":"관통형","저격단정":"관통형","고속단정":"관통형","유도탄정":"관통형","무반동포정":"관통형","해궁방공정":"관통형","UDT침투조":"관통형","비룡 유도로켓정":"관통형","포항급 초계함":"관통형","해군특수전전단":"관통형","청상어 어뢰정":"관통형","이순신급 구축함":"관통형","해군특임대":"관통형","홍상어 호위함":"관통형","동해급 초계함":"관통형","MH-60R 시호크":"관통형","해상항공전단":"관통형","기동함대":"관통형","상륙기동전단":"관통형","해군정보단":"관통형","스텔스 잠수조":"관통형","심해정찰대":"관통형","유탄단정":"폭발형","함포정":"폭발형","고속유탄정":"폭발형","76mm 함포정":"폭발형","참수리 고속정":"폭발형","링스헬기":"폭발형","함포지원정":"폭발형","상륙로켓함":"폭발형","울산급 호위함":"폭발형","광개토급 구축함":"폭발형","윤영하급 고속함":"폭발형","충남급 호위함":"폭발형","호위함전대":"폭발형","방공함전대":"폭발형","자폭무인정팀":"폭발형","기뢰제거정":"진동형","소해정":"진동형","양양급 소해함":"진동형","장보고급 잠수함":"진동형","손원일급 잠수함":"진동형","해룡 유도탄함":"진동형","안창호급 잠수함":"진동형","유도탄기동전대":"진동형","해성 유도탄함":"진동형","천왕봉급 상륙함":"진동형","전략잠수함":"진동형","세종대왕급 이지스함":"진동형","이지스기동함대":"진동형","심해-Ω":"진동형","코드네임 심해":"진동형","화염분사정":"지속피해형","제독정":"지속피해형","화염공격정":"지속피해형","제독지원정":"지속피해형","와일드캣 헬기":"지속피해형","127mm 함포함":"지속피해형","레이저함":"지속피해형","통신정":"전자형","무인수상정":"전자형","통신중계정":"전자형","무인정찰정":"전자형","무인탐색정":"전자형","전술통신함":"전자형","P-3C 해상초계기":"전자형","무인잠수정대":"전자형","무인전력전단":"전자형","무인수상정전대":"전자형","해상정찰비행대":"전자형","무인함대":"전자형","해군작전사령부":"전자형","국군통수권":"전자형","전자전함대":"전자형"},A3TYC={"연사형":"#bdb68a","관통형":"#9ea9e6","폭발형":"#e0906e","진동형":"#cfa0cf","지속피해형":"#a6c46e","전자형":"#79c4a0"},A3TYD={"연사형":"총알을 빠르게 쏟아붓는 타입","관통형":"한 발로 단단한 껍질을 꿰뚫는 타입","폭발형":"떨어진 자리에서 터져 주변까지 맞히는 타입","진동형":"큰 한 방으로 땅을 울려 주변을 흔드는 타입","지속피해형":"불·가스·레이저로 시간이 지나며 계속 피해를 주는 타입","전자형":"드론·통신·전파로 멀리서 돕고 묶는 타입"};
+const A3TYP={"소총단정":"연사형","기관총단정":"연사형","의무정":"연사형","보급바지선":"연사형","수중탐색로봇":"연사형","경계부표":"연사형","정비예인정":"연사형","항만경비정":"연사형","대공포정":"연사형","정찰카약":"연사형","병원선":"연사형","소형잠수정":"연사형","해안수색조":"연사형","중기관총정":"연사형","솔개 공기부양정":"연사형","KAAV 상륙장갑차":"연사형","골키퍼방공정":"연사형","마린온":"연사형","팔랑크스방공정":"연사형","UH-60 해상헬기":"연사형","인천급 호위함":"연사형","대구급 호위함":"연사형","복합방공정":"연사형","근접방어함":"연사형","천지급 군수지원함":"연사형","소양급 군수지원함":"연사형","해상헬기편대":"연사형","로켓단정":"관통형","대공단정":"관통형","저격단정":"관통형","고속단정":"관통형","유도탄정":"관통형","무반동포정":"관통형","해궁방공정":"관통형","UDT침투조":"관통형","비룡 유도로켓정":"관통형","포항급 초계함":"관통형","해군특수전전단":"관통형","청상어 어뢰정":"관통형","이순신급 구축함":"관통형","해군특임대":"관통형","홍상어 호위함":"관통형","동해급 초계함":"관통형","MH-60R 시호크":"관통형","해상항공전단":"관통형","기동함대":"관통형","상륙기동전단":"관통형","해군정보단":"관통형","스텔스 잠수조":"관통형","심해정찰대":"관통형","유탄단정":"폭발형","함포정":"폭발형","고속유탄정":"폭발형","76mm 함포정":"폭발형","참수리 고속정":"폭발형","링스헬기":"폭발형","함포지원정":"폭발형","상륙로켓함":"폭발형","울산급 호위함":"폭발형","광개토급 구축함":"폭발형","윤영하급 고속함":"폭발형","충남급 호위함":"폭발형","호위함전대":"폭발형","방공함전대":"폭발형","자폭무인정팀":"폭발형","기뢰제거정":"진동형","소해정":"진동형","양양급 소해함":"진동형","장보고급 잠수함":"진동형","손원일급 잠수함":"진동형","해룡 유도탄함":"진동형","안창호급 잠수함":"진동형","유도탄기동전대":"진동형","해성 유도탄함":"진동형","천왕봉급 상륙함":"진동형","전략잠수함":"진동형","세종대왕급 이지스함":"진동형","이지스기동함대":"진동형","심해-Ω":"진동형","돌아오지 않은 고속정":"진동형","최후의 저지선":"진동형","표류한 보급선":"진동형","코드네임 심해":"진동형","화염분사정":"지속피해형","제독정":"지속피해형","화염공격정":"지속피해형","제독지원정":"지속피해형","와일드캣 헬기":"지속피해형","127mm 함포함":"지속피해형","레이저함":"지속피해형","통신정":"전자형","무인수상정":"전자형","통신중계정":"전자형","무인정찰정":"전자형","무인탐색정":"전자형","전술통신함":"전자형","P-3C 해상초계기":"전자형","무인잠수정대":"전자형","무인전력전단":"전자형","무인수상정전대":"전자형","해상정찰비행대":"전자형","무인함대":"전자형","해군작전사령부":"전자형","국군통수권":"전자형","전자전함대":"전자형"},A3TYC={"연사형":"#bdb68a","관통형":"#9ea9e6","폭발형":"#e0906e","진동형":"#cfa0cf","지속피해형":"#a6c46e","전자형":"#79c4a0"},A3TYD={"연사형":"총알을 빠르게 쏟아붓는 타입","관통형":"한 발로 단단한 껍질을 꿰뚫는 타입","폭발형":"떨어진 자리에서 터져 주변까지 맞히는 타입","진동형":"큰 한 방으로 땅을 울려 주변을 흔드는 타입","지속피해형":"불·가스·레이저로 시간이 지나며 계속 피해를 주는 타입","전자형":"드론·통신·전파로 멀리서 돕고 묶는 타입"};
 function a3TyTag(n){const k=A3TYP[n];return k?'<i class="a3Ty" style="--ty:'+A3TYC[k]+'" title="'+A3TYD[k]+'">'+k+'</i>':'';}
 const A3MSH=["<b>연습 상대 — </b>아무 타입이나 괜찮아요","<b>느려지게 하기가 절반만 통함 — </b><em style=\"color:#bdb68a\">연사형</em>·<em style=\"color:#9ea9e6\">관통형</em>으로 세게","<b>단단함 — </b><em style=\"color:#9ea9e6\">관통형</em>·<em style=\"color:#e0906e\">폭발형</em>이 잘 뚫어요","<b>주변 좀비를 회복시킴 — </b><em style=\"color:#e0906e\">폭발형</em>·<em style=\"color:#a6c46e\">지속피해형</em>으로 주변부터","<b>기절이 안 통함 — </b><em style=\"color:#9ea9e6\">관통형</em>·<em style=\"color:#e0906e\">폭발형</em> 큰 화력으로","<b>폭발에 강함 — </b><em style=\"color:#bdb68a\">연사형</em>·<em style=\"color:#9ea9e6\">관통형</em>이 잘 들어요","<b>한 번 다시 일어남 — </b><em style=\"color:#a6c46e\">지속피해형</em>으로 끝까지"];
 function a3Win(m){try{const bd=document.body;if(!bd||!bd.classList)return;
@@ -6748,7 +6795,7 @@ function onUp(p){
   const tgt=slotAt(p.x,p.y),A=CELLS[from.ci],B=tgt?CELLS[tgt.ci]:null;
   if(B&&B!==A){const an=cellName(A),bn=cellName(B);
     if(an&&an===bn){let mv=0;for(let k=A.subs.length-1;k>=0;k--){const s=A.subs[k];if(!s.tower)continue;const f=freeSub(B);if(!f)break;f.tower=s.tower;s.tower=null;fixTower(f);mv++;}
-      G.selected=cellTop(B);G.invSig='';log(mv?`겹치기: ${bn} ${mv}마리 합침 (×${cellN(B)})`:`그 칸은 이미 가득 찼어요 (최대 ${STACK_MAX})`,'#79c0ff');}
+      G.selected=cellTop(B);G.invSig='';log(mv?`겹치기: ${bn} ${mv}기 합침 (×${cellN(B)})`:`그 칸은 이미 가득 찼어요 (최대 ${STACK_MAX})`,'#79c0ff');}
     else{for(let k=0;k<A.subs.length;k++){const a=A.subs[k],b=B.subs[k],tmp=b.tower;b.tower=a.tower;a.tower=tmp;fixTower(a);fixTower(b);}
       G.selected=cellTop(B);G.invSig='';log(bn?`유닛 교체: ${an} / ${bn}`:`유닛 이동: ${an}${cellN(B)>1?' ×'+cellN(B):''}`,'#79c0ff');}}
   drag=null;updateUI();
@@ -6779,7 +6826,7 @@ try{document.querySelectorAll('details.fold').forEach(d=>{const k='zldn_fold_'+d
   d.addEventListener('toggle',()=>{try{localStorage.setItem(k,d.open?'1':'0');}catch(_){}});});}catch(_){}
 
 document.getElementById('sfxBtn').textContent=sfxOn?'소리 켬':'소리 끔';
-renderOdds();showStart();requestAnimationFrame(loop);
+renderOdds();showStart();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(loop));else requestAnimationFrame(loop);
 
 // ===== 역할안 v2 화면 도우미 — ① 역할 이름표·지속효과 한 줄 ② 덱 역할 게이지 ③ 같이 쓰면 좋은 유닛 =====
 // 시뮬(가짜 화면)에서는 아무것도 안 그림: document.body 가 없으면 바로 끝
@@ -7120,10 +7167,10 @@ function rp3CqDo(k){try{if(k===1)craftAnyway();else if(k===2)craftMute();else ca
 
 // --- ⑤ 도감 특명 힌트 ---
 function rp3HidIng(n){const ing=(RECIPE[n]||[]).slice();return {first:ing[0],rest:Math.max(0,ing.length-1)};}
-function rp3HidChip(n){const h=rp3HidIng(n),ok=G&&canCraft(n);
+function rp3HidChip(n){if(SPEC[n])return '<span class="rp3Hc"><b>'+shortName(n)+'</b><small>비밀 부대 · 조합식 숨김</small></span>';const h=rp3HidIng(n),ok=G&&canCraft(n);
   return '<span class="rp3Hc"><b>???</b><small'+(ok?' class="ok"':'')+'>'+(h.first?'<u>'+shortName(h.first)+'</u>':'?')+' + ?'.repeat(h.rest)+(ok?' · 재료 다 모음':'')+'</small></span>';}
 function rp3HidGuide(){return '<p class="rp3Hg" style="--rc:'+((RARITY.hidden||{}).color||'#c792ea')+'">재료 <b>1개만</b> 알려 드려요. 나머지 <b>?</b> 재료까지 판·대기소에 모으면 오른쪽 메뉴 <b>[조합]</b> 창에 <b>???</b>로 뜨고, <b>[조합하기]</b>를 누르면 정체가 밝혀져요.</p>';}
-function rp3HidDetail(cur,inv,TN){const h=rp3HidIng(cur),m=h.first,mu=U[m]||{},mc=(RARITY[mu.t]||{}).color||'#c8d0c2',hv=(inv&&inv[m])||0,rc=(RARITY.hidden||{}).color||'#c792ea';
+function rp3HidDetail(cur,inv,TN){if(SPEC[cur])return spBook(cur);const h=rp3HidIng(cur),m=h.first,mu=U[m]||{},mc=(RARITY[mu.t]||{}).color||'#c8d0c2',hv=(inv&&inv[m])||0,rc=(RARITY.hidden||{}).color||'#c792ea';
   let s='<div class="rp3Hd" style="--rc:'+rc+'"><div class="rp3HdT"><b>???</b><span>특명 조합 · 재료 '+(h.rest+1)+'개</span></div>'
     +'<div class="bkH">힌트 재료 <small>하나만 알려 드려요 · 누르면 그 재료 조합식</small></div><div class="bkMs">'
     +(m?'<button type="button" class="bkM '+(hv>0?'h':'n')+'" style="--rc:'+mc+'" onclick="bookGo(\''+m+'\')">'+a3Img(m,'bkMp')
@@ -7260,6 +7307,52 @@ function kcHit(e,s,dmg){const n=s&&s.owner&&s.owner.name;if(!n)return dmg;
   else if(n===KC_HIT&&kcOn(e)){dmg*=KC.hitDm;G.kcN=(G.kcN||0)+1;
     if(!(e._kcF>G.t)&&G.floats&&G.floats.length<60){e._kcF=G.t+700;G.floats.push({x:e.x,y:e.y-30,txt:'타격!',col:'#ff3d3d',big:19,life:900});}}
   return dmg;}
+// ===== 42차 비밀 부대 3종 =====
+const SP_TANK='돌아오지 않은 고속정',SP_LINE='최후의 저지선',SP_SUP='표류한 보급선';
+const SPC={p:{[SP_TANK]:0.15,[SP_LINE]:0.15,[SP_SUP]:0.02},every:25000,run:2200,hit:1.5,push:60,boss:0.4,rush:1};
+const SP_ABIL={[SP_TANK]:'길 거꾸로 돌파 : 25초마다 좀비가 오는 길을 거꾸로 한 바퀴 달리며 닿은 좀비를 모두 치고 뒤로 밀어냅니다. 보스는 밀리지 않습니다.',
+  [SP_LINE]:'물러서지 않는다 : 좀비가 많이 몰릴수록 빨리 쏩니다. 가득 찼을 때 두 배까지 빨라집니다.',
+  [SP_SUP]:'보급품 도착 : 웨이브가 끝날 때마다 골드·기술 점수·공격 속도 증가 중 하나를 가져옵니다.'};
+function spHid(r){return !!SPEC[r]&&!(G&&G.spOpen&&G.spOpen[r]);}
+function spTry(n){if(!G)return;const d=G.spDrawn||(G.spDrawn={});if(d[n])return;d[n]=1;
+  if(rnd()<SPC.p[n]){(G.spOpen||(G.spOpen={}))[n]=1;log('무전이 잡혔습니다. '+n+' 조합식이 이번 판에 열렸습니다','#c6e04a');if(SFX.boom)SFX.boom();}}
+function spCraft(r){if(SPEC[r])(G.spMade||(G.spMade={}))[r]=1;
+  if((r==='포항급 초계함'||r==='동해급 초계함'||r==='이순신급 구축함')&&(G.spTankN=(G.spTankN||0)+1)===3)spTry(SP_TANK);}
+function spSum(n){if(!n||(G.spDrawn&&G.spDrawn[SP_SUP]))return;const a=G.spSum||(G.spSum=[]);a.push(n);if(a.length>5)a.shift();
+  if(a.length===5&&new Set(a).size===5)spTry(SP_SUP);}
+function spFind(n){for(const s of SLOTS)if(s.tower&&s.tower.name===n)return s.tower;return null;}
+function spRush(t){return t.name===SP_LINE?1+SPC.rush*Math.min(1,G.enemies.length/capNow()):1;}
+const SP_LEN=PATH.map((a,i)=>{const b=PATH[(i+1)%PATH.length];return Math.hypot(b.x-a.x,b.y-a.y);}),SP_ALL=SP_LEN.reduce((a,b)=>a+b,0);
+function spDist(e){let d=0;for(let i=0;i<e.seg;i++)d+=SP_LEN[i];return d+SP_LEN[e.seg]*e.p;}
+function spAt(d){let i=0;d=Math.max(0,Math.min(SP_ALL-.01,d));while(d>=SP_LEN[i]){d-=SP_LEN[i];i++;}
+  const a=PATH[i],b=PATH[(i+1)%PATH.length],p=d/SP_LEN[i];return {i,p,x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,dx:b.x-a.x,dy:b.y-a.y};}
+function spBack(e,px){if(e.boss)return;const q=spAt(Math.max(0,spDist(e)-px));e.seg=q.i;e.p=q.p;e.x=q.x;e.y=q.y;}
+function spTick(dt,transport){
+  const n=G.enemies.length;
+  if(!(G.spDrawn&&G.spDrawn[SP_LINE])){const c=capNow();if(n>=c-2)G.spHi=G.t;else if(G.spHi&&n<=c/2&&G.t-G.spHi<=10000)spTry(SP_LINE);}
+  if(!(G.spMade&&G.spMade[SP_TANK]))return;
+  const t=spFind(SP_TANK);if(!t){G.spRun=null;return;}
+  if(!G.spRun){G.spCd=(G.spCd==null?SPC.every*.4:G.spCd)-dt;if(G.spCd>0||!n)return;G.spCd=SPC.every;G.spRunN=(G.spRunN||0)+1;G.spRun={f:SP_ALL,h:0};SFX.boom();}
+  const r=G.spRun,f0=r.f,u=U[SP_TANK];r.f-=SP_ALL*dt/SPC.run;
+  const dmg=(u.dmg+(t.bonus||0))*(1+(G.upg[u.dt]||0)*UPG_DMG)*G.mod.dmg*techDtDmg(u.dt)*SPC.hit;
+  for(const e of G.enemies.slice()){if(e.spH===G.spRunN||!(e.hp>0))continue;const d=spDist(e);if(d>f0+26||d<r.f-26)continue;
+    e.spH=G.spRunN;r.h++;skDmg(e,dmg*(e.boss?SPC.boss:1),u,t,transport);if(e.hp>0)spBack(e,SPC.push);}
+  if(r.f<=0)G.spRun=null;
+}
+function spSupply(){const t=spFind(SP_SUP);if(!t)return;const k=Math.floor(rnd()*3);
+  if(k===0){const g=60+Math.floor(rnd()*21);G.gold+=g;log('보급품 도착 +'+g+'골드','#7ee787');}
+  else if(k===1){G.tp+=1;log('보급품 도착 +기술 점수 1','#7ee787');}
+  else{for(const s of SLOTS)if(s.tower){s.tower.rallyMul=Math.max(1.25,s.tower.rallyUntil>G.t?(s.tower.rallyMul||1):1);s.tower.rallyUntil=Math.max(s.tower.rallyUntil||0,G.t+10000);}log('보급품 도착 · 10초 동안 공격 속도 증가','#7ee787');}}
+let SP_IMG=null;
+function spDraw(){if(!G||!G.spRun)return;if(!SP_IMG){SP_IMG=new Image();SP_IMG.src=a3U3(SP_TANK);}
+  const q=spAt(G.spRun.f),c=ctx,w=92;c.save();a3X(q.x,q.y);
+  c.fillStyle='rgba(120,104,78,.35)';for(let i=1;i<5;i++){const b=spAt(G.spRun.f+i*24);c.beginPath();c.ellipse(b.x,b.y+14,13+i*3,6+i,0,0,7);c.fill();}
+  if(SP_IMG.complete&&SP_IMG.naturalWidth){c.translate(q.x,q.y);if(SP_TANK.indexOf('전차')>=0){c.rotate(Math.atan2(-q.dy,-q.dx)+Math.PI/2);c.drawImage(SP_IMG,-w/2,-w/2,w,w);}else{if(q.dx<0)c.scale(-1,1);c.drawImage(SP_IMG,-w/2,-w*.62,w,w);}}
+  c.restore();}
+function spBook(n){const u=U[n],rc=(RARITY.hidden||{}).color||'#c6e04a',a=SP_ABIL[n].split(' : ');
+  return '<div class="bkHero" style="--rc:'+rc+'">'+a3Img(n,'bkPic')+'<div><b>'+n+'</b><small>비밀 부대 · '+DT_NAME[u.dt]+'</small></div></div>'
+   +'<div class="bkH">조합식 <small>조합식과 여는 방법은 숨겨져 있어요. 게임에서 직접 찾아보세요</small></div>'
+   +'<div class="bkH">고유 능력</div><p class="spAb"><b>'+a[0]+'</b><i class="cl">:</i>'+a[1]+'</p><div class="bkH">스킬</div>'+a3SkHtml(n);}
 function kcRush(t){return t.name===KC_HIT&&G.enemies.length>=capNow()*KC.rushAt?KC.rushAs:1;}
 // 표적 고르기: 사거리 안에서 표적 없는 좀비 중 진화 단계 높은 것 → 같으면 원래 고른 것
 function kcPick(t,u,def){let b=def,bv=(def.evo||0)*10+(kcOn(def)?0:5);
