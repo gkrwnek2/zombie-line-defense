@@ -5576,13 +5576,13 @@ function vFlushAir(){const Q=VFX.airQ;for(const q of Q){ctx.save();ctx.translate
 function drawTower(s){const t=s&&s.tower;if(!t)return;ctx.save();ctx.translate(t.x,t.y);ctx.scale(A3SC/A3XS,A3SC);ctx.translate(-t.x,-t.y);try{drawTower0(s);}finally{ctx.restore();}}
 /* ===== S30: 공격 동작 — 그림 부대가 무기 종류대로 반동·총구 불꽃·탄피·연기를 냄(그리기 전용, 전투 계산과 무관) =====
    좌표는 그림 크기에 대한 비율(가운데 0,0 · 위쪽 -0.5 = 정면). 총구 위치는 그림을 재서 적음. */
-const MOM={'127mm 함포함':[[-.02,-.42]],'링스헬기':[[-.2,-.25],[.2,-.25]],'해군특임대':[[0,-.49],[-.21,-.24],[.21,-.24],[0,-.05]],'81mm 박격포정':[[-.25,-.46],[0,-.46],[.26,-.46]],
+const MOM={'화염공격정':[[0,-.35]],'윤영하급 고속함':[[-.1,-.22],[.1,-.22]],'상륙로켓함':[[-.1,-.25],[.1,-.25]],'참수리 고속정':[[0,-.25]],'해궁방공정':[[-.33,-.3],[.33,-.3]],'127mm 함포함':[[-.02,-.42]],'링스헬기':[[-.2,-.25],[.2,-.25]],'해군특임대':[[0,-.49],[-.21,-.24],[.21,-.24],[0,-.05]],'81mm 박격포정':[[-.25,-.46],[0,-.46],[.26,-.46]],
   '무반동포정':[[-.16,-.49]],'와일드캣 헬기':[[-.24,-.14],[.24,-.14]],'MH-60R 시호크':[[-.23,-.16],[.23,-.16]],'해상항공전단':[[-.02,-.4],[-.2,-.28],[.17,-.4]],'해상헬기편대':[[.01,-.42],[.18,-.38],[-.16,-.37]],
   'UH-60 해상헬기':[[-.16,-.12],[.16,-.12]],'마린온':[[-.16,-.12],[.16,-.12]],'근접방어함':[[-.17,-.49],[.17,-.49]],'골키퍼방공정':[[-.14,-.49],[.14,-.49]],'복합방공정':[[-.18,-.49],[.18,-.49]],
-  '대구급 호위함':[[-.04,-.49],[.05,-.49]],'방공함전대':[[-.28,-.14],[.28,-.14]],'스텔스 잠수조':[[-.17,-.49],[.18,-.11]],'심해정찰대':[[-.22,-.49],[.23,-.48]],'해안수색조':[[-.12,-.49],[.2,-.32]],
-  '호위함전대':[[-.28,-.48],[.28,-.48]],'돌아오지 않은 고속정':[[.3,-.3]],'최후의 저지선':[[.2,-.4]],'표류한 보급선':[[.2,-.3]],'코드네임 심해':[[.23,-.49]],'연막 차장정':[[.2,-.49],[-.19,-.48]],'섬광 침투조':[[-.29,-.4],[.27,-.31]],'UDT침투조':[[0,-.49],[-.21,-.09],[.21,-.09]],
+  '대구급 호위함':[[-.04,-.49],[.05,-.49]],'방공함전대':[[-.28,-.14],[.28,-.14]],'심해정찰대':[[-.19,-.41],[.195,-.40]],'해안수색조':[[-.10,-.336],[.266,-.075]],
+  '호위함전대':[[-.28,-.22],[.26,-.22]],'최후의 저지선':[[0,-.16]],'표류한 보급선':[[.2,-.3]],'코드네임 심해':[[.23,-.49]],'연막 차장정':[[.2,-.49],[-.19,-.48]],'섬광 침투조':[[-.29,-.4],[.27,-.31]],'UDT침투조':[[0,-.49],[-.21,-.09],[.21,-.09]],
   '해군특수전전단':[[0,-.49],[-.2,-.13],[.21,-.13]],'특수전통합사령부':[[0,-.49],[-.17,-.23],[.17,-.23]],'해상정찰비행대':[[0,-.24]],'무인수상정전대':[[0,-.24]],'무인정찰정':[[0,-.3]],'무인함대':[[0,-.35],[-.32,-.1],[.25,-.1]],
-  '무인전력전단':[[0,-.32],[-.25,-.24],[.23,-.24]],'무인잠수정대':[[0,-.16],[-.2,-.3],[.13,-.3]],'자폭무인정팀':[[0,-.17],[-.25,-.3],[.25,-.3]],'무인수상정':[[0,-.27]],'수중탐색로봇':[[-.09,-.49]],'기관총단정':[[-.06,-.49]],
+  '무인전력전단':[[0,-.24],[-.33,-.24],[.32,-.24]],'무인잠수정대':[[0,-.16],[-.2,-.3],[.13,-.3]],'자폭무인정팀':[[0,-.17],[-.25,-.3],[.25,-.3]],'무인수상정':[[0,-.27]],'수중탐색로봇':[[-.09,-.49]],'기관총단정':[[-.06,-.49]],
   '고속단정':[[.06,-.49]],'해군정보단':[[-.07,-.49]],'비룡 유도로켓정':[[-.07,-.49]],'정비예인정':[[.25,-.46]],'정찰카약':[[-.07,-.49]],'병원선':[[-.13,-.49]],'제독지원정':[[-.18,-.49],[.18,-.49]],'레이저함':[[0,-.1]]};
 // 포신과 몸통이 갈라지는 높이 — 포신만 따로 뒤로 밀렸다가 돌아옴
 const MOC={'포항급 초계함':-.27,'동해급 초계함':-.28,'이순신급 구축함':-.3,'기동함대':-.3,'울산급 호위함':-.23,'충남급 호위함':-.28,'참수리 고속정':-.36,'76mm 함포정':-.12,'호위함전대':-.12,'인천급 호위함':-.31,'KAAV 상륙장갑차':-.39,'천왕봉급 상륙함':-.41,
@@ -5598,11 +5598,17 @@ function moKind(n){const v=vVar(n),a=v[0],s=v[2],air=/^(quad|uav|md500|surion|co
   if(air)return s==='bul'?'auto':'air';if(s==='bal')return'bal';if(s==='msl'||s==='rkt')return/^(atgm|manpads|at|intel)$/.test(a)?'tube':'pod';
   if(s==='lob')return'gren';if(s==='shell')return/^(mortar|apc)$/.test(a)||/박격포/.test(n)?'mortar':'how';if(s==='shell0')return'tank';
   return/^(mg|vulcan|spaag\d?|k21|wheeled|apc|ugv)$/.test(a)?'auto':'rifle';}
-function moSpec(n){let q=MOSP.get(n);if(!q){const k=moKind(n);q={k,K:MOK[k],m:MOM[n]||(k==='pod'||k==='bal'?[[0,-.14]]:[[0,-.48]]),c:MOC[n],air:/^(quad|uav|md500|surion|cobra|apache|lah)$/.test(vVar(n)[0])};MOSP.set(n,q);}return q;}
-function moSz(u){const ti=u.t==='secret'?7:u.t==='lab'?5:TIER_ORDER.indexOf(u.t);return Math.min(38,30+Math.max(0,ti)*1.2);}
+const MO_NOFL=new Set(['양양급 소해함','천지급 군수지원함','무인탐색정','무인정찰정','보급바지선','기뢰제거정','수중탐색로봇','정비예인정','해안수색조','소해정','통신중계정','병원선','무인수상정','UDT침투조','소양급 군수지원함','무인잠수정대','양양급 소해함','천지급 군수지원함','전술통신함','소양급 군수지원함','무인잠수정대','천왕봉급 상륙함','해상정찰비행대','표류한 보급선','해상 지휘소','상륙기동전단','해군참모총장','함대사령부','표류한 보급선','심해정찰대','해군참모총장']);
+function moSpec(n){let q=MOSP.get(n);if(!q){const k=n==='돌아오지 않은 고속정'?'tank':moKind(n);q={k,K:MO_NOFL.has(n)?Object.assign({},MOK[k],{fl:null}):MOK[k],m:AN_K[n]&&AN_K[n][0]==='s'?[[-.02,-.33],[.02,-.33]]:AN_K[n]&&AN_K[n][0]==='f'&&AN_K[n].length>2&&k!=='pod'&&k!=='bal'&&!(MOM[n]&&MOM[n].length>1)?[[AN_K[n][1],AN_K[n][2]]]:MOM[n]||(k==='pod'||k==='bal'?[[0,-.14]]:[[0,AN_K[n]&&AN_K[n][0]==='f'?(k==='rifle'||k==='rail'?-.35:-.41):-.48]]),c:MOC[n],air:/^(quad|uav|md500|surion|cobra|apache|lah)$/.test(vVar(n)[0])};MOSP.set(n,q);}return q;}
+let MO_TV=null;function moSz(u){if(!MO_TV)MO_TV=new Set(Object.keys(AN_K).filter(n=>AN_K[n][0]==="t").map(n=>U[n]));const ti=u.t==='secret'?7:u.t==='lab'?5:TIER_ORDER.indexOf(u.t);return Math.min(38,30+Math.max(0,ti)*1.2)*(MO_TV.has(u)?1.24:1.4);}
 function moIdx(t){return Math.floor((t.flash||0)*.0137);}
 // 총구의 화면 위치(i번째 발) — 탄·탄피·연기가 여기서 나옴
-function moMuz(t,i,a,back){const u=U[t.name],sp=moSpec(t.name),sz=moSz(u),m=sp.m[(moIdx(t)+(i||0))%sp.m.length];if(a==null)a=VFX.aim.get(t);if(a==null)a=t.angle||0;
+// 배 그림의 총구 자리: 앞모습·뒷모습 칸에서 잰 값(왼쪽을 볼 때). 부대마다 다르면 AN_K에 적음
+const AN_M={pod:[-.05,-.1,-.05,-.1],bal:[-.05,-.12,-.05,-.12],orb:[0,-.15,0,-.15],heavy:[-.27,.06,-.27,-.17],x:[-.26,.05,-.25,-.18]};
+function anMz(t,id){const q=AN_K[t.name];if(!q||q[0]!=='s')return null;const d=AN_D.get(t)||{b:false,m:false},sp=moSpec(t.name),p=q.length>4?q.slice(1):AN_M[sp.k]||AN_M.x,o=d.b?2:0,w=((id||0)%2?1:-1)*.018;
+  const X=(p[o]+w)*(d.m?-1:1),Y=p[o+1]+w*.6,dx=d.m?.86:-.86,dy=d.b?-.5:.5;return{X,Y,f:Math.atan2(dy,dx)};}
+function moMuz(t,i,a,back){const z0=anMz(t,moIdx(t)+(i||0));if(z0){if(a==null)a=VFX.aim.get(t);if(a==null)a=t.angle||0;const z=moSz(U[t.name]),e=back!=null?.5:1;return{x:t.x+z0.X*z*e*A3SC/A3XS,y:t.y+z0.Y*z*e*A3SC,ca:Math.cos(a),sa:Math.sin(a)};}
+  const u=U[t.name],sp=moSpec(t.name),sz=moSz(u),m=sp.m[(moIdx(t)+(i||0))%sp.m.length];if(a==null)a=VFX.aim.get(t);if(a==null)a=t.angle||0;
   const ox=m[0]*sz,oy=(back!=null?back:-m[1])*sz,ca=Math.cos(a),sa=Math.sin(a);return{x:t.x+(oy*ca-ox*sa)*A3SC/A3XS,y:t.y+(oy*sa+ox*ca)*A3SC,ca,sa};}
 function moKick(q){return q<=0||q>=1?0:q<.1?q/.1:Math.pow(1-(q-.1)/.9,2.4);} // 확 밀렸다가 천천히 제자리
 function moInit(){const S0={},mk=(w,h,f)=>{const c=mkCv(w,h);f(c.getContext('2d'),w,h);return c;};
@@ -5616,25 +5622,49 @@ function moInit(){const S0={},mk=(w,h,f)=>{const c=mkCv(w,h);f(c.getContext('2d'
   S0.brake=mk(84,72,(g,w,h)=>{const x=w/2,y=h-22;rg(g,x,y,21,[[0,'rgba(255,244,206,.98)'],[.4,'rgba(255,176,70,.75)'],[1,'rgba(255,100,30,0)']]);lobe(g,x,y,0,46,13,W,Y);for(const a of[-1.45,1.45])lobe(g,x,y,a,36,9,W,Y);for(const a of[-1.95,1.95])lobe(g,x,y,a,22,6,W,Y);});
   S0.puff=mk(48,48,(g)=>{[[24,24,20,.5],[17,20,13,.4],[31,21,12,.4],[25,31,13,.35]].forEach(([x,y,r,a])=>rg(g,x,y,r,[[0,'rgba(206,202,188,'+a+')'],[.6,'rgba(170,166,152,'+a*.55+')'],[1,'rgba(150,146,134,0)']]));});
   MOS=S0;}
+// 43차: 부대 동작 그림 — f 보병 4동작 / t 차체+포탑 / r 헬기 몸체+날개 / s 배 앞뒤 2방향x대기·발사
+const AN_K=/*ANK*/{"이순신급 구축함":["s"],"76mm 함포정":["s"],"비룡 유도로켓정":["s",-0.09,-0.207,-0.28,-0.36],"링스헬기":["s"],"기관총단정":["s",-0.27,-0.28,-0.23,-0.35],"대공단정":["s",-0.168,-0.402,-0.145,-0.43],"로켓단정":["s",-0.21,-0.348,-0.14,-0.402],"소총단정":["s",-0.28,-0.28,-0.16,-0.35],"경계부표":["s"],"기뢰제거정":["s"],"보급바지선":["s",-0.2,-0.35,-0.1,-0.4],"수중탐색로봇":["s"],"유탄단정":["s",-0.2,-0.4,-0.12,-0.44],"의무정":["s"],"정비예인정":["s",0.375,-0.24,0.305,-0.24],"통신정":["s",-0.05,-0.25,0.1,-0.28],"고속단정":["s",-0.44,-0.05,-0.43,-0.32],"대공포정":["s",-0.07,-0.44,-0.1,-0.45],"무인수상정":["s",0.24,-0.23,0.125,-0.27],"병원선":["s",0.285,-0.14,0.21,0],"소해정":["s",0.27,-0.24,0.2,-0.13],"유도탄정":["s",0.235,-0.29,0.05,-0.3],"저격단정":["s",-0.45,-0.14,-0.45,-0.375],"정찰카약":["s",-0.27,-0.04,-0.28,-0.23],"제독정":["s",-0.42,-0.2,-0.445,-0.305],"함포정":["s",-0.285,-0.246,-0.395,-0.445],"항만경비정":["s",-0.31,-0.24,-0.35,-0.44],"화염분사정":["s",-0.445,-0.055,-0.335,-0.45],"고속유탄정":["s",-0.225,-0.3,-0.23,-0.385],"무반동포정":["s",-0.305,-0.367,-0.277,-0.426],"소형잠수정":["s"],"통신중계정":["s"],"KAAV 상륙장갑차":["s",-0.245,-0.32,-0.26,-0.4],"솔개 공기부양정":["s"],"중기관총정":["s",-0.3,-0.28,-0.29,-0.44],"해안수색조":["s",-0.12,-0.21,-0.07,-0.26],"참수리 고속정":["s",-0.39,-0.06,-0.41,-0.335],"골키퍼방공정":["s",-0.24,-0.32,-0.3,-0.43],"해궁방공정":["s",-0.1,-0.16,-0.19,-0.28],"무인정찰정":["s",-0.36,0,-0.3,-0.33],"화염공격정":["s",-0.43,-0.17,-0.345,-0.43],"제독지원정":["s",-0.42,-0.19,-0.4,-0.37],"UDT침투조":["s",-0.43,0.15,-0.445,-0.04],"마린온":["s",0.26,0.135,-0.355,-0.02],"함포지원정":["s",-0.34,-0.18,-0.41,-0.36],"팔랑크스방공정":["s",-0.285,-0.31,-0.395,-0.43],"UH-60 해상헬기":["s",0.03,-0.06,-0.19,-0.13],"상륙로켓함":["s",-0.156,-0.13,-0.18,-0.33],"포항급 초계함":["s",-0.336,0.03,-0.406,-0.195],"인천급 호위함":["s",-0.355,0.03,-0.4,-0.26],"울산급 호위함":["s",-0.35,0.06,-0.387,-0.2],"대구급 호위함":["s",-0.344,0.047,-0.414,-0.285],"광개토급 구축함":["s",-0.13,-0.21,-0.11,-0.21],"근접방어함":["s",-0.336,-0.133,-0.375,-0.41],"무인탐색정":["s"],"복합방공정":["s",-0.325,-0.27,-0.22,-0.46],"손원일급 잠수함":["s",-0.137,0.04,-0.16,-0.215],"와일드캣 헬기":["s",-0.25,0.21,-0.2,0.07],"장보고급 잠수함":["s",0.137,-0.09,-0.055,-0.047],"해군특수전전단":["s",-0.375,0.1,-0.445,-0.035],"양양급 소해함":["s"],"전술통신함":["s"],"천지급 군수지원함":["s"],"청상어 어뢰정":["s",-0.246,-0.19,-0.277,-0.43],"127mm 함포함":["s",-0.26,-0.125,-0.27,-0.32],"MH-60R 시호크":["s",-0.23,0.34,-0.26,-0.07],"P-3C 해상초계기":["s",-0.17,0.23,-0.035,0.27],"동해급 초계함":["s",-0.375,-0.13,-0.38,-0.4],"무인잠수정대":["s"],"소양급 군수지원함":["s"],"안창호급 잠수함":["s",0.07,-0.08,0.02,-0.08],"유도탄기동전대":["s",-0.086,-0.375,-0.11,-0.22],"윤영하급 고속함":["s",0.3,-0.31,0.19,-0.16],"전략잠수함":["s",0.08,-0.1,0.015,-0.02],"천왕봉급 상륙함":["s"],"충남급 호위함":["s",-0.32,0.05,-0.33,-0.27],"해군특임대":["s",-0.43,0.016,-0.38,-0.41],"해룡 유도탄함":["s",-0.06,-0.18,-0.05,-0.17],"해성 유도탄함":["s",-0.25,0.06,-0.1,0.04],"홍상어 호위함":["s",0.305,-0.32,0.23,-0.13],"레이저함":["s",-0.2,-0.12,-0.27,-0.36],"무인수상정전대":["s",-0.34,0.05,-0.44,-0.22],"무인전력전단":["s",-0.36,-0.18,-0.14,-0.43],"방공함전대":["s",0.2,-0.18,0.06,-0.17],"세종대왕급 이지스함":["s",-0.12,0.04,-0.27,-0.23],"해상항공전단":["s",-0.25,0.38,-0.37,-0.14],"해상헬기편대":["s",-0.24,0.4,-0.24,0.2],"호위함전대":["s",-0.28,0.09,-0.38,-0.23],"기동함대":["s",-0.28,-0.06,-0.36,-0.22],"무인함대":["s",-0.3,0.05,-0.3,0.03],"상륙기동전단":["s"],"섬광 침투조":["s",-0.42,-0.25,-0.42,-0.32],"연막 차장정":["s",-0.43,-0.01,-0.43,-0.05],"이지스기동함대":["s",-0.4,-0.01,-0.36,-0.25],"해군작전사령부":["s",-0.42,0.09,-0.24,-0.19],"해상정찰비행대":["s",-0.44,-0.13,-0.33,-0.33],"81mm 박격포정":["s",-0.08,-0.125,-0.18,-0.26],"국군통수권":["s",-0.31,0.25,-0.3,0.1],"돌아오지 않은 고속정":["s",-0.38,-0.16,-0.41,-0.41],"심해-Ω":["s",-0.25,0.16,-0.18,-0.27],"어뢰 매복정":["s",-0.27,-0.27,-0.29,-0.35],"코드네임 심해":["s",-0.27,0.19,-0.32,-0.27],"해군정보단":["s",-0.46,0.06,-0.45,-0.21],"해상 지휘소":["s",-0.44,0.03,-0.44,-0.3],"심해정찰대":["s",-0.15,-0.33,-0.37,-0.33],"전자전함대":["s",-0.01,-0.34,-0.08,-0.37],"최후의 저지선":["s",-0.08,-0.3,0,-0.35],"표류한 보급선":["s",-0.25,-0.28,-0.14,-0.34],"스텔스 잠수조":["s",-0.33,0.17,-0.36,-0.27],"자폭무인정팀":["s",-0.37,0.02,-0.3,-0.27],"해군참모총장":["s"],"함대사령부":["s",-0.25,-0.035,-0.23,-0.23],"특수전통합사령부":["s",-0.43,0.055,-0.41,-0.35],"잠수함사령부":["s",-0.11,0,0.02,-0.02]}/*ANK*/,AN_IM=new Map(),AN_D=new WeakMap();
+function anGet(n){const k=AN_K[n];if(!k)return null;let q=AN_IM.get(n);if(!q){q={k:k[0],p:k,im:new Image(),ok:0,tr:0};const src=anU(n);q.im.onload=()=>{q.ok=1;};q.im.onerror=()=>{if(++q.tr<5)setTimeout(()=>{q.im.src=src+'?r='+q.tr;},900*q.tr);};q.im.src=src;AN_IM.set(n,q);}return q.ok?q:null;}
+function anU(n){return '../../../assets/navy/ani/'+encodeURIComponent(n)+'.webp';}
+// 보병: 대기 0 · 겨눔 1 · 반동 2 · 재장전 3
+function anStep(u,fAge,n,g){const cd=u.cd||600;if(fAge<0||fAge>cd*1.6+500)return 0;const e=g*(n-1)+Math.min(130,cd*.3);if(fAge<e){const q=n>1?fAge%g:fAge;return q<(n>1?g*.55:Math.min(110,cd*.26))?2:1;}
+  return cd>=800&&fAge>e+cd*.12&&fAge<cd*.72?3:1;}
+function anCell(c,q,i,x,y,w,h){const s=q.im.width/2;c.drawImage(q.im,(i%2)*s,(i>>1)*s,s,s,x,y,w,h);}
+function anShip(c,t,q,sz,aim,k,calm){let d=AN_D.get(t);const ca=Math.cos(aim),sa=Math.sin(aim),now=vNow();if(!d){d={b:sa<0,m:ca>0,o:0,at:-1e9};AN_D.set(t,d);}
+  const b=d.b?sa<.18:sa<-.18,m=d.m?ca>-.18:ca>.18;if(b!==d.b||m!==d.m){d.o=(d.b?2:0)+(d.m?4:0);d.b=b;d.m=m;d.at=now;}
+  const w=calm?0:Math.sin(now*.0021+t.x*.13)*.7,put=(b2,m2,al,f)=>{c.save();c.globalAlpha*=al;c.translate(-ca*k*sz*.05,w-sa*k*sz*.035);if(m2)c.scale(-1,1);anCell(c,q,(b2?2:0)+f,-sz/2,-sz/2,sz,sz);c.restore();};
+  const z=Math.min(1,(now-d.at)/150);if(z<1)put(d.o&2,d.o&4,1-z,0);put(d.b,d.m,z<1?z:1,k>.04?1:0);}
+function anHull(t,aim){let d=AN_D.get(t);const now=vNow();if(!d){d={a:aim,l:now};AN_D.set(t,d);}let e=aim-d.a;e=Math.atan2(Math.sin(e),Math.cos(e));const dt=Math.min(60,now-d.l);d.l=now;const ab=Math.abs(e);if(ab>.5)d.a+=Math.sign(e)*Math.min(ab-.5,dt*.0016);return d.a;}
+function anBody(c,t,u,q,sz,aim,kb,bb,fAge,n,g,calm){const p=q.p;
+  if(q.k==='f'){anCell(c,q,calm?(fAge>=0&&fAge<120?2:1):anStep(u,fAge,n,g),-sz/2,-sz/2,sz,sz);return;}
+  const S=q.im.height,im=q.im;
+  if(q.k==='t'){const px=p[1]*sz,py=p[2]*sz,ha=anHull(t,aim)-aim;c.save();c.rotate(ha);c.drawImage(im,0,0,S,S,-sz/2,-sz/2+kb*.3,sz,sz);c.translate(px,py);c.rotate(-ha);c.translate(-px,-py);
+    if(bb>.25&&p[3]!=null){const h=Math.round((p[3]+.5)*S),hd=sz*h/S;c.drawImage(im,S,0,S,h,-sz/2,-sz/2+bb,sz,hd);c.drawImage(im,S,h,S,S-h,-sz/2,-sz/2+hd,sz,sz-hd);}else c.drawImage(im,S,0,S,S,-sz/2,-sz/2+bb*.6,sz,sz);c.restore();return;}
+  c.drawImage(im,-sz/2,-sz/2,sz,sz);const w=vNow();for(let i=1;i<p.length;i+=3)anRotor(c,p[i]*sz,p[i+1]*sz,p[i+2]*sz,w*.031+i);}
+function anRotor(c,x,y,r,a){c.save();c.translate(x,y);c.fillStyle='rgba(30,34,30,.13)';c.beginPath();c.arc(0,0,r,0,TAU);c.fill();c.rotate(a);for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.fillStyle='rgba(28,31,28,.82)';c.fillRect(0,-r*.045,r,r*.09);c.fillStyle='rgba(28,31,28,.2)';c.beginPath();c.moveTo(0,0);c.arc(0,0,r,-.34,0);c.fill();}c.fillStyle='#3a3f3a';c.beginPath();c.arc(0,0,r*.11,0,TAU);c.fill();c.restore();}
 // 부대 그리기(위로 향한 그림을 돌려서) — fAge: 발사 뒤 지난 시간
-function moDrawUnit(t,u,sk,x,y,aim,sz,fAge){if(!MOS)moInit();const sp=moSpec(t.name),K=sp.K,calm=vCalm(),lim=Math.max(120,(u.cd||600)*.85),T=Math.min(K.T,lim),n=calm?1:Math.max(1,Math.min(K.n,Math.floor(lim/K.g)));
-  let kb=0,bb=0,sx=1,sy=1,jx=0,rot=0,by=0,fi=-1,fq=1;
+function moDrawUnit(t,u,sk,x,y,aim,sz,fAge){if(!MOS)moInit();const sp=moSpec(t.name),K=sp.K,an=anGet(t.name),calm=vCalm(),lim=Math.max(120,(u.cd||600)*.85),T=Math.min(K.T,lim),n=calm?1:Math.max(1,Math.min(K.n,Math.floor(lim/K.g)));
+  let kb=0,bb=0,sx=1,sy=1,jx=0,rot=0,by=0,fi=-1,fq=1,kk=0;
   if(sp.air)by=Math.sin(vNow()*.0034+x*.1)*1.1;
-  if(fAge>=0&&fAge<T+K.g*(n-1)&&fAge<Math.max(T,lim)){fi=Math.min(n-1,Math.floor(fAge/K.g));const pa=fAge-fi*K.g,pT=n>1&&fi<n-1?K.g*1.5:Math.max(90,T-fi*K.g),k=moKick(Math.max(.02,pa/pT));fq=pa;
+  if(fAge>=0&&fAge<T+K.g*(n-1)&&fAge<Math.max(T,lim)){fi=Math.min(n-1,Math.floor(fAge/K.g));const pa=fAge-fi*K.g,pT=n>1&&fi<n-1?K.g*1.5:Math.max(90,T-fi*K.g),k=moKick(Math.max(.02,pa/pT));fq=pa;kk=k;
     kb=K.kb*k;bb=(sp.c!=null?K.bb||K.kb*1.3:0)*k;if(sp.c==null&&K.bb>3)kb=K.bb*.62*k;if(K.sq){sy=1-K.sq*k;sx=1+K.sq*.55*k;}
-    if(K.jit){jx=Math.sin(fAge*.21)*K.jit*(1-fAge/T);}else if(n>1)rot=((fi+moIdx(t))%2?1:-1)*.022*k;if(calm){kb*=.5;bb*=.5;jx=rot=0;}}
-  const c=ctx,W0=sk.width,H0=sk.height;c.save();c.translate(x,y+by);c.rotate(aim+1.5708+rot);c.translate(jx,kb);if(sx!==1)c.scale(sx,sy);
-  if(bb>.25){const h=Math.round((sp.c+.5)*H0),hd=sz*h/H0;c.drawImage(sk,0,0,W0,h,-sz/2,-sz/2+bb,sz,hd);c.drawImage(sk,0,h,W0,H0-h,-sz/2,-sz/2+hd,sz,sz-hd);}
+    if(K.jit){jx=Math.sin(fAge*.21)*K.jit*(1-fAge/T);}else if(n>1)rot=((fi+moIdx(t))%2?1:-1)*.022*k;if(calm){kb*=.5;bb*=.5;jx=rot=0;}
+    if(an){rot=0;if(an.k==='f'){kb*=.3;sx=sy=1;jx*=.4;}else if(an.k==='t'){if(!bb)bb=kb;sx=sy=1;}else if(an.k==='s'){sx=sy=1;}}}
+  const c=ctx,W0=sk.width,H0=sk.height;c.save();c.translate(x,y+by);if(an&&an.k==='s'){anShip(c,t,an,sz,aim,calm?kk*.5:kk,calm);kb=bb=jx=0;}c.rotate(aim+1.5708+rot);c.translate(jx,an&&an.k==='t'?0:kb);if(sx!==1)c.scale(sx,sy);
+  if(an){if(an.k!=='s')anBody(c,t,u,an,sz,aim,kb,bb,fAge,n,K.g,calm);}
+  else if(bb>.25){const h=Math.round((sp.c+.5)*H0),hd=sz*h/H0;c.drawImage(sk,0,0,W0,h,-sz/2,-sz/2+bb,sz,hd);c.drawImage(sk,0,h,W0,H0-h,-sz/2,-sz/2+hd,sz,sz-hd);}
   else c.drawImage(sk,-sz/2,-sz/2,sz,sz);
-  if(fi>=0){const id=moIdx(t)+fi,m=sp.m[id%sp.m.length],mx=m[0]*sz,my=m[1]*sz+bb,fd=K.fl==='star'?34:K.fl==='brake'||K.fl==='long'?85:75;
+  // 배: 총구 자리를 화면 기준으로 옮기고, 불꽃은 포가 향한 쪽에서 크게 벗어나지 않게
+  let ms=null,mf=0;if(an&&an.k==='s'){const z=anMz(t,moIdx(t)+Math.max(0,fi)),h=aim+1.5708+rot,C=Math.cos(h),D=Math.sin(h);ms=[(z.X*C+z.Y*D)*sz,(-z.X*D+z.Y*C)*sz];let e=aim-z.f;e=Math.atan2(Math.sin(e),Math.cos(e));mf=-(e-Math.max(-.45,Math.min(.45,e)));}
+  if(fi>=0){const id=moIdx(t)+fi,m=sp.m[id%sp.m.length],mx=ms?ms[0]:m[0]*sz,my=ms?ms[1]:m[1]*sz+bb,fd=K.fl==='star'?34:K.fl==='brake'||K.fl==='long'?85:75;
     c.globalCompositeOperation='lighter';
-    if(K.fl&&fq<fd){const q=fq/fd,im=MOS[K.fl],s=K.f*(sz/34)*(.72+.5*Math.sin(Math.min(1,q*1.4)*Math.PI*.6))*(1+((id*37)%5-2)*.05),an=K.fl==='star'?12:K.fl==='long'?10:K.fl==='brake'?20:18,fw=im.width*s*.5,fh=im.height*s*.5;
-      c.save();c.translate(mx,my);if(K.fl==='star')c.scale(id%2?1:-1,1);c.globalAlpha=1-q*q*.75;c.drawImage(im,-fw/2,-fh+an*s*.5,fw,fh);c.globalAlpha=(1-q)*.55;vBlit(c,VS.flash[u.dt]||VS.flash.phys,0,0,K.f*.75);c.restore();}
-    if(K.back&&fq<130){const q=fq/130,s=K.back*(sz/34)*(.6+q*.5),im=MOS.round,ry=K===MOK.tube?sz*.36:my+sz*.16;c.save();c.translate(K===MOK.tube?mx*.6:mx,ry);c.rotate(Math.PI);c.globalAlpha=(1-q)*.85;c.drawImage(im,-14*s,-28*s+9*s,28*s,28*s);c.restore();}
+    if(K.fl&&fq<fd){const q=fq/fd,im=MOS[K.fl],s=K.f*(ms?.46:K.fl==='brake'||K.fl==='long'?.62:1)*(sz/34)*(.72+.5*Math.sin(Math.min(1,q*1.4)*Math.PI*.6))*(1+((id*37)%5-2)*.05),an=K.fl==='star'?12:K.fl==='long'?10:K.fl==='brake'?20:18,fw=im.width*s*.5,fh=im.height*s*.5;
+      c.save();c.translate(mx,my);if(mf)c.rotate(mf);if(K.fl==='star')c.scale(id%2?1:-1,1);c.globalAlpha=1-q*q*.75;if(ms)c.globalCompositeOperation='source-over';if(K.fl==='star'&&!ms)c.drawImage(im,-fw*.38,-fh*.6+14*s*.3,fw*.76,fh*.6);else if(K.fl==='long'&&!ms)c.drawImage(im,-fw*.42,-fh*.42+12*s*.21,fw*.84,fh*.42);else c.drawImage(im,-fw/2,-fh+an*s*.5,fw,fh);c.globalCompositeOperation='lighter';c.globalAlpha=(1-q)*.55;vBlit(c,VS.flash[u.dt]||VS.flash.phys,0,0,K.f*(ms?.38:K.fl==='brake'||K.fl==='long'?.5:.75));c.restore();}
+    if(K.back&&!ms&&fq<130){const q=fq/130,s=K.back*(sz/34)*(.6+q*.5),im=MOS.round,ry=K===MOK.tube?(ms?my+sz*.24:sz*.36):my+sz*.16;c.save();c.translate(K===MOK.tube&&!ms?mx*.6:mx,ry);c.rotate(Math.PI);c.globalAlpha=(1-q)*.85;c.drawImage(im,-14*s,-28*s+9*s,28*s,28*s);c.restore();}
     if(sp.k==='orb'){for(let i=0;i<2;i++){const q=(fAge-i*110)/300;if(q<=0||q>=1)continue;c.globalAlpha=(1-q)*.8;c.strokeStyle=DT_COL[u.dt]||'#9fd8e8';c.lineWidth=1.4;c.beginPath();c.arc(0,-sz*.18,4+q*sz*.42,-2.5,-.64);c.stroke();}}
     if(sp.k==='laser'){const q=fAge/T;c.globalAlpha=(1-q)*.9;vBlit(c,VS.glowW,mx,my,.42+.2*(1-q));}}
   // 레이저: 쏘기 직전 렌즈에 빛이 모임
-  if(sp.k==='laser'&&t.cool>0&&t.cool<260&&fAge<(u.cd||600)*2){const q=1-t.cool/260,m=sp.m[0];c.globalCompositeOperation='lighter';c.globalAlpha=q*.75;vBlit(c,VS.glowW,m[0]*sz,m[1]*sz,.1+.28*q);c.globalAlpha=q*.7;c.strokeStyle=DT_COL[u.dt]||'#ffd27a';c.lineWidth=1.1;c.beginPath();c.arc(m[0]*sz,m[1]*sz,11*(1-q)+2,0,TAU);c.stroke();}
+  if(sp.k==='laser'&&t.cool>0&&t.cool<260&&fAge<(u.cd||600)*2){const q=1-t.cool/260,m=ms?[ms[0]/sz,ms[1]/sz]:sp.m[0];c.globalCompositeOperation='lighter';c.globalAlpha=q*.75;vBlit(c,VS.glowW,m[0]*sz,m[1]*sz,.1+.28*q);c.globalAlpha=q*.7;c.strokeStyle=DT_COL[u.dt]||'#ffd27a';c.lineWidth=1.1;c.beginPath();c.arc(m[0]*sz,m[1]*sz,11*(1-q)+2,0,TAU);c.stroke();}
   c.restore();}
 function moAdd(p){p.max=p.life;if(MOX.p.length>=MO_MAX)MOX.p.shift();MOX.p.push(p);}
 // 발사 순간 한 번: 탄피·연기·먼지·연발 탄줄기
